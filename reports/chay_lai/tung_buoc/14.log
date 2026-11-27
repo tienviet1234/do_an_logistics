@@ -1,0 +1,4 @@
+  lgb_v3_goc/validation2 moc 1/13 (2024-09-30) - 4s  lgb_v3_goc/validation2 moc 2/13 (2024-10-28) - 7s  lgb_v3_goc/validation2 moc 3/13 (2024-11-25) - 10s  lgb_v3_goc/validation2 moc 4/13 (2024-12-23) - 14s  lgb_v3_goc/validation2 moc 5/13 (2025-01-20) - 19s  lgb_v3_goc/validation2 moc 6/13 (2025-02-17) - 26s  lgb_v3_goc/validation2 moc 7/13 (2025-03-17) - 32s  lgb_v3_goc/validation2 moc 8/13 (2025-04-14) - 39s  lgb_v3_goc/validation2 moc 9/13 (2025-05-12) - 44s  lgb_v3_goc/validation2 moc 10/13 (2025-06-09) - 50s  lgb_v3_goc/validation2 moc 11/13 (2025-07-07) - 57s  lgb_v3_goc/validation2 moc 12/13 (2025-08-04) - 63s  lgb_v3_goc/validation2 moc 13/13 (2025-09-01) - 70s
+lgb_v3_goc       validation2 WMAPE 0.4028  tuan 0.2704  Bias +0.1287  Z 0.666  lead time 0.2717  (71 giay)
+  Tai lap LightGBM cu: WMAPE 0.4028 so voi 0.4028 (KHOP)
+Trang thai: {"cfg": {"A": false, "B": false, "params": {}}, "ten": "lgb_v3_goc", "nhat_ky": [["goc", 0.4027598535982171]]}

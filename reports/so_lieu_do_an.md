@@ -1,6 +1,6 @@
 # Sổ số liệu đồ án
 
-Tạo tự động lúc 10/11/2026 22:07 bằng `python src/so_lieu_do_an.py`: mọi số đọc từ CSDL và tệp kết quả, không ghi tay. Khi viết đồ án lấy số ở đây.
+Tạo tự động lúc 26/11/2026 16:47 bằng `python src/so_lieu_do_an.py`: mọi số đọc từ CSDL và tệp kết quả, không ghi tay. Khi viết đồ án lấy số ở đây.
 
 **Lưu ý chung:** các số ở mục 1–9 là kết quả trên **dữ liệu mô phỏng**, không phải số liệu kho thật. Dữ liệu đổi thì số đổi, và mô hình được chọn có thể đổi.
 
@@ -91,6 +91,11 @@ Sàn sai số theo ngày: 0,286 (X 0,268, Y 0,310, Z 0,341).
 | 95% | 96,0% | 95,5% |
 
 Sai số trên tổng lead time (test): 0,214.
+
+### 4.1. Tồn kho tính từ dự báo, độ tin cậy khoảng theo nhóm và tuần (nguồn: `reports/bao_cao_bieu_do_ket_qua.md`, chương trình `src/bieu_do_ket_qua.py`)
+
+- `k10_ton_kho_tu_du_bao.png`: Tồn kho dự kiến = tồn ngày mốc + hàng nhập theo lịch − dự báo nhu cầu cộng dồn (không âm). Bộ mô phỏng: WMAPE tồn kho AI 9,3% (tuần 1 3,8%, tuần 4 14,1%), mốc 20,4% (tuần 1 7,2%, tuần 4 32,7%); Bộ mô phỏng, 13 mốc chung với lặp lại tuần trước: AI 10,1%, TB trượt 20,1%, lặp lại tuần trước 20,5%; Số bán thật M5 (tồn kho mô phỏng): WMAPE tồn kho AI 18,1% (tuần 1 6,3%, tuần 4 31,3%), mốc 18,8% (tuần 1 7,4%, tuần 4 31,0%).
+- `k11_do_tin_cay_khoang.png`: Bản mới nhất mỗi ngày: khoảng 80% chứa 80,9% ngày thực tế, khoảng 95% chứa 96,0%; Nhóm X: 80,0% / 95,0%; Nhóm Y: 79,8% / 95,0%; Nhóm Z: 82,8% / 98,0%; Tuần 1: 81,1% / 96,1%; Tuần 2: 81,4% / 96,2%; Tuần 3: 81,3% / 96,3%; Tuần 4: 81,0% / 96,2%.
 
 ## 5. Bảng rủi ro (nguồn: `reports/rui_ro_du_bao.md`)
 
@@ -907,36 +912,51 @@ Ngày lập: **2026-09-30** (ngày cuối của dữ liệu). Mô hình **ket_ho
 - Khuyến mãi có lịch gửi trước trong 28 ngày: 0 dòng mã-ngày (chưa có lịch khuyến mãi: coi như không khuyến mãi).
 - Ngày kho nghỉ: không.
 
-| Ngày | Tổng dự báo toàn kho | Khoảng 80% |
-|---|---:|---|
-| 2026-10-01 | 5.615 | 2.755 – 8.970 |
-| 2026-10-02 | 6.039 | 2.960 – 9.650 |
-| 2026-10-03 | 6.155 | 3.007 – 9.840 |
-| 2026-10-04 | 2.743 | 1.363 – 4.379 |
-| 2026-10-05 | 5.409 | 2.664 – 8.633 |
-| 2026-10-06 | 5.528 | 2.729 – 8.819 |
-| 2026-10-07 | 5.490 | 2.699 – 8.762 |
-| 2026-10-08 | 5.763 | 2.791 – 9.246 |
-| 2026-10-09 | 6.247 | 3.013 – 10.030 |
-| 2026-10-10 | 6.405 | 3.064 – 10.301 |
-| 2026-10-11 | 2.926 | 1.422 – 4.700 |
-| 2026-10-12 | 5.474 | 2.626 – 8.798 |
-| 2026-10-13 | 5.687 | 2.742 – 9.131 |
-| 2026-10-14 | 5.734 | 2.763 – 9.206 |
-| 2026-10-15 | 6.116 | 2.878 – 9.842 |
-| 2026-10-16 | 6.430 | 2.976 – 10.394 |
-| 2026-10-17 | 6.175 | 2.850 – 9.986 |
-| 2026-10-18 | 2.903 | 1.346 – 4.697 |
-| 2026-10-19 | 5.498 | 2.493 – 8.932 |
-| 2026-10-20 | 5.695 | 2.601 – 9.233 |
-| 2026-10-21 | 5.926 | 2.666 – 9.645 |
-| 2026-10-22 | 6.252 | 2.762 – 10.223 |
-| 2026-10-23 | 6.933 | 2.945 – 11.447 |
-| 2026-10-24 | 7.291 | 3.087 – 12.042 |
-| 2026-10-25 | 3.881 | 1.463 – 6.587 |
-| 2026-10-26 | 6.688 | 2.644 – 11.217 |
-| 2026-10-27 | 7.397 | 2.840 – 12.486 |
-| 2026-10-28 | 7.746 | 2.767 – 13.262 |
+Khoảng 80% / 95% có cho **từng mã** (cột thap_80, cao_80...). Không cộng các khoảng của từng mã thành khoảng của tổng: tổng các khoảng rộng hơn khoảng thật của tổng.
+
+| Ngày | Thứ | Tổng dự báo toàn kho |
+|---|---|---:|
+| 2026-10-01 | Thứ Năm | 5.615 |
+| 2026-10-02 | Thứ Sáu | 6.039 |
+| 2026-10-03 | Thứ Bảy | 6.155 |
+| 2026-10-04 | Chủ nhật | 2.743 |
+| 2026-10-05 | Thứ Hai | 5.409 |
+| 2026-10-06 | Thứ Ba | 5.528 |
+| 2026-10-07 | Thứ Tư | 5.490 |
+| 2026-10-08 | Thứ Năm | 5.763 |
+| 2026-10-09 | Thứ Sáu | 6.247 |
+| 2026-10-10 | Thứ Bảy | 6.405 |
+| 2026-10-11 | Chủ nhật | 2.926 |
+| 2026-10-12 | Thứ Hai | 5.474 |
+| 2026-10-13 | Thứ Ba | 5.687 |
+| 2026-10-14 | Thứ Tư | 5.734 |
+| 2026-10-15 | Thứ Năm | 6.116 |
+| 2026-10-16 | Thứ Sáu | 6.430 |
+| 2026-10-17 | Thứ Bảy | 6.175 |
+| 2026-10-18 | Chủ nhật | 2.903 |
+| 2026-10-19 | Thứ Hai | 5.498 |
+| 2026-10-20 | Thứ Ba | 5.695 |
+| 2026-10-21 | Thứ Tư | 5.926 |
+| 2026-10-22 | Thứ Năm | 6.252 |
+| 2026-10-23 | Thứ Sáu | 6.933 |
+| 2026-10-24 | Thứ Bảy | 7.291 |
+| 2026-10-25 | Chủ nhật | 3.881 |
+| 2026-10-26 | Thứ Hai | 6.688 |
+| 2026-10-27 | Thứ Ba | 7.397 |
+| 2026-10-28 | Thứ Tư | 7.746 |
+
+## Kiểm tra độ hợp lý (tính tự động từ dữ liệu)
+
+| So sánh, trung bình mỗi ngày | Số bán / dự báo |
+|---|---:|
+| Cùng kỳ 1 năm trước (2025-10-02 … 2025-10-29) | 7.542 |
+| Cùng kỳ 1 năm trước, bỏ dòng có khuyến mãi | 6.490 |
+| Cùng kỳ 2 năm trước (2024-10-03 … 2024-10-30) | 6.142 |
+| Cùng kỳ 2 năm trước, bỏ dòng có khuyến mãi | 5.567 |
+| 28 ngày gần nhất trước ngày lập | 9.472 |
+| **Dự báo 28 ngày tới** | **5.719** |
+
+Dự báo coi như không có khuyến mãi nếu chưa có lịch gửi trước; sự kiện theo âm lịch (Tết, Trung thu) rơi vào ngày khác nhau mỗi năm nên cùng kỳ năm trước có thể có hoặc không có sự kiện.
 
 M5:
 
@@ -1235,7 +1255,7 @@ Luật ghi trước: docs/10 mục 10.13. Nguồn: số bán thật M5 (Walmart)
 
 ## 12. Hình cho đồ án
 
-- Kết quả: `reports/ket_qua/k01`–`k07`. Khám phá dữ liệu: `reports/eda/h01`–`h08`. Sơ đồ: `reports/so_do/`.
+- Kết quả: `reports/ket_qua/k01`–`k11`. Khám phá dữ liệu: `reports/eda/h01`–`h08`. Sơ đồ: `reports/so_do/`.
 
 ## 13. Luật và quyết định
 

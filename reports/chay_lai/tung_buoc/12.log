@@ -1,0 +1,18 @@
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+Yearly seasonality is enabled with less than 730 days (approximately 2 years) of history. The model may be under-identified, and the trend/seasonality decomposition can be unstable and dependent on the Prophet/Stan version. Consider disabling yearly seasonality or providing more history.
+Yearly seasonality is enabled with less than 730 days (approximately 2 years) of history. The model may be under-identified, and the trend/seasonality decomposition can be unstable and dependent on the Prophet/Stan version. Consider disabling yearly seasonality or providing more history.
+Yearly seasonality is enabled with less than 730 days (approximately 2 years) of history. The model may be under-identified, and the trend/seasonality decomposition can be unstable and dependent on the Prophet/Stan version. Consider disabling yearly seasonality or providing more history.
+Yearly seasonality is enabled with less than 730 days (approximately 2 years) of history. The model may be under-identified, and the trend/seasonality decomposition can be unstable and dependent on the Prophet/Stan version. Consider disabling yearly seasonality or providing more history.
+23:43:46 - cmdstanpy - INFO - Chain [1] start processing
+23:43:46 - cmdstanpy - INFO - Chain [1] start processing
+23:43:46 - cmdstanpy - INFO - Chain [1] start processing
+23:43:46 - cmdstanpy - INFO - Chain [1] start processing
+23:43:46 - cmdstanpy - INFO - Chain [1] done processing
+23:43:46 - cmdstanpy - INFO - Chain [1] done processing
+23:43:46 - cmdstanpy - INFO - Chain [1] done processing
+23:43:46 - cmdstanpy - INFO - Chain [1] done processing
+  prophet_addi/validation2 moc 1/13 (2024-09-30) - 78s  prophet_addi/validation2 moc 2/13 (2024-10-28) - 115s  prophet_addi/validation2 moc 3/13 (2024-11-25) - 167s  prophet_addi/validation2 moc 4/13 (2024-12-23) - 232s  prophet_addi/validation2 moc 5/13 (2025-01-20) - 273s  prophet_addi/validation2 moc 6/13 (2025-02-17) - 307s  prophet_addi/validation2 moc 7/13 (2025-03-17) - 359s  prophet_addi/validation2 moc 8/13 (2025-04-14) - 434s  prophet_addi/validation2 moc 9/13 (2025-05-12) - 484s  prophet_addi/validation2 moc 10/13 (2025-06-09) - 530s  prophet_addi/validation2 moc 11/13 (2025-07-07) - 577s  prophet_addi/validation2 moc 12/13 (2025-08-04) - 634s  prophet_addi/validation2 moc 13/13 (2025-09-01) - 703s
+prophet_addi validation2 0.488 0.304 0.436 -0.014

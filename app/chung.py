@@ -38,11 +38,13 @@ HORIZON = 28                                  # moi dot du bao dai 28 ngay; khoa
 MUC, MUC2, PHIEU, KE = "#15171a", "#4a4d52", "#1d4f73", "#9db0bf"
 DO, HO_PHACH, LA, QUANG = "#b3261e", "#93560a", "#2e6b3f", "#ffe45c"
 C_THUC_TE, C_AI, C_AI2, C_MOC, C_HT = MUC, "#1f6fb2", "#8db7de", "#c0661c", "#8a8a85"
+C_KHOANG80, C_KHOANG95 = "#b3cfe9", "#dce9f5"
+C_NEN_KM = "#fbefb0"                                  # nen cac ngay bat khuyen mai (to dac, de chu thich dung mau)        # dai khoang du bao: to dac (khong trong suot) de mau tren chu thich dung mau tren bieu do
 C_TT = ["#c8443b", "#e0a030", "#7fa6c4"]       # to mau dien tich: het hang / dat hom nay / dang ve
 C_LICH = ["#d3e2ec", "#9cbdd4", "#5a8fb3", "#1d4f73"]   # lich ca nam: 1 tong mau (muc phieu), nhat -> dam
 C_KHO_NGHI, C_KHONG = "#b9bab5", "#eef1f2"     # o ngay kho nghi / ngay khong co ma nao
 NGAY_KHOI_DONG = 14                           # so ngay dau ky: ton dau ky chua dat theo chinh sach
-LIEN = {"hom-nay": "#fdfdfb", "du-bao": "#eef3f8", "mat-hang": "#fbf5d6", "ket-qua": "#f9ebe8", "du-lieu": "#eaf1e7"}   # mau lien giay
+LIEN = {"hom-nay": "#fdfdfb", "du-bao": "#eef3f8", "mat-hang": "#fbf5d6", "ket-qua": "#f9ebe8", "thu-nghiem": "#f1eef8", "du-lieu": "#eaf1e7"}   # mau lien giay
 
 CS_TEN = {"hien_trang": "Hiện trạng*", "cong_thuc_du_bao_moc": "Công thức + dự báo mốc",
           "cong_thuc_du_bao_ai": "Công thức + dự báo AI", "cong_thuc_du_bao_ai_hc": "AI + hiệu chỉnh lệch (đề xuất)"}
@@ -241,6 +243,10 @@ html {{ font-variant-numeric: tabular-nums; }}
 .chu-giai {{ display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font-size: 0.85rem; color: var(--muc); }}
 .chu-giai span {{ display: inline-flex; align-items: center; gap: 0.3rem; }}
 .nhan-bd {{ min-height: 2.75rem; line-height: 1.3; margin-bottom: 0.2rem; }}
+.chu-thich-dai {{ font-size: 0.82rem; color: var(--muc2); margin: -0.4rem 0 0.4rem; display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; align-items: center; }}
+.chu-thich-dai b {{ color: var(--phieu); font-weight: 600; }}
+.chu-thich-dai span {{ display: inline-flex; align-items: center; gap: 0.3rem; }}
+.chu-thich-dai i {{ display: inline-block; width: 0.8rem; height: 0.8rem; border: 1px solid var(--ke); }}
 .nhan-bd b {{ display: block; color: var(--phieu); font-size: 0.95rem; font-weight: 700; }}
 .nhan-bd span {{ color: var(--muc2); font-size: 0.82rem; }}
 table.phieu {{ width: 100%; border-collapse: collapse; border: 1px solid var(--phieu); font-size: 0.95rem; }}
@@ -310,7 +316,15 @@ def _theme():
 def dac_ta_nhung(bd):
     """Dac ta Vega-Lite co du lieu nhung san (khong co muc datasets)."""
     with alt.data_transformers.enable("default", max_rows=None, consolidate_datasets=False):
-        return bd.to_dict()
+        d = bd.to_dict()
+    # Streamlit 1.45 tach `data.values` o CAP NGOAI CUNG ra (_marshall_chart_data) roi cap nhat rieng: bieu do nhieu lop ma moi lop dung
+    # chung 1 bang (Altair dua bang len cap ngoai) bi giu du lieu lan chay truoc khi chay lai (da gap 26/11: o chi so man Thu nghiem).
+    # Dua bang xuong tung lop thi Streamlit khong tach, ve lai tu dau. Chi lam voi bieu do nhieu lop (khong doi cau truc, khong dung params).
+    if "layer" in d and isinstance(d.get("data"), dict) and "values" in d["data"]:
+        chung_ = d.pop("data")
+        for lop in d["layer"]:
+            lop.setdefault("data", chung_)
+    return d
 
 
 def ve_bd(bd, **kw):
@@ -615,7 +629,7 @@ def dau_phieu(trang, cac_trang):
     c[5].markdown(f'<div class="dp-so"><span class="nhan">Số phiếu</span><b>KH-{t[2:4]}{t[5:7]}{t[8:]}</b></div>',
                   unsafe_allow_html=True)
     with st.container(key="nav"):
-        cols = st.columns([1, 0.9, 1, 1.25, 1.35, 1.1])
+        cols = st.columns([1, 0.9, 1, 1.25, 1.35, 1.35, 0.4])
         for col, (k, p) in zip(cols, cac_trang.items()):
             with col.container(key=f"tab_{k.replace('-', '_')}{'_on' if k == trang else ''}"):
                 st.page_link(p, label=p.title)

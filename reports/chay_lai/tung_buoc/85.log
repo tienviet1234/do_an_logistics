@@ -1,0 +1,39 @@
+# Chỉ số kho
+
+Mô phỏng 364 ngày của tập kiểm tra, mức phục vụ 95%. Nguồn: số bán thật M5 (Walmart), dựng thành kho tổng; tồn kho là kết quả mô phỏng chính sách, lead time và chi phí là giả định, không phải số liệu kho thật.
+
+Tồn dư = phần tồn cuối ngày vượt nhu cầu thật của 28 ngày kế tiếp (nhìn lại để chấm, không dùng để ra quyết định); bỏ 28 ngày cuối kỳ.
+
+## Theo chính sách
+
+| ma_chinh_sach          |   vong_quay_lan_nam |   so_ngay_ton |   ton_tb_trieu |   ton_du_tb_trieu |   ti_le_du_pt |
+|:-----------------------|--------------------:|--------------:|---------------:|------------------:|--------------:|
+| cong_thuc_du_bao_ai    |                22.1 |          16.5 |         1584.4 |             242   |          15.3 |
+| cong_thuc_du_bao_ai_hc |                21.6 |          16.9 |         1623.3 |             252.4 |          15.5 |
+| cong_thuc_du_bao_moc   |                21.1 |          17.3 |         1658.6 |             263.3 |          15.9 |
+| hien_trang             |                29.3 |          12.5 |         1195   |             137.8 |          11.6 |
+
+## Số ngày tồn kho theo nhóm XYZ
+
+| ma_chinh_sach          |    X |    Y |    Z |
+|:-----------------------|-----:|-----:|-----:|
+| cong_thuc_du_bao_ai    | 16   | 17.3 | 40.9 |
+| cong_thuc_du_bao_ai_hc | 15.9 | 18.6 | 49   |
+| cong_thuc_du_bao_moc   | 16.8 | 18   | 60.3 |
+| hien_trang             | 11.1 | 14.9 | 17.5 |
+
+## 10 mã tồn dư lớn nhất (AI + hiệu chỉnh)
+
+| ma_sku          | ten             | xyz   |   du_trieu |
+|:----------------|:----------------|:------|-----------:|
+| FOODS_3_134     | FOODS_3_134     | Y     |       45.6 |
+| FOODS_3_370     | FOODS_3_370     | Y     |       35.9 |
+| FOODS_3_797     | FOODS_3_797     | Y     |        7.9 |
+| HOUSEHOLD_1_223 | HOUSEHOLD_1_223 | Y     |        6.6 |
+| FOODS_3_216     | FOODS_3_216     | X     |        5.5 |
+| HOUSEHOLD_2_282 | HOUSEHOLD_2_282 | Y     |        5.2 |
+| FOODS_3_463     | FOODS_3_463     | Y     |        4.8 |
+| FOODS_3_093     | FOODS_3_093     | Y     |        4.4 |
+| HOUSEHOLD_2_466 | HOUSEHOLD_2_466 | Y     |        3.9 |
+| FOODS_2_310     | FOODS_2_310     | X     |        3.7 |
+

@@ -83,15 +83,23 @@ st.selectbox("Mặt hàng", ds, key="_db_ma_w", format_func=lambda v: f"{v} · {
 ma = s.db_ma
 fm = fb[fb.ma_sku == ma]
 bm = ban[ban.ma_sku == ma]
+# moi lop gan 1 ten (transform_calculate) chung 1 thang mau -> 1 chu thich du 4 thanh phan (ca 2 dai khoang)
+LOAI_MA = ["Số bán thật (đã xảy ra)", "Dự báo (chưa xảy ra)", "Khoảng 80% (8/10 khả năng rơi vào)", "Khoảng 95%"]
+mau_ma = alt.Color("loai:N", scale=alt.Scale(domain=LOAI_MA, range=[C.C_THUC_TE, C.C_AI, C.C_KHOANG80, C.C_KHOANG95]),
+                   legend=alt.Legend(orient="top", title=None, labelLimit=320))
+ten_lop = lambda i: {"loai": f"'{LOAI_MA[i]}'"}
 goc = alt.Chart(fm).encode(x=alt.X("ngay:T", title=None, axis=alt.Axis(format="%d/%m")))
-d95 = goc.mark_area(color=C.C_AI, opacity=0.10).encode(y=alt.Y("thap_95:Q", title=f"{sku.don_vi[ma]} / ngày"), y2="cao_95:Q")
-d80 = goc.mark_area(color=C.C_AI, opacity=0.20).encode(y="thap_80:Q", y2="cao_80:Q")
-dbm = goc.mark_line(color=C.C_AI, strokeWidth=2, strokeDash=[5, 3], point=alt.OverlayMarkDef(size=18)).encode(
-    y="du_bao:Q", tooltip=[alt.Tooltip("ngay:T", title="Ngày", format="%d/%m/%Y"), alt.Tooltip("du_bao:Q", title="Dự báo", format=",.1f"),
-                           alt.Tooltip("thap_80:Q", title="Khoảng 80% từ", format=",.1f"), alt.Tooltip("cao_80:Q", title="đến", format=",.1f")])
-that = alt.Chart(bm).mark_line(color=C.C_THUC_TE, strokeWidth=1.6).encode(x="ngay:T", y="qty_out:Q",
-                                                                            tooltip=[alt.Tooltip("ngay:T", title="Ngày", format="%d/%m/%Y"), alt.Tooltip("qty_out:Q", title="Bán thật")])
-C.ve_bd((d95 + d80 + that + dbm + vach).properties(height=240))
+d95 = goc.transform_calculate(**ten_lop(3)).mark_area().encode(y=alt.Y("thap_95:Q", title=f"{sku.don_vi[ma]} / ngày"), y2="cao_95:Q", color=mau_ma)
+d80 = goc.transform_calculate(**ten_lop(2)).mark_area().encode(y="thap_80:Q", y2="cao_80:Q", color=mau_ma)
+dbm = goc.transform_calculate(**ten_lop(1)).mark_line(strokeWidth=2, strokeDash=[5, 3], point=alt.OverlayMarkDef(size=18)).encode(
+    y="du_bao:Q", color=mau_ma,
+    tooltip=[alt.Tooltip("ngay:T", title="Ngày", format="%d/%m/%Y"), alt.Tooltip("du_bao:Q", title="Dự báo", format=",.1f"),
+             alt.Tooltip("thap_80:Q", title="Khoảng 80% từ", format=",.1f"), alt.Tooltip("cao_80:Q", title="đến", format=",.1f"),
+             alt.Tooltip("thap_95:Q", title="Khoảng 95% từ", format=",.1f"), alt.Tooltip("cao_95:Q", title="đến", format=",.1f")])
+that = alt.Chart(bm).transform_calculate(**ten_lop(0)).mark_line(strokeWidth=1.6).encode(
+    x="ngay:T", y="qty_out:Q", color=mau_ma,
+    tooltip=[alt.Tooltip("ngay:T", title="Ngày", format="%d/%m/%Y"), alt.Tooltip("qty_out:Q", title="Bán thật")])
+C.ve_bd((d95 + d80 + that + dbm + vach + chu).properties(height=250))
 C.ghi("đường đen là số bán thật 8 tuần qua; đường xanh đứt là dự báo; dải đậm là khoảng 80%, dải nhạt là 95% "
       "(tính từ sai số mô hình đã mắc ở các lần dự báo trước, cùng nhóm và cùng độ xa).",
       f"tổng 28 ngày dự báo {vn(fm.du_bao.sum(), 0)} {sku.don_vi[ma]}; 8 tuần qua bán trung bình {vn(bm.qty_out.mean() if len(bm) else 0, 1)} / ngày, "
@@ -251,9 +259,9 @@ C.o_hang([("Dự báo gốc, các ngày khuyến mãi", vn(goc_km, 0), f"{int(tr
           ("Lịch sử của mã, cùng mùa", ("× " + vn(ls["ti_so_cung_mua"], 2)) if ls["ti_so_cung_mua"] == ls["ti_so_cung_mua"] else "—",
            f"{ls['so_ngay_km']} ngày có khuyến mãi so với 28 ngày thường ngay trước", False)])
 hai = pd.concat([nb[["date", "du_bao"]].assign(loai="Dự báo gốc"), nm[["date", "du_bao"]].assign(loai="Nếu khuyến mãi")])
-mau2 = alt.Scale(domain=["Dự báo gốc", "Nếu khuyến mãi"], range=[C.C_AI2, C.C_AI])
-nen_km = alt.Chart(pd.DataFrame({"tu": [tu - pd.Timedelta(hours=12)], "den": [den + pd.Timedelta(hours=12)]})).mark_rect(color=C.QUANG, opacity=0.35).encode(
-    x="tu:T", x2="den:T")
+mau2 = alt.Scale(domain=["Dự báo gốc", "Nếu khuyến mãi", "Ngày bật khuyến mãi"], range=[C.C_AI2, C.C_AI, C.C_NEN_KM])
+nen_km = alt.Chart(pd.DataFrame({"tu": [tu - pd.Timedelta(hours=12)], "den": [den + pd.Timedelta(hours=12)], "loai": ["Ngày bật khuyến mãi"]})).mark_rect().encode(
+    x="tu:T", x2="den:T", color=alt.Color("loai:N", scale=mau2, legend=alt.Legend(orient="top", title=None)))
 dg = alt.Chart(hai).mark_line(strokeWidth=2, point=alt.OverlayMarkDef(size=16)).encode(
     x=alt.X("date:T", title=None, axis=alt.Axis(format="%d/%m")), y=alt.Y("du_bao:Q", title=f"{sku.don_vi[ma]} / ngày"),
     color=alt.Color("loai:N", scale=mau2, legend=alt.Legend(orient="top", title=None)),
@@ -292,7 +300,10 @@ if co_km and s.get("db_ss_km_kq") and s.db_ss_km_kq[0] == khoa_ss:
             x=alt.X("lich_su:Q", title="Lịch sử cùng mùa (lần)", scale=alt.Scale(type="log", domain=mx)),
             y=alt.Y("mo_hinh:Q", title="Mô hình (lần)", scale=alt.Scale(type="log", domain=my)),
             tooltip=[alt.Tooltip("ma_sku:N", title="Mã"), alt.Tooltip("lich_su:Q", title="Lịch sử", format=".2f"), alt.Tooltip("mo_hinh:Q", title="Mô hình", format=".2f")])
-        C.ve_bd((cheo + diem).properties(height=300))
+        nhan_cheo = alt.Chart(pd.DataFrame({"a": [lim[1]], "b": [lim[1]], "nhan": ["đường chéo: mô hình tăng đúng bằng lịch sử"]})).mark_text(
+            align="left", baseline="top", dx=8, dy=2, color=C.MUC2, fontSize=11).encode(
+            x=alt.X("a:Q", scale=alt.Scale(type="log", domain=mx)), y=alt.Y("b:Q", scale=alt.Scale(type="log", domain=my)), text="nhan:N")
+        C.ve_bd((cheo + diem + nhan_cheo).properties(height=300))
         C.ghi("mỗi chấm là một mã; nằm trên đường chéo nghĩa là mô hình tăng đúng bằng lịch sử; hai trục theo thang log vì là tỉ số. "
               "Chấm ở xa hai bên thường là hàng mùa vụ: đợt khuyến mãi cũ rơi vào lúc vào mùa (bên phải, 28 ngày trước gần như không bán) "
               "hoặc lúc hết mùa (bên trái), nên tỉ số lịch sử bị lệch.",

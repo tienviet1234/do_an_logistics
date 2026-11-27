@@ -1,0 +1,14 @@
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+Yearly seasonality is enabled with less than 730 days (approximately 2 years) of history. The model may be under-identified, and the trend/seasonality decomposition can be unstable and dependent on the Prophet/Stan version. Consider disabling yearly seasonality or providing more history.
+01:29:35 - cmdstanpy - INFO - Chain [1] start processing
+01:29:36 - cmdstanpy - INFO - Chain [1] start processing
+01:29:36 - cmdstanpy - INFO - Chain [1] start processing
+01:29:36 - cmdstanpy - INFO - Chain [1] start processing
+01:29:36 - cmdstanpy - INFO - Chain [1] done processing
+01:29:36 - cmdstanpy - INFO - Chain [1] done processing
+01:29:36 - cmdstanpy - INFO - Chain [1] done processing
+01:29:36 - cmdstanpy - INFO - Chain [1] done processing
+prophet test 2692 giay {'WMAPE': 0.389, 'Bias': 0.011, 'tuan': 0.25, 'X': 0.35, 'Y': 0.502, 'Z': 1.038}

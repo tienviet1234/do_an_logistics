@@ -1,0 +1,114 @@
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-05-23: 110s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-05-30: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-06-06: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-06-13: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-06-20: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-06-27: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-07-04: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-07-11: 16s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-07-18: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-07-25: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-08-01: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-08-08: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-08-15: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-08-22: 16s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-08-29: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-09-05: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-09-12: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-09-19: 16s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-09-26: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-10-03: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-10-10: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-10-17: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-10-24: 16s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-10-31: 16s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-11-07: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-11-14: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-11-21: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-11-28: 16s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-12-05: 16s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-12-12: 15s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-12-19: 16s
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\mo_hinh_dl.py:88: RuntimeWarning: Mean of empty slice
+  tl = np.maximum(np.nan_to_num(np.nanmean(Y, axis=1), nan=0.0), 0.1).astype(np.float32)
+  lstm moc 2014-12-26: 15s
+  lstm moc 2015-01-02: 15s
+  lstm moc 2015-01-09: 15s
+  lstm moc 2015-01-16: 15s
+  lstm moc 2015-01-23: 15s
+  lstm moc 2015-01-30: 16s
+  lstm moc 2015-02-06: 15s
+  lstm moc 2015-02-13: 16s
+  lstm moc 2015-02-20: 15s
+  lstm moc 2015-02-27: 15s
+  lstm moc 2015-03-06: 15s
+  lstm moc 2015-03-13: 16s
+  lstm moc 2015-03-20: 15s
+  lstm moc 2015-03-27: 16s
+  lstm moc 2015-04-03: 15s
+  lstm moc 2015-04-10: 15s
+  lstm moc 2015-04-17: 15s
+  lstm moc 2015-04-24: 16s
+lstm validation2 854 giay {'WMAPE': 0.344, 'Bias': 0.024, 'tuan': 0.207, 'X': 0.334, 'Y': 0.375, 'Z': 0.958}

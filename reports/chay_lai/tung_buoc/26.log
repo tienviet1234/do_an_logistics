@@ -1,0 +1,9 @@
+B2 canh bao bao: WMAPE 0.3836 Bias +0.0582 (dang giu ket_hop_v3: 0.3792 / +0.0713); rieng cua so bao: 0.4496 / +0.2435 -> 0.4833 / +0.1422
+         su_kien giai_doan                          hoc_tu  u_tb  u_min  u_max  so_dong
+ Bão số 5 Kajiki     truoc                  Bão số 3 Wipha 1.038  0.700  1.794      363
+ Bão số 5 Kajiki       sau                  Bão số 3 Wipha 1.287  0.700  2.282     1331
+ Bão số 9 Ragasa     truoc Bão số 3 Wipha, Bão số 5 Kajiki 1.058  0.799  2.044      363
+ Bão số 9 Ragasa       sau Bão số 3 Wipha, Bão số 5 Kajiki 1.171  0.797  2.488      605
+Bão số 10 Bualoi     truoc Bão số 3 Wipha, Bão số 5 Kajiki 1.128  0.700  3.000      363
+Bão số 10 Bualoi       sau Bão số 3 Wipha, Bão số 5 Kajiki 1.328  0.700  3.000      121
+  -> WMAPE 0.3792 -> 0.3836 (giam -0.0043, can >= 0.005); |Bias| 0.0713 -> 0.0582 (tang -0.0130, toi da 0.01): BO

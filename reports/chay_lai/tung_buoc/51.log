@@ -1,0 +1,30 @@
+Thiet bi cuda; 121 ma x 1096 ngay x 63 dac trung
+  tweedie moc 2024-09-30: 95s
+  tweedie moc 2024-10-28: 13s
+  tweedie moc 2024-11-25: 14s
+  tweedie moc 2024-12-23: 14s
+  tweedie moc 2025-01-20: 14s
+  tweedie moc 2025-02-17: 14s
+  tweedie moc 2025-03-17: 14s
+  tweedie moc 2025-04-14: 14s
+  tweedie moc 2025-05-12: 14s
+  tweedie moc 2025-06-09: 14s
+  tweedie moc 2025-07-07: 14s
+  tweedie moc 2025-08-04: 14s
+  tweedie moc 2025-09-01: 14s
+tweedie {'WMAPE': 0.44510135735213785, 'Bias': 0.019130656908959775, 'dong': 41263}
+  l1 moc 2024-09-30: 105s
+  l1 moc 2024-10-28: 14s
+  l1 moc 2024-11-25: 14s
+  l1 moc 2024-12-23: 14s
+  l1 moc 2025-01-20: 14s
+  l1 moc 2025-02-17: 14s
+  l1 moc 2025-03-17: 14s
+  l1 moc 2025-04-14: 14s
+  l1 moc 2025-05-12: 14s
+  l1 moc 2025-06-09: 14s
+  l1 moc 2025-07-07: 14s
+  l1 moc 2025-08-04: 14s
+  l1 moc 2025-09-01: 14s
+l1 {'WMAPE': 0.4151046494169966, 'Bias': 0.09566747535665593, 'dong': 41263}
+Chon ham mat mat: l1

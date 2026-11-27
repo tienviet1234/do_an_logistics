@@ -129,13 +129,15 @@ def lay_lo(d, m, s, o):
     return x_mh, x_gm, d.cat[s], i_gm, ss
 
 
-def hoc(mh, opt, d, m, ham, so_luot, lr):
+def hoc(mh, opt, d, m, ham, so_luot, lr, bao=None):
+    """bao(luot, loss_tb): tuy chon, chi de theo doi qua trinh hoc (src/demo_hoc_sau.py); khong doi phep tinh."""
     for g in opt.param_groups:
         g["lr"] = lr
     mh.train()
     S, o_max = len(d.skus), m["o"]
     tb_tl = m["tl"].mean()
-    for _ in range(so_luot):
+    for luot in range(so_luot):
+        tong, so_lo = 0.0, 0
         for _ in range(MAU_MOI_LUOT // BATCH):
             s = torch.randint(0, S, (BATCH,), device=TB)
             o = torch.randint(CUA_SO - 1, o_max, (BATCH,), device=TB)                          # o < moc; ngay sau moc co co = False
@@ -152,6 +154,10 @@ def hoc(mh, opt, d, m, ham, so_luot, lr):
             gia_tri.backward()
             nn.utils.clip_grad_norm_(mh.parameters(), 1.0)
             opt.step()
+            if bao is not None:
+                tong, so_lo = tong + gia_tri.item(), so_lo + 1
+        if bao is not None:
+            bao(luot + 1, tong / so_lo)
 
 
 @torch.no_grad()
@@ -162,7 +168,7 @@ def du_doan(mh, d, m):
     return (torch.exp(mh(x_mh, x_gm, cat)) * m["tl"][:, None]).cpu().numpy()
 
 
-def make_model(d, loai, ham, ten=""):
+def make_model(d, loai, ham, ten="", bao=None):
     """Ham (hist, fut) -> du bao, dung trong backtest(). Moi hat giong 1 mo hinh, hoc tiep tu moc truoc."""
     so_dt = d.co_dinh.shape[2] + 6
     cap = []
@@ -178,7 +184,8 @@ def make_model(d, loai, ham, ten=""):
         t0 = time.time()
         for k, (mh, opt) in enumerate(cap):
             torch.manual_seed(HAT_GIONG[k] + m["o"])
-            hoc(mh, opt, d, m, ham, *((LUOT_TIEP, LR_TIEP) if da_hoc[0] else (LUOT_DAU, LR_DAU)))
+            hoc(mh, opt, d, m, ham, *((LUOT_TIEP, LR_TIEP) if da_hoc[0] else (LUOT_DAU, LR_DAU)),
+                bao=None if bao is None else (lambda luot, l, k=k: bao(k, luot, l)))
         da_hoc[0] = True
         f = np.mean([du_doan(mh, d, m) for mh, _ in cap], axis=0)
         print(f"  {ten} moc {moc.date()}: {time.time() - t0:.0f}s", flush=True)

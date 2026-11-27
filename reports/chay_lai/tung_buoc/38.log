@@ -1,0 +1,25 @@
+Du bao tuong lai tu 2026-09-30: 2026-10-01 .. 2026-10-28, 121 ma
+  LightGBM: 20s
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+22:49:40 - cmdstanpy - INFO - Chain [1] start processing
+22:49:40 - cmdstanpy - INFO - Chain [1] start processing
+22:49:40 - cmdstanpy - INFO - Chain [1] start processing
+22:49:40 - cmdstanpy - INFO - Chain [1] start processing
+22:49:41 - cmdstanpy - INFO - Chain [1] done processing
+22:49:41 - cmdstanpy - INFO - Chain [1] done processing
+22:49:41 - cmdstanpy - INFO - Chain [1] done processing
+22:49:41 - cmdstanpy - INFO - Chain [1] done processing
+  Prophet: 44s
+# Dự báo 28 ngày tương lai
+
+Ngày lập: **2026-09-30** (ngày cuối của dữ liệu). Mô hình **ket_hop_v4**. Các ngày dưới đây **chưa xảy ra**, chưa có số thật để so.
+
+- Lịch biết trước mở rộng theo quy tắc của lịch hiện có (`src/tuong_lai.py`). Sự kiện không tự suy ra (không biết trước hoặc không lặp theo ngày cố định): dich_cum, nang_nong, ret_dam, sot_xuat_huyet, the_thao, tin_don_gia.
+- Khuyến mãi có lịch gửi trước trong 28 ngày: 0 dòng mã-ngày (chưa có lịch khuyến mãi: coi như không khuyến mãi).
+- Ngày kho nghỉ: không.
+
+Da ghi reports/du_bao/ket_hop_v4_tuong_lai.csv: 3388 dong, thieu khoang 0
+Da ghi CSDL: 3388 dong (tap 'tuong_lai')

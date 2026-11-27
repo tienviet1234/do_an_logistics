@@ -1,0 +1,19 @@
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\canh_bao_lech_v2.py:150: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  bg = pd.concat(phan).rename_axis("ma_sku").reset_index().set_index(["ma_sku", "moc"])
+validation2 p1 [(3, 0.292, 0.705, 1.23, False), (4, 0.151, 0.728, 1.32, False), (5, 0.062, 0.725, 1.41, False), (6, 0.029, 0.729, 1.92, False)]
+test p1 [(3, 0.303, 0.709, 1.28, False), (4, 0.161, 0.742, 1.33, False), (5, 0.078, 0.748, 1.46, False), (6, 0.032, 0.738, 1.53, False)]
+# Cảnh báo dự báo lệch, vòng 2
+
+Luật ghi trước: docs/10 mục 10.14 (vòng 2). Nguồn: số bán thật M5 (Walmart), dựng thành kho tổng. Mô hình ket_hop_dl, dự báo gốc. TS = tổng sai số 4 tuần / MAD theo tuần của 13 tuần; sai số = số bán − dự báo.
+
+## Phần 1: lệch kéo dài, validation2
+
+| Ngưỡng \|TS\| | Cặp (mã, mốc) | Tỉ lệ cảnh báo | Cùng chiều | Trung vị \|lệch\| có / không cảnh báo | Gấp | Đạt (a, b, c) |
+|---:|---:|---:|---:|---:|---:|---|
+| 3 | 4.961 | 29,2% | 70,5% | 17,7% / 14,3% | 1,23 | ❌ |
+| 4 | 4.961 | 15,1% | 72,8% | 19,2% / 14,6% | 1,32 | ❌ |
+| 5 | 4.961 | 6,2% | 72,5% | 20,9% / 14,9% | 1,41 | ❌ |
+| 6 | 4.961 | 2,9% | 72,9% | 28,7% / 15,0% | 1,92 | ❌ |
+
+Theo luật: **không ngưỡng nào đạt**.
+

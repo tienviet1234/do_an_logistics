@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="946" height="488" viewBox="0 0 946 488" font-family="Times New Roman" fill="#000"><defs><marker id="ten" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><marker id="ten_rong" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L11,6 L0,12" fill="none" stroke="#000" stroke-width="1.3"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><path d="M296.0,93.5 L332.0,93.5" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<path d="M614.0,93.5 L650.0,93.5" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<path d="M791.0,173.0 L791.0,247.0" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<rect x="14.0" y="14.0" width="282" height="159.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="24.0" y="45.7" font-size="21.0" text-anchor="start" font-weight="bold">1. Đọc và chuẩn hóa</text>
+<text x="24.0" y="72.7" font-size="21.0" text-anchor="start">• Đọc giao dịch, danh mục</text>
+<text x="24.0" y="99.7" font-size="21.0" text-anchor="start">• Chuẩn hóa mã hàng</text>
+<text x="24.0" y="126.7" font-size="21.0" text-anchor="start">• Loại mã lạ, dòng trùng</text>
+<text x="24.0" y="153.7" font-size="18.1" text-anchor="start" font-style="italic">→ giao dịch hợp lệ</text>
+<rect x="332.0" y="14.0" width="282" height="159.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="342.0" y="45.7" font-size="21.0" text-anchor="start" font-weight="bold">2. Sửa theo tồn kho</text>
+<text x="342.0" y="72.7" font-size="21.0" text-anchor="start">• Tồn đầu = tồn cuối trước</text>
+<text x="342.0" y="99.7" font-size="21.0" text-anchor="start">• Xuất suy ra từ đẳng thức</text>
+<text x="342.0" y="126.7" font-size="21.0" text-anchor="start">• Lệch &gt; 0,5: thay, ghi lại</text>
+<text x="342.0" y="153.7" font-size="18.1" text-anchor="start" font-style="italic">→ lượng xuất đúng</text>
+<rect x="650.0" y="14.0" width="282" height="159.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="660.0" y="45.7" font-size="21.0" text-anchor="start" font-weight="bold">3. Đánh dấu ngày</text>
+<text x="660.0" y="72.7" font-size="21.0" text-anchor="start">• Kho nghỉ theo lịch</text>
+<text x="660.0" y="99.7" font-size="21.0" text-anchor="start">• Hết hàng: tồn cuối ≤ 0</text>
+<text x="660.0" y="126.7" font-size="21.0" text-anchor="start">• Ghi dữ liệu sạch, báo cáo</text>
+<text x="660.0" y="153.7" font-size="18.1" text-anchor="start" font-style="italic">→ giao_dich_sach.csv</text>
+<rect x="650.0" y="247.0" width="282" height="159.0" rx="22" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="660.0" y="278.7" font-size="21.0" text-anchor="start" font-weight="bold">Đạt được</text>
+<text x="660.0" y="305.7" font-size="21.0" text-anchor="start">• 132.616 dòng, không lỗi</text>
+<text x="660.0" y="332.7" font-size="21.0" text-anchor="start">• 687 dòng sửa, có nhật ký</text>
+<text x="660.0" y="359.7" font-size="21.0" text-anchor="start">• 4.225 dòng hết hàng</text>
+<text x="660.0" y="386.7" font-size="21.0" text-anchor="start">• Đột biến thật giữ nguyên</text>
+<text x="473.0" y="448.8" font-size="17.2" text-anchor="middle" font-style="italic">Đẳng thức: tồn cuối = tồn đầu + nhập − xuất. Đột biến thật (bão, sale) vẫn khớp đẳng thức nên không bị</text>
+<text x="473.0" y="474.5" font-size="17.2" text-anchor="middle" font-style="italic">sửa. Chương trình: src/lam_sach.py.</text></svg>

@@ -1,0 +1,14 @@
+# TiDE, N-HiTS, TFT
+
+Luật ghi trước: docs/10 mục 9.9. Quyết định chỉ dựa trên validation2. Mô hình đang dùng: ket_hop_dl.
+
+| Mô hình | Validation2 WMAPE | Validation2 Bias | Test WMAPE | Test Bias |
+|---|---:|---:|---:|---:|
+| ket_hop_dl | 0.331 | +1.8% | 0.307 | +3.1% |
+| tide | 0.350 | +9.1% | 0.328 | +8.0% |
+| nhits | 0.366 | +10.2% | 0.341 | +10.9% |
+| tft | 0.351 | +6.1% | 0.325 | +5.5% |
+| ket_hop_nf | 0.328 | +3.5% | 0.306 | +4.3% |
+
+Quyết định: **ket_hop_dl** (trọng số ghép theo nhóm {'X': 0.2, 'Y': 0.4, 'Z': 0.0}, ghép với tide). Batch 14.
+

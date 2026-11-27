@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1094" height="1064" viewBox="0 0 1094 1064" font-family="Times New Roman" fill="#000"><defs><marker id="ten" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><marker id="ten_rong" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L11,6 L0,12" fill="none" stroke="#000" stroke-width="1.3"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><rect x="147.0" y="22.0" width="790" height="1020" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M64.0,392.0 L269.0,97.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M64.0,392.0 L269.0,177.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M64.0,392.0 L269.0,257.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M64.0,392.0 L269.0,337.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M64.0,392.0 L269.0,417.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M64.0,392.0 L269.0,497.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M64.0,392.0 L269.0,577.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M64.0,392.0 L269.0,657.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M1030.0,312.0 L905.0,177.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M1030.0,312.0 L905.0,257.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M1030.0,312.0 L905.0,337.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M1030.0,312.0 L905.0,417.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M1030.0,312.0 L905.0,657.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M64.0,892.0 L269.0,762.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M64.0,892.0 L269.0,840.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M64.0,892.0 L269.0,918.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M64.0,892.0 L269.0,996.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M669.0,497.0 L505.0,497.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#ten_rong)"/>
+<path d="M669.0,577.0 L505.0,577.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#ten_rong)"/>
+<ellipse cx="387.0" cy="97.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="387.0" y="92.1" font-size="14.0" text-anchor="middle">Lọc theo ngày, chính sách,</text>
+<text x="387.0" y="110.1" font-size="14.0" text-anchor="middle">nhóm ABC / XYZ</text>
+<ellipse cx="387.0" cy="177.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="387.0" y="172.1" font-size="14.0" text-anchor="middle">Xem tình trạng tồn kho</text>
+<text x="387.0" y="190.1" font-size="14.0" text-anchor="middle">cuối ngày</text>
+<ellipse cx="387.0" cy="257.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="387.0" y="252.1" font-size="14.0" text-anchor="middle">Duyệt / sửa / bỏ qua</text>
+<text x="387.0" y="270.1" font-size="14.0" text-anchor="middle">đơn đề xuất</text>
+<ellipse cx="387.0" cy="337.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="387.0" y="332.1" font-size="14.0" text-anchor="middle">Tải phiếu đặt hàng</text>
+<text x="387.0" y="350.1" font-size="14.0" text-anchor="middle">theo nhà cung cấp</text>
+<ellipse cx="387.0" cy="417.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="387.0" y="421.1" font-size="14.0" text-anchor="middle">Xem dự báo 28 ngày tới</text>
+<ellipse cx="387.0" cy="497.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="387.0" y="492.1" font-size="14.0" text-anchor="middle">Chạy mô hình và xem</text>
+<text x="387.0" y="510.1" font-size="14.0" text-anchor="middle">giải thích một mã</text>
+<ellipse cx="387.0" cy="577.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="387.0" y="581.1" font-size="14.0" text-anchor="middle">Xem chi tiết một mặt hàng</text>
+<ellipse cx="387.0" cy="657.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="387.0" y="652.1" font-size="14.0" text-anchor="middle">Lập kế hoạch trữ hàng</text>
+<text x="387.0" y="670.1" font-size="14.0" text-anchor="middle">livestream</text>
+<ellipse cx="787.0" cy="177.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="787.0" y="172.1" font-size="14.0" text-anchor="middle">So sánh chính sách</text>
+<text x="787.0" y="190.1" font-size="14.0" text-anchor="middle">trước – sau</text>
+<ellipse cx="787.0" cy="257.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="787.0" y="252.1" font-size="14.0" text-anchor="middle">Xem chỉ số kho,</text>
+<text x="787.0" y="270.1" font-size="14.0" text-anchor="middle">chấm điểm nhà cung cấp</text>
+<ellipse cx="787.0" cy="337.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="787.0" y="341.1" font-size="14.0" text-anchor="middle">Xem báo cáo Power BI</text>
+<ellipse cx="787.0" cy="417.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="787.0" y="412.1" font-size="14.0" text-anchor="middle">Xem dữ liệu và</text>
+<text x="787.0" y="430.1" font-size="14.0" text-anchor="middle">phương pháp</text>
+<ellipse cx="787.0" cy="497.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="787.0" y="492.1" font-size="14.0" text-anchor="middle">Thử nếu: bật</text>
+<text x="787.0" y="510.1" font-size="14.0" text-anchor="middle">khuyến mãi</text>
+<ellipse cx="787.0" cy="577.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="787.0" y="572.1" font-size="14.0" text-anchor="middle">Thử nếu: mức phục vụ,</text>
+<text x="787.0" y="590.1" font-size="14.0" text-anchor="middle">hàng về chậm</text>
+<ellipse cx="787.0" cy="657.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="787.0" y="652.1" font-size="14.0" text-anchor="middle">Thử nghiệm mô hình: chọn</text>
+<text x="787.0" y="670.1" font-size="14.0" text-anchor="middle">thuật toán, tham số, thực thi</text>
+<ellipse cx="387.0" cy="762.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="387.0" y="757.1" font-size="14.0" text-anchor="middle">Chạy luồng dữ liệu,</text>
+<text x="387.0" y="775.1" font-size="14.0" text-anchor="middle">nạp cơ sở dữ liệu</text>
+<ellipse cx="387.0" cy="840.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="387.0" y="835.1" font-size="14.0" text-anchor="middle">Huấn luyện, chọn mô hình</text>
+<text x="387.0" y="853.1" font-size="14.0" text-anchor="middle">theo luật ghi trước</text>
+<ellipse cx="387.0" cy="918.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="387.0" y="913.1" font-size="14.0" text-anchor="middle">Chạy lại toàn bộ,</text>
+<text x="387.0" y="931.1" font-size="14.0" text-anchor="middle">đối chiếu kết quả</text>
+<ellipse cx="387.0" cy="996.0" rx="118.0" ry="32.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="387.0" y="991.1" font-size="14.0" text-anchor="middle">Tải lại dữ liệu</text>
+<text x="387.0" y="1009.1" font-size="14.0" text-anchor="middle">trên dashboard</text>
+<circle cx="42.0" cy="374.0" r="11" fill="#fff" stroke="#000" stroke-width="1.4"/><path d="M42.0,385.0 V414.0 M24.0,396.0 H60.0 M42.0,414.0 L28.0,438.0 M42.0,414.0 L56.0,438.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="42.0" y="461.1" font-size="14.0" text-anchor="middle" font-weight="bold">Người lập kế hoạch</text>
+<text x="42.0" y="479.1" font-size="14.0" text-anchor="middle" font-weight="bold">đặt hàng</text>
+<circle cx="1052.0" cy="294.0" r="11" fill="#fff" stroke="#000" stroke-width="1.4"/><path d="M1052.0,305.0 V334.0 M1034.0,316.0 H1070.0 M1052.0,334.0 L1038.0,358.0 M1052.0,334.0 L1066.0,358.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="1052.0" y="381.1" font-size="14.0" text-anchor="middle" font-weight="bold">Quản lý kho /</text>
+<text x="1052.0" y="399.1" font-size="14.0" text-anchor="middle" font-weight="bold">ban giám đốc</text>
+<circle cx="42.0" cy="874.0" r="11" fill="#fff" stroke="#000" stroke-width="1.4"/><path d="M42.0,885.0 V914.0 M24.0,896.0 H60.0 M42.0,914.0 L28.0,938.0 M42.0,914.0 L56.0,938.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="42.0" y="961.1" font-size="14.0" text-anchor="middle" font-weight="bold">Chuyên viên</text>
+<text x="42.0" y="979.1" font-size="14.0" text-anchor="middle" font-weight="bold">phân tích dữ liệu</text>
+<text x="542.0" y="48.7" font-size="16.0" text-anchor="middle" font-weight="bold">Hệ thống hỗ trợ dự báo và kế hoạch đặt hàng</text>
+<rect x="559.2" y="475.0" width="55.5" height="18.1" fill="#fff"/>
+<text x="587.0" y="487.7" font-size="12.5" text-anchor="middle">«extend»</text>
+<rect x="559.2" y="555.0" width="55.5" height="18.1" fill="#fff"/>
+<text x="587.0" y="567.7" font-size="12.5" text-anchor="middle">«extend»</text></svg>

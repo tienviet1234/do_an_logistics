@@ -1,0 +1,9 @@
+# TÓM TẮT
+
+Đề tài xây dựng một hệ thống ứng dụng trí tuệ nhân tạo để dự báo nhu cầu theo ngày cho từng mã hàng và dùng dự báo đó để lập kế hoạch đặt hàng cho kho tổng của chuỗi siêu thị. Hệ thống gồm sáu khâu: làm sạch dữ liệu theo đẳng thức tồn kho, tạo đặc trưng (lịch lễ, Tết âm lịch, khuyến mãi, giá trị trễ), dự báo, nạp cơ sở dữ liệu SQLite 21 bảng, tính tồn kho an toàn, điểm đặt hàng, lượng đặt và mô phỏng vận hành kho 12 tháng; kết quả được đưa lên một dashboard 6 màn cho người lập kế hoạch và xuất cho Power BI.
+
+Hệ thống được đánh giá trên hai bộ dữ liệu 121 mã hàng: số bán thật M5 của Walmart và một bộ mô phỏng nghiệp vụ kho hàng tiêu dùng Việt Nam. Các phương pháp được so sánh trên cùng khung kiểm định cuốn chiếu, từ các phương pháp mốc, hồi quy tuyến tính đến Prophet, LightGBM, các phương án kết hợp và học sâu (LSTM, RNN, TiDE, N-HiTS, TFT); mô hình được chọn theo luật ghi trước trên tập kiểm định, tập kiểm tra chỉ dùng một lần.
+
+Trên số bán thật M5, mô hình được chọn giảm sai số WMAPE 13,8% so với trung bình trượt. Trên bộ mô phỏng, mức giảm là 54% so với Seasonal Naive và 39% so với trung bình trượt, nhưng con số này lạc quan vì dữ liệu sinh từ chính các yếu tố mô hình được biết. Về tồn kho, chính sách dùng dự báo trí tuệ nhân tạo đạt tỷ lệ đáp ứng 95,82%, giảm 53% số ngày thiếu hàng và 9,8% chi phí liên quan so với hiện trạng trên bộ mô phỏng; so với dự báo mốc cùng công thức, chi phí giảm 35% trên bộ mô phỏng nhưng chỉ 1,7% trên M5. Kết luận chính: trí tuệ nhân tạo có giá trị lớn ở hàng mùa vụ và hàng theo dịp lễ; với hàng bán đều, phương pháp đơn giản cộng tồn kho an toàn tính đúng cách cho kết quả gần tương đương. Toàn bộ hệ thống chạy lại được từ đầu và ra đúng kết quả (226 tệp giống hệt, 8 tệp khác không lệch số).
+
+**Từ khóa:** dự báo nhu cầu, quản lý tồn kho, trí tuệ nhân tạo, LightGBM, Prophet, tồn kho an toàn, điểm đặt hàng lại, mô phỏng.

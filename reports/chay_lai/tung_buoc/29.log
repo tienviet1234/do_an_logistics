@@ -1,0 +1,5 @@
+B4 theo ngay 80%: phu 79.7% (danh nghia 80%), do rong trung vi 1.04 x du bao, 32,190 dong; theo nhom {'X': 78.9, 'Y': 80.7, 'Z': 80.9}
+B4 theo ngay 95%: phu 95.7% (danh nghia 95%), do rong trung vi 1.77 x du bao, 32,190 dong; theo nhom {'X': 94.7, 'Y': 94.6, 'Z': 97.7}
+B4 tong lead time 80%: phu 77.4% (danh nghia 80%), do rong trung vi 0.53 x du bao, 4,785 dong; theo nhom {'X': 77.7, 'Y': 77.2, 'Z': 76.9}
+B4 tong lead time 95%: phu 93.5% (danh nghia 95%), do rong trung vi 0.88 x du bao, 4,785 dong; theo nhom {'X': 93.4, 'Y': 94.9, 'Z': 93.4}
+  -> DAT (lech toi da 3.0 diem)

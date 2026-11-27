@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo cáo tiến độ đồ án</title>
+<style>
+  :root {
+    --nen: #f6f5f1; --giay: #ffffff; --muc: #1d2433; --phu: #5b6475; --ke: #d9d6cc;
+    --nhan: #1f5e8c; --nhan-nen: #e6eff6; --dat: #2f6b3a; --dat-nen: #e7f1e8; --canh: #8a5a12; --canh-nen: #f7eedc;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--nen); color: var(--muc); font: 17px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 80px; }
+  h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .phu { color: var(--phu); }
+  header { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end;
+           border-bottom: 2px solid var(--muc); padding-bottom: 14px; margin-bottom: 22px; }
+  .trang-thai { font-size: 15px; padding: 6px 12px; border-radius: 999px; background: var(--canh-nen); color: var(--canh); font-weight: 600; }
+  .trang-thai.on { background: var(--dat-nen); color: var(--dat); }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+  nav a { font-size: 14px; text-decoration: none; color: var(--muc); border: 1px solid var(--ke); background: var(--giay);
+          padding: 4px 10px; border-radius: 6px; }
+  nav a:hover { border-color: var(--nhan); color: var(--nhan); }
+  section { background: var(--giay); border: 1px solid var(--ke); border-radius: 10px; padding: 18px 22px 20px; margin-bottom: 16px; }
+  section h2 { margin: 0 0 10px; font-size: 22px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .so { display: inline-flex; width: 30px; height: 30px; border-radius: 50%; background: var(--muc); color: #fff;
+        align-items: center; justify-content: center; font-size: 15px; flex: none; }
+  .gio { font-size: 14px; font-weight: 500; color: var(--phu); }
+  .cot { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; }
+  @media (max-width: 760px) { .cot { grid-template-columns: 1fr; } }
+  .nhan-cot { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--phu); margin: 4px 0 6px; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin: 3px 0; }
+  .mo { display: flex; flex-direction: column; gap: 7px; }
+  .mo a { display: block; text-decoration: none; color: var(--nhan); background: var(--nhan-nen); border-radius: 7px;
+          padding: 8px 12px; font-weight: 600; font-size: 15px; border: 1px solid transparent; }
+  .mo a:hover { border-color: var(--nhan); }
+  .mo a small { display: block; color: var(--phu); font-weight: 400; font-size: 13px; }
+  .so-lieu { margin-top: 12px; border-top: 1px dashed var(--ke); padding-top: 10px; font-size: 15px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--ke); vertical-align: top; }
+  th { font-size: 13px; color: var(--phu); text-transform: uppercase; letter-spacing: .05em; }
+  td.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .thanh { height: 10px; background: #ebe8df; border-radius: 5px; overflow: hidden; min-width: 120px; }
+  .thanh i { display: block; height: 100%; background: var(--muc); }
+  .chu-y { background: var(--canh-nen); color: var(--canh); border-radius: 8px; padding: 10px 14px; font-size: 15px; margin-top: 10px; }
+  .cau { font-style: italic; color: var(--muc); background: #f3f1ea; border-left: 3px solid var(--muc); padding: 6px 12px; margin: 8px 0; }
+  details { border-top: 1px solid var(--ke); padding: 8px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  label { display: flex; gap: 10px; align-items: flex-start; margin: 5px 0; }
+  input[type=checkbox] { width: 18px; height: 18px; margin-top: 4px; flex: none; }
+  kbd { font-family: Consolas, monospace; font-size: 13px; border: 1px solid #999; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #fff; }
+  code { font-family: Consolas, monospace; font-size: 14px; background: #f0eee8; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>Báo cáo tiến độ đồ án</h1>
+    <div class="phu">Ứng dụng trí tuệ nhân tạo trong dự báo nhu cầu và tối ưu hóa quản lý tồn kho · Nộp 09/12/2026 · Bảo vệ 30–31/12/2026</div>
+  </div>
+  <span id="tt" class="trang-thai">Dashboard: đang kiểm tra…</span>
+</header>
+
+<nav>
+  <a href="#chuan-bi">Chuẩn bị</a><a href="#s1">1. Tổng quan</a><a href="#s2">2. Dữ liệu</a><a href="#s3">3. Luồng hệ thống</a><a href="#csdl">3b. Mở CSDL</a>
+  <a href="#gop-y">★ Theo ghi chú của thầy</a><a href="#moi">★ So với 2 tuần trước</a><a href="#hoc-sau">▶ Học sâu chạy thật</a><a href="#s4">4. Dự báo</a><a href="#s5">5. Tồn kho</a><a href="#s6">6. Tin cậy</a><a href="#s7">7. Viết đồ án</a>
+  <a href="#s8">8. Việc còn lại</a><a href="#hoi">Câu hỏi có thể gặp</a>
+</nav>
+
+<section id="chuan-bi">
+  <h2>Chuẩn bị trước giờ báo cáo <span class="gio">15 phút trước</span></h2>
+  <label><input type="checkbox"> <span>Cắm sạc, tắt ứng dụng nặng, tắt thông báo.</span></label>
+  <label><input type="checkbox"> <span>Bấm đúp <code>BAO_CAO_TIEN_DO.cmd</code> ở thư mục đồ án: mở cửa sổ dashboard (không đóng) và trang này.</span></label>
+  <label><input type="checkbox"> <span>Chờ ô góc phải trang này chuyển sang “Dashboard: đang chạy”.</span></label>
+  <label><input type="checkbox"> <span>Mở màn Dự báo, bấm “Chạy mô hình cho …” <b>một lần</b> (lần đầu mất khoảng 40 giây để học LightGBM; lúc báo cáo bấm lại sẽ nhanh).</span></label>
+  <label><input type="checkbox"> <span>Mở sẵn bản nháp PDF để kiểm tra trình xem PDF hoạt động.</span></label>
+</section>
+
+<section id="s1">
+  <h2><span class="so">1</span> Tổng quan và mức hoàn thành <span class="gio">1 phút</span></h2>
+  <div class="cot">
+    <div>
+      <div class="nhan-cot">Nói</div>
+      <ul>
+        <li>Đề tài: dùng trí tuệ nhân tạo dự báo nhu cầu từng mã hàng, rồi dùng dự báo để tính lượng đặt, điểm đặt hàng cho kho.</li>
+        <li>Phần kỹ thuật đã xong và chạy lại được từ đầu; đã có bản nháp đủ 5 chương.</li>
+        <li>Em ước tính khoảng <b>75–80%</b>: còn hoàn thiện bài viết, định dạng theo mẫu trường và sửa theo góp ý của thầy/cô.</li>
+      </ul>
+      <table style="margin-top:12px">
+        <tr><th>Phần</th><th>Mức</th><th></th></tr>
+        <tr><td>Kỹ thuật: dữ liệu, mô hình, tồn kho, CSDL, dashboard, Power BI</td><td class="r">~100%</td><td><div class="thanh"><i style="width:100%"></i></div></td></tr>
+        <tr><td>Viết đồ án: 5 chương nháp, 25 sơ đồ; còn trích dẫn, định dạng, sửa</td><td class="r">~60%</td><td><div class="thanh"><i style="width:60%"></i></div></td></tr>
+        <tr><td>Chuẩn bị bảo vệ: slide, tập nói</td><td class="r">~20%</td><td><div class="thanh"><i style="width:20%"></i></div></td></tr>
+      </table>
+      <div class="phu" style="font-size:13px;margin-top:6px">Trọng số tự đặt: kỹ thuật 50%, viết 40%, bảo vệ 10% → khoảng 76%.</div>
+    </div>
+    <div class="mo">
+      <div class="nhan-cot">Mở</div>
+      <a href="../reports/word/do_an_ban_nhap.pdf#page=2" target="_blank">Bản nháp đồ án, mục lục<small>reports/word/do_an_ban_nhap.pdf · 56 trang</small></a>
+      <a href="../docs/09_lo_trinh.md" target="_blank">Lộ trình và tiêu chí thành công<small>docs/09_lo_trinh.md, mục 1 và 1c</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="gop-y">
+  <h2><span class="so">★</span> Đã làm theo ghi chú của thầy: màn Thử nghiệm mô hình <span class="gio">3 phút, thao tác trực tiếp</span></h2>
+  <div class="cot">
+    <div>
+      <div class="nhan-cot">Nói</div>
+      <table>
+        <tr><th>Thầy ghi</th><th>Em đã làm</th></tr>
+        <tr><td>Data: mô tả input / output + nguồn</td><td>Bước 1 có khung “Đầu vào · đầu ra · nguồn”; đồ án thêm mục 3.3.5 “Dữ liệu gồm những gì” (2 bảng, số đọc từ CSDL)</td></tr>
+        <tr><td>Predict cái gì (tồn kho, thuộc tính trong CSDL)</td><td>Chọn được nhu cầu xuất kho, tồn kho cuối ngày, lượng nhập kho</td></tr>
+        <tr><td>Thuật toán: ARIMA, Regression, RNN, LSTM</td><td>Ô chọn 9 thuật toán: lặp lại tuần, trung bình trượt, ETS, ARIMA, Prophet, LightGBM, <b>hồi quy tuyến tính (Ridge)</b>, RNN, LSTM</td></tr>
+        <tr><td>Parameter (bias…)</td><td>Mọi tham số chỉnh được, có ghi giá trị đồ án dùng; thêm <b>hiệu chỉnh lệch (bias)</b>: tự đặt % hoặc tự động theo mốc trước</td></tr>
+        <tr><td>Bước 1 → bước 2 → thực thi</td><td>3 khung bước + nút Thực thi; kết quả: 6 ô chỉ số, biểu đồ dự báo, sai số theo tầm, so sánh các lần chạy</td></tr>
+        <tr><td>Biểu đồ phải có chú thích</td><td>Soát cả 30 biểu đồ dashboard và hình trong đồ án: mỗi đường, dải, vạch đều có chú giải</td></tr>
+      </table>
+      <div class="chu-y">Thao tác gợi ý (3 phút): chọn Nhóm A → thuật toán LightGBM → bấm Thực thi; đổi sang Hồi quy tuyến tính → Thực thi; bật “Tự động theo lệch của mốc trước” → Thực thi; chỉ vào biểu đồ “So sánh các lần chạy”. Mỗi lần khoảng 5–40 giây (lần đầu lâu hơn vì đọc dữ liệu).</div>
+    </div>
+    <div class="mo">
+      <div class="nhan-cot">Mở</div>
+      <a href="http://localhost:8501/thu-nghiem" target="_blank">Dashboard: màn Thử nghiệm mô hình<small>thẻ thứ 5 · localhost:8501/thu-nghiem</small></a>
+      <a href="../reports/word/do_an_tot_nghiep.pdf#page=114" target="_blank">Đồ án: mục màn Thử nghiệm mô hình<small>Chương 5, trang 114–116 · có bảng thời gian chạy</small></a>
+      <a href="../reports/word/do_an_tot_nghiep.pdf#page=40" target="_blank">Đồ án: mục 3.3.5 “Dữ liệu gồm những gì”<small>Chương 2, trang 40</small></a>
+      <a href="../reports/word/do_an_tot_nghiep.pdf#page=28" target="_blank">Đồ án: lý thuyết hồi quy tuyến tính, Ridge<small>Chương 1, trang 28</small></a>
+      <a href="../reports/so_do/do_an/2_nguoi_dung.png" target="_blank">Sơ đồ luồng người dùng, 6 màn<small>reports/so_do/do_an/2_nguoi_dung.png</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="moi">
+  <h2><span class="so">★</span> Khác gì so với 2 tuần trước (31/10 – 13/11) <span class="gio">2 phút</span></h2>
+  <div class="cot">
+    <div>
+      <div class="nhan-cot">Nói</div>
+      <ul>
+        <li><b>Dự báo:</b> vòng 3, 4 (cập nhật mỗi tuần, khoảng dự báo) → mô hình <code>ket_hop_v4</code>; vòng 5 thử 5 mô hình học sâu (LSTM, RNN, TiDE, N-HiTS, TFT) trên cả hai bộ: không đạt luật, giữ v4.</li>
+        <li><b>Dữ liệu thật:</b> dựng kho từ số bán thật M5, đối chiếu giả định với dữ liệu Dominick's; trên số thật lợi ích nhỏ hơn nhiều, ghi trung thực.</li>
+        <li><b>Theo góp ý “chưa thấy dự đoán”:</b> dự báo 28 ngày chưa xảy ra; màn Dự báo cho mô hình học lại khi bấm và giải thích từng yếu tố.</li>
+        <li><b>Tin cậy:</b> chạy lại toàn bộ 114 bước từ đầu, 226 tệp giống hệt.</li>
+        <li><b>Viết:</b> đồ án theo mẫu trường (127 trang), 25 sơ đồ, mục khó khăn và cách làm chưa thành công.</li>
+      </ul>
+      <div class="chu-y">Bằng chứng mạnh nhất: lịch sử thay đổi mã nguồn có ngày giờ trên GitHub (so phiên bản 24/10 với hiện tại) và nhật ký từng việc có ngày.</div>
+    </div>
+    <div class="mo">
+      <div class="nhan-cot">Mở</div>
+      <a href="https://github.com/tienviet1234/do_an_logistics/compare/2888784...feat/logistics-doi-chieu-so-that" target="_blank">GitHub: mọi thay đổi mã nguồn từ 24/10 đến nay<small>từng commit có ngày giờ và dòng mã đã sửa</small></a>
+      <a href="https://github.com/tienviet1234/do_an_logistics/commits/feat/logistics-doi-chieu-so-that" target="_blank">GitHub: danh sách commit theo ngày<small>nhánh feat/logistics-doi-chieu-so-that</small></a>
+      <a href="../docs/10_bao_cao_giai_doan_2.md" target="_blank">Nhật ký thực hiện có ngày (mục 14, các dòng 31/10 – 13/11)<small>docs/10_bao_cao_giai_doan_2.md</small></a>
+      <a href="../reports/word/bao_cao_tong_hop_do_an.pdf" target="_blank">Báo cáo bản ngày 01/11 (để so)<small>reports/word/bao_cao_tong_hop_do_an.pdf</small></a>
+      <a href="../reports/word/do_an_tot_nghiep.pdf" target="_blank">Đồ án theo mẫu trường, bản hiện tại<small>reports/word/do_an_tot_nghiep.pdf · 136 trang</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="hoc-sau">
+  <h2><span class="so">▶</span> Huấn luyện học sâu chạy thật trên card đồ họa <span class="gio">4 phút, chạy song song khi đang nói</span></h2>
+  <div class="cot">
+    <div>
+      <div class="nhan-cot">Làm</div>
+      <ul>
+        <li>Bấm đúp <code>DEMO_HOC_SAU.cmd</code> ở thư mục đồ án. Mở 2 cửa sổ: một cửa sổ <code>nvidia-smi</code> cho thấy card đồ họa RTX 3050 đang chạy, một cửa sổ huấn luyện.</li>
+        <li>Chương trình dùng <b>đúng mã huấn luyện của đồ án</b> (<code>src/mo_hinh_dl.py</code>), không đọc kết quả có sẵn: kiểm tra không nhìn trước, học LSTM 3 mô hình × 30 lượt, in loss từng lượt giảm dần, dự báo 28 ngày cho 121 mã.</li>
+        <li>Cuối cùng so với dự báo <b>đã lưu</b> từ lần chạy chính: thử ngày 13/11 lệch lớn nhất 0,000012 đơn vị trên 3.388 dòng → <b>trùng</b>. Nghĩa là kết quả trong đồ án đúng là do mã này tạo ra.</li>
+      </ul>
+      <div class="cau">“Em cho máy học lại ngay bây giờ bằng đúng mã của đồ án; thầy/cô thấy loss giảm qua từng lượt, và dự báo vừa học trùng với dự báo em đã báo cáo.”</div>
+    </div>
+    <div class="mo">
+      <div class="nhan-cot">Mở</div>
+      <a href="../src/demo_hoc_sau.py" target="_blank">Chương trình chạy biểu diễn<small>src/demo_hoc_sau.py</small></a>
+      <a href="../src/mo_hinh_dl.py" target="_blank">Mã huấn luyện LSTM / RNN của đồ án<small>src/mo_hinh_dl.py (hàm hoc, make_model)</small></a>
+      <a href="../src/mo_hinh_nf.py" target="_blank">Mã huấn luyện TiDE, N-HiTS, TFT<small>src/mo_hinh_nf.py</small></a>
+      <a href="../reports/chay_lai/tung_buoc/52.log" target="_blank">Nhật ký lần chạy thật: LSTM, 52 mốc<small>reports/chay_lai/tung_buoc/52.log · “Thiet bi cuda”</small></a>
+      <a href="../reports/chay_lai/tung_buoc/91.log" target="_blank">Nhật ký lần chạy thật: TiDE trên GPU<small>reports/chay_lai/tung_buoc/91.log</small></a>
+      <a href="../reports/chay_lai/nhat_ky_chay_lai.log" target="_blank">Nhật ký tổng 114 bước, giờ bắt đầu từng bước<small>bước 51–57 LSTM/RNN, 91–108 TiDE/N-HiTS/TFT</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="so">2</span> Dữ liệu: hai bộ, nói rõ phần nào thật <span class="gio">1,5 phút</span></h2>
+  <div class="cot">
+    <div>
+      <div class="nhan-cot">Nói</div>
+      <ul>
+        <li><b>Bộ M5</b> (số bán thật của Walmart): dùng để kiểm chứng dự báo trên số thật.</li>
+        <li><b>Bộ mô phỏng</b> (kho tổng chuỗi siêu thị, 121 mã): có đủ nhập, xuất, tồn, lead time, chi phí để làm nghiệp vụ kho, vì M5 không có các số này.</li>
+        <li>Mỗi kết quả trong đồ án đều ghi rõ là trên bộ nào; phần nào là giả định có bảng riêng (mục 3.3.4).</li>
+      </ul>
+      <div class="cau">“Em dùng số thật để kiểm chứng phần dự báo, dùng dữ liệu mô phỏng cho phần nghiệp vụ kho mà số thật không có.”</div>
+    </div>
+    <div class="mo">
+      <div class="nhan-cot">Mở</div>
+      <a href="http://localhost:8501/du-lieu" target="_blank">Dashboard: màn Dữ liệu &amp; phương pháp<small>“Dữ liệu này là gì”, mùa vụ, ABC × XYZ</small></a>
+      <a href="../reports/word/do_an_ban_nhap.pdf#page=28" target="_blank">Đồ án mục 3.3.4: phần nào thật, phần nào giả định<small>trang 28</small></a>
+      <a href="../reports/so_do/do_an/5_lam_sach.png" target="_blank">Sơ đồ làm sạch dữ liệu<small>5_lam_sach.png</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="so">3</span> Luồng hệ thống và cơ sở dữ liệu <span class="gio">1,5 phút</span></h2>
+  <div class="cot">
+    <div>
+      <div class="nhan-cot">Nói</div>
+      <ul>
+        <li>Dữ liệu thô → làm sạch → đặc trưng → mô hình → nạp CSDL → dự báo tương lai, tồn kho → dashboard, Power BI, báo cáo.</li>
+        <li>Mỗi khâu là một chương trình chạy lại được; mọi kết quả ghi vào một CSDL SQLite <b>21 bảng, 18 khóa ngoại</b>, mỗi lần nạp tự kiểm tra toàn vẹn.</li>
+        <li>Đây là phần thầy/cô giao tuần 24/10 (luồng hệ thống, đẩy dữ liệu qua database).</li>
+      </ul>
+    </div>
+    <div class="mo">
+      <div class="nhan-cot">Mở</div>
+      <a href="../reports/so_do/do_an/1_luong_du_lieu.png" target="_blank">Sơ đồ luồng dữ liệu tổng thể<small>1_luong_du_lieu.png</small></a>
+      <a href="../reports/so_do/do_an/4_erd.png" target="_blank">ERD cơ sở dữ liệu<small>4_erd.png · đọc thẳng từ database/schema.sql</small></a>
+      <a href="luong_he_thong.html" target="_blank">Trang luồng hệ thống (bản trình bày cho hội đồng)<small>trinh_bay/luong_he_thong.html</small></a>
+      <a href="../reports/so_do/do_an/10_nap_csdl.png" target="_blank">Sơ đồ nạp CSDL và kiểm tra toàn vẹn<small>10_nap_csdl.png</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="csdl">
+  <h2><span class="so">3b</span> Mở cơ sở dữ liệu: dữ liệu đã được làm gì <span class="gio">2–3 phút, chọn 4–5 bước</span></h2>
+  <div class="cot">
+    <div>
+      <div class="nhan-cot">Làm</div>
+      <ul>
+        <li>Bấm đúp <code>MO_CSDL.cmd</code>: DB Browser for SQLite mở <code>data/kho_hang.db</code> ở chế độ <b>chỉ đọc</b>, thẻ <b>Execute SQL</b> có sẵn tệp truy vấn trình bày. Lần đầu mở, chương trình chạy cả tệp một lượt (chỉ đọc, vô hại), khung kết quả hiện câu cuối là <code>ok</code>.</li>
+        <li>Mỗi bước: <b>bôi đen</b> câu SELECT dưới dòng chú thích “BƯỚC n” rồi bấm <kbd>Ctrl</kbd>+<kbd>Return</kbd>. Không bôi đen thì chạy cả tệp, chỉ hiện kết quả câu cuối.</li>
+        <li>Muốn cho xem nguyên bảng: thẻ <b>Browse Data</b>, chọn tên bảng (ví dụ <code>nhat_ky_sua_loi</code>), gõ vào ô lọc dưới tên cột.</li>
+      </ul>
+      <table>
+        <tr><th>Bước</th><th>Kết quả hiện ra</th><th>Nói</th></tr>
+        <tr><td>0</td><td>21 bảng và số dòng</td><td>Mọi khâu ghi vào một CSDL chung, tạo lại từ <code>schema.sql</code> mỗi lần nạp.</td></tr>
+        <tr><td>1</td><td>SKU001 ngày 24/05/2024: thô 19.301 → đã sửa 193; ngày 10/11/2024 thiếu → 176</td><td>Sửa bằng đẳng thức tồn kho, không đoán bằng trung bình; 157 dòng nhập sai, 530 dòng thiếu.</td></tr>
+        <tr><td>2–3</td><td>Thô 132.814 dòng, sạch 132.616, 198 cặp trùng; 0 dòng lệch đẳng thức tồn kho</td><td>Bản sạch khớp: tồn cuối = tồn đầu + nhập − xuất ở mọi dòng.</td></tr>
+        <tr><td>4</td><td>Ngày hết hàng: đã bán ít hơn nhu cầu thật; 4.225 dòng (3,19%)</td><td>Ngày hết hàng là “nhu cầu bị che”, loại khỏi huấn luyện.</td></tr>
+        <tr><td>5–6</td><td>Tết, Trung thu, bão (không biết trước); ma trận ABC × XYZ</td><td>Lịch sự kiện thành đặc trưng; phân nhóm tính trên tập huấn luyện.</td></tr>
+        <tr><td>7</td><td>26 mô hình xếp theo WMAPE test; <code>ket_hop_v4</code> đứng thứ 5, ghi “DUOC CHON”</td><td>Chọn bằng luật trên validation2 trước khi mở test; mô hình đứng trên WMAPE thấp hơn nhưng dự báo thiếu nhiều hơn. Chọn theo test là nhìn trước.</td></tr>
+        <tr><td>8</td><td>Mứt Tết 15/01–20/02/2026: thực tế 19.315, dự báo 18.711; ngày 13/02 thực tế 2.440 nằm trong khoảng 80% (109–3.713)</td><td>Mô hình bắt được đỉnh Tết, kèm khoảng tin cậy.</td></tr>
+        <tr><td>9</td><td>28 ngày 01/10–28/10/2026, chưa xảy ra</td><td>Đây là dự báo tương lai thật sự, chưa có số để so.</td></tr>
+        <tr><td>10–11</td><td>SS, ROP, EOQ của SKU001; mô phỏng: 01/12/2025 tồn 1.460 &lt; ROP 3.573 → đặt 1.589, hàng về 05/12</td><td>Dự báo → tham số → quyết định đặt hàng từng ngày.</td></tr>
+        <tr><td>12–13</td><td>Chi phí liên quan (triệu đồng): AI 5.330 · AI + hiệu chỉnh 5.828 · hiện trạng 6.460 · dự báo mốc 9.011; tỷ lệ đáp ứng 95,3–95,8% so với 93,6%</td><td>Kết quả 12 tháng kiểm tra; thử độ nhạy khi hàng về trễ, chi phí tăng.</td></tr>
+        <tr><td>14</td><td>Nhật ký nạp “thanh_cong”; khóa ngoại 0 dòng lỗi; toàn vẹn <code>ok</code></td><td>Mỗi lần nạp tự kiểm tra, ghi nhật ký.</td></tr>
+      </table>
+      <div class="cau">“Em đi theo hành trình của dữ liệu: từ bản thô có lỗi, sửa thế nào, đến dự báo, tham số tồn kho và quyết định đặt hàng từng ngày, tất cả nằm trong một cơ sở dữ liệu.”</div>
+    </div>
+    <div class="mo">
+      <div class="nhan-cot">Mở</div>
+      <a href="../MO_CSDL.cmd">Mở CSDL (chỉ đọc) kèm truy vấn<small>MO_CSDL.cmd · bấm đúp trong thư mục nếu trình duyệt chặn</small></a>
+      <a href="../database/truy_van_trinh_bay.sql" target="_blank">Tệp truy vấn trình bày, 15 bước<small>database/truy_van_trinh_bay.sql</small></a>
+      <a href="../database/schema.sql" target="_blank">Định nghĩa 21 bảng, 18 khóa ngoại, 5 khung nhìn<small>database/schema.sql</small></a>
+      <a href="../reports/so_do/do_an/4_erd.png" target="_blank">ERD<small>4_erd.png</small></a>
+      <a href="../MO_CSDL_SO_SANH.cmd">So sánh M5 với bộ mô phỏng trong CSDL<small>MO_CSDL_SO_SANH.cmd · 9 câu SS1–SS9, chạy câu ATTACH trước</small></a>
+      <a href="../database/so_sanh_m5_mo_phong.sql" target="_blank">Tệp truy vấn so sánh<small>database/so_sanh_m5_mo_phong.sql</small></a>
+      <a href="../DASHBOARD_M5.cmd">Dashboard chạy trên số bán thật M5<small>DASHBOARD_M5.cmd · cổng 8503, chạy song song với 8501</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="so">4</span> Dự báo: chọn mô hình theo luật, kết quả <span class="gio">2,5 phút</span></h2>
+  <div class="cot">
+    <div>
+      <div class="nhan-cot">Nói</div>
+      <ul>
+        <li>Mọi mô hình qua cùng một khung: kiểm định cuốn chiếu, dự báo 28 ngày, chia tập theo thời gian.</li>
+        <li>Luật chọn ghi <b>trước</b> khi chạy: chỉ thay mô hình nếu WMAPE giảm ≥ 0,005 và |Bias| tăng ≤ 1 điểm, chọn trên validation2; test chỉ chạy một lần để báo cáo.</li>
+        <li>Qua 5 vòng, mô hình đang dùng là <b>ket_hop_v4</b> (LightGBM + Prophet theo nhóm XYZ, cập nhật mỗi tuần).</li>
+        <li><b>Nói trung thực:</b> trên số thật M5, mức giảm chỉ 13,8% so với trung bình trượt (trên bộ mô phỏng là 39%).</li>
+        <li>Demo: bấm “Chạy mô hình”, chọn một ngày để xem vì sao ra con số.</li>
+      </ul>
+      <div class="so-lieu">
+        <table>
+          <tr><th>Tập test, bộ mô phỏng</th><th>WMAPE</th><th>Bias</th></tr>
+          <tr><td><b>ket_hop_v4 (đang dùng)</b></td><td class="r"><b>0,356</b></td><td class="r">+3,0%</td></tr>
+          <tr><td>Trung bình trượt 28 ngày, cập nhật tuần</td><td class="r">0,584</td><td class="r">−0,2%</td></tr>
+          <tr><td>Seasonal Naive</td><td class="r">0,773</td><td class="r">−11,0%</td></tr>
+        </table>
+        <div class="phu" style="font-size:13px;margin-top:4px">Giảm 54% so với Seasonal Naive, 39% so với trung bình trượt. Nguồn: đồ án Bảng 4.x (trang 40), reports/so_lieu_do_an.md mục 2.</div>
+      </div>
+    </div>
+    <div class="mo">
+      <div class="nhan-cot">Mở</div>
+      <a href="../reports/so_do/do_an/8_chon_mo_hinh.png" target="_blank">Sơ đồ luật chọn mô hình<small>8_chon_mo_hinh.png</small></a>
+      <a href="../reports/so_do/do_an/9_cac_vong.png" target="_blank">Sơ đồ 5 vòng cải tiến<small>9_cac_vong.png</small></a>
+      <a href="../reports/word/do_an_ban_nhap.pdf#page=40" target="_blank">Đồ án: bảng kết quả test, ghi nhận trung thực<small>mục 4.5.6–4.5.7, trang 40</small></a>
+      <a href="../reports/word/do_an_ban_nhap.pdf#page=41" target="_blank">Đồ án: kết quả trên số thật M5<small>mục 4.6, trang 41</small></a>
+      <a href="http://localhost:8501/du-bao" target="_blank">Dashboard: màn Dự báo (demo chạy mô hình)<small>bấm “Chạy mô hình cho …”, chọn ngày</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="so">5</span> Tồn kho: trước – sau và nghiệp vụ hằng ngày <span class="gio">2,5 phút</span></h2>
+  <div class="cot">
+    <div>
+      <div class="nhan-cot">Nói</div>
+      <ul>
+        <li>Mô phỏng vận hành kho 12 tháng cho 121 mã; mọi chính sách dùng chung nhu cầu thật, lead time thực tế, chi phí.</li>
+        <li>Mỗi ngày: tính SS, ROP từ dự báo; nếu tồn + hàng đang về ≤ ROP thì đặt (EOQ cho nhóm X, Y; đặt đến mức cho nhóm Z).</li>
+        <li>Người lập kế hoạch duyệt / sửa / bỏ qua từng dòng, tải phiếu đặt hàng theo nhà cung cấp.</li>
+        <li><b>Nói trung thực:</b> trên kho dựng từ số thật M5, lợi ích gần như biến mất (chi phí chỉ giảm 1,7% so với dự báo mốc).</li>
+      </ul>
+      <div class="so-lieu">
+        <table>
+          <tr><th>Test, mức phục vụ 95%</th><th>AI + hiệu chỉnh</th><th>Hiện trạng</th></tr>
+          <tr><td>Fill Rate</td><td class="r"><b>95,82%</b></td><td class="r">93,57%</td></tr>
+          <tr><td>Ngày-mã thiếu hàng</td><td class="r"><b>735</b> (−53%)</td><td class="r">1.564</td></tr>
+          <tr><td>Tồn kho bình quân (triệu đồng)</td><td class="r"><b>11.906</b> (−0,7%)</td><td class="r">11.994</td></tr>
+          <tr><td>Chi phí liên quan</td><td class="r"><b>−9,8%</b></td><td class="r">gốc</td></tr>
+        </table>
+        <div class="phu" style="font-size:13px;margin-top:4px">So với dự báo mốc cùng công thức: chi phí liên quan −35%. Nguồn: reports/ton_kho_so_sanh.md, đồ án mục 4.7.3 (trang 44).</div>
+      </div>
+    </div>
+    <div class="mo">
+      <div class="nhan-cot">Mở</div>
+      <a href="../reports/so_do/do_an/12_dat_hang_moi_ngay.png" target="_blank">Sơ đồ nghiệp vụ đặt hàng mỗi ngày<small>12_dat_hang_moi_ngay.png</small></a>
+      <a href="http://localhost:8501/ket-qua" target="_blank">Dashboard: Kịch bản &amp; kết quả<small>trước – sau, theo nhóm XYZ, thử độ nhạy</small></a>
+      <a href="http://localhost:8501/" target="_blank">Dashboard: Hôm nay (duyệt đơn, tải phiếu)<small>bấm Duyệt / Sửa / Bỏ qua, “Tải phiếu đặt hàng”</small></a>
+      <a href="../reports/word/do_an_ban_nhap.pdf#page=44" target="_blank">Đồ án: kết quả tồn kho hai bộ<small>mục 4.7.3–4.7.4, trang 44–45</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="so">6</span> Độ tin cậy: chạy lại từ đầu ra đúng kết quả <span class="gio">1 phút</span></h2>
+  <div class="cot">
+    <div>
+      <div class="nhan-cot">Nói</div>
+      <ul>
+        <li>Em chạy lại toàn bộ đề tài trên một bản sạch chỉ có mã nguồn và dữ liệu đầu vào: <b>114 bước, 11 giờ máy</b>.</li>
+        <li>So từng tệp kết quả với bản cũ: <b>226 tệp giống hệt</b>; 8 tệp khác nhưng không lệch con số nào (đã giải thích từng tệp).</li>
+        <li>Mọi con số trong đồ án lấy từ sổ số liệu sinh tự động, không ghi tay.</li>
+      </ul>
+    </div>
+    <div class="mo">
+      <div class="nhan-cot">Mở</div>
+      <a href="../reports/chay_lai/README.md" target="_blank">Tóm tắt kết quả chạy lại, 8 tệp khác vì sao<small>reports/chay_lai/README.md</small></a>
+      <a href="../reports/chay_lai/nhat_ky_chay_lai.log" target="_blank">Nhật ký 114 bước<small>dòng cuối: XONG 114 / 114 buoc, tong 11.0 gio</small></a>
+      <a href="../reports/so_do/do_an/19_chay_lai.png" target="_blank">Sơ đồ chạy lại và đối chiếu<small>19_chay_lai.png</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="s7">
+  <h2><span class="so">7</span> Viết đồ án và sơ đồ <span class="gio">1 phút</span></h2>
+  <div class="cot">
+    <div>
+      <div class="nhan-cot">Nói</div>
+      <ul>
+        <li>Bản nháp đủ 5 chương (khoảng 23.000 chữ, 56 trang khi ghép).</li>
+        <li>25 sơ đồ: tổng quan, use case, ERD và luồng của từng chức năng; mỗi sơ đồ có tệp draw.io để sửa theo góp ý.</li>
+        <li>Đang hoàn thiện: 10 chỗ cần trích dẫn, kiểm tra tài liệu tham khảo, định dạng theo mẫu trường.</li>
+      </ul>
+    </div>
+    <div class="mo">
+      <div class="nhan-cot">Mở</div>
+      <a href="../reports/word/do_an_ban_nhap.pdf" target="_blank">Bản nháp đồ án (PDF)<small>reports/word/do_an_ban_nhap.pdf</small></a>
+      <a href="../reports/so_do/do_an/3_use_case.png" target="_blank">Sơ đồ use case<small>3_use_case.png</small></a>
+      <a href="../reports/so_do/do_an/21_duyet_don.png" target="_blank">Ví dụ sơ đồ một chức năng: duyệt đơn<small>21_duyet_don.png</small></a>
+      <a href="../reports/so_do/do_an/" target="_blank">Thư mục toàn bộ sơ đồ<small>reports/so_do/do_an/ (danh_sach_hinh.md)</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="s8">
+  <h2><span class="so">8</span> Việc còn lại và xin ý kiến <span class="gio">1,5 phút</span></h2>
+  <div class="cot">
+    <div>
+      <div class="nhan-cot">Nói</div>
+      <table>
+        <tr><th>Thời gian</th><th>Việc</th></tr>
+        <tr><td>đến 29/11</td><td>Điền 4 chỗ trích dẫn còn lại, đọc lại toàn văn bản (136 trang)</td></tr>
+        <tr><td>30/11–06/12</td><td>Gửi thầy/cô bản đầy đủ, sửa theo góp ý</td></tr>
+        <tr><td>01–08/12</td><td>Định dạng theo mẫu trường, đọc lại, in</td></tr>
+        <tr><td><b>09/12</b></td><td><b>Nộp</b>; sau đó làm slide, tập bảo vệ</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="nhan-cot">Xin ý kiến thầy/cô</div>
+      <ul>
+        <li>Thầy/cô đồng ý cách dùng dữ liệu: <b>M5 cho dự báo, dữ liệu mô phỏng cho nghiệp vụ kho</b> không?</li>
+        <li>Xin mẫu trình bày đồ án của khoa/trường.</li>
+        <li>Đưa bao nhiêu sơ đồ vào thân bài, phần còn lại để phụ lục?</li>
+        <li>Có cần thêm phần tích hợp ERP (ví dụ Odoo, quy trình mua hàng) không?</li>
+        <li>“Regression” trong ghi chú: LightGBM (hồi quy cây) đã đủ, hay cần hồi quy tuyến tính trong cả bảng kết quả chính Chương 4? (Hiện Ridge chỉ có trên màn Thử nghiệm; đưa vào bảng chính phải chấm thêm trên tập kiểm tra.)</li>
+        <li>“Bias”: thầy muốn là chỉ số sai số hay tham số hiệu chỉnh? (Em đã làm cả hai.)</li>
+        <li>“Thuộc tính trong CSDL”: 3 đại lượng hiện có đã đủ, hay cần chọn bất kỳ cột nào?</li>
+        <li>Bộ M5 tải từ Zenodo (người khác đăng lại): trích dẫn bài báo M5 gốc có được không?</li>
+      </ul>
+      <div class="chu-y">Câu hỏi đầu tiên là rủi ro lớn nhất: nếu chưa được đồng ý thì Chương 3–4 phải sửa nhiều. Nhớ ghi lại câu trả lời.</div>
+    </div>
+  </div>
+</section>
+
+<section id="hoi">
+  <h2>Câu hỏi có thể gặp: trả lời và mở ở đâu</h2>
+  <details><summary>Dữ liệu mô phỏng thì kết quả có đáng tin không?</summary>
+    <p>Em không dùng riêng dữ liệu mô phỏng để kết luận: phần dự báo được kiểm lại trên số bán thật M5, và em ghi rõ trên số thật mức cải thiện nhỏ hơn nhiều (13,8% so với 39%). Phần nào là giả định có bảng riêng.
+    Mở: <a href="../reports/word/do_an_ban_nhap.pdf#page=28" target="_blank">mục 3.3.4 (trang 28)</a>, <a href="../reports/word/do_an_ban_nhap.pdf#page=41" target="_blank">mục 4.6 (trang 41)</a>.</p></details>
+  <details><summary>Trên test RNN (0,349) tốt hơn mô hình đang dùng (0,356), sao không chọn RNN?</summary>
+    <p>Vì luật chọn ghi trước và chỉ chọn trên validation2; chọn theo test là “chọn theo đề thi”. Em ghi trung thực các mô hình thấp hơn trên test (RNN, LSTM, hai phương án ghép), đổi lại chúng dự báo thiếu nhiều hơn (Bias +4,8% đến +7,2%).
+    Mở: <a href="../reports/word/do_an_ban_nhap.pdf#page=40" target="_blank">mục 4.5.6 (trang 40)</a>, <a href="../reports/so_do/do_an/8_chon_mo_hinh.png" target="_blank">sơ đồ luật</a>.</p></details>
+  <details><summary>Có rò rỉ dữ liệu tương lai vào mô hình không?</summary>
+    <p>Chia tập theo thời gian; tại mỗi mốc chỉ dùng dữ liệu đến mốc và các thông tin biết trước (lịch, lễ, khuyến mãi đã lên lịch); phân nhóm ABC/XYZ chỉ tính trên tập huấn luyện. Với học sâu, em kiểm tra: đổi toàn bộ nhu cầu sau mốc thành số ngẫu nhiên thì đầu vào mô hình không đổi.
+    Mở: <a href="../reports/word/do_an_ban_nhap.pdf#page=36" target="_blank">mục 4.4 (trang 36)</a>, <a href="../reports/so_do/do_an/7_kiem_dinh_cuon_chieu.png" target="_blank">sơ đồ kiểm định cuốn chiếu</a>.</p></details>
+  <details><summary>“Hiện trạng” để so sánh là gì?</summary>
+    <p>Bộ mô phỏng: đơn hàng có sẵn trong dữ liệu, người lập kế hoạch biết trước đường nhu cầu kỳ vọng, chỉ lệch ±10%, tức là đối thủ mạnh hơn thực tế. So sánh chính là AI với dự báo mốc dùng cùng công thức, chỉ khác dự báo.
+    Mở: <a href="../reports/word/do_an_ban_nhap.pdf#page=43" target="_blank">mục 4.7.1 (trang 43)</a>.</p></details>
+  <details><summary>Dashboard có ghi dữ liệu không? Quyết định duyệt đơn lưu ở đâu?</summary>
+    <p>Dashboard chỉ đọc CSDL. Quyết định duyệt / sửa / bỏ qua chỉ giữ trong phiên làm việc; đầu ra là tệp phiếu đặt hàng CSV theo nhà cung cấp.
+    Mở: <a href="../reports/so_do/do_an/21_duyet_don.png" target="_blank">sơ đồ duyệt đơn</a>, <a href="http://localhost:8501/" target="_blank">màn Hôm nay</a>.</p></details>
+  <details><summary>Hồi quy tuyến tính sao không có trong bảng kết quả chính?</summary>
+    <p>Hồi quy Ridge được thêm theo góp ý để so sánh trên màn Thử nghiệm mô hình. Bảng kết quả chính chấm trên tập kiểm tra đúng một lần với cấu hình đã chốt; đưa thêm thuật toán vào lúc này là xem tập kiểm tra rồi mới chọn, nên em giữ nó ở màn thử nghiệm (chạy trên giai đoạn kiểm định).
+    Mở: <a href="http://localhost:8501/thu-nghiem" target="_blank">màn Thử nghiệm mô hình</a>, <a href="../reports/word/do_an_tot_nghiep.pdf#page=114" target="_blank">Chương 5, trang 114</a>.</p></details>
+  <details><summary>Hiệu chỉnh lệch tự động có dùng số liệu tương lai không?</summary>
+    <p>Không. Hệ số = tổng thực tế ÷ tổng dự báo của mốc 28 ngày trước; khoảng đó kết thúc đúng ngày mốc nên chỉ dùng số đã có. Có kiểm thử tự động: đổi hết số sau mốc thành số rác thì dự báo không đổi. Màn hình hiện cả sai số trước và sau hiệu chỉnh; quanh Tết hiệu chỉnh có thể làm sai số tăng, em ghi rõ.
+    Mở: <a href="http://localhost:8501/thu-nghiem" target="_blank">màn Thử nghiệm mô hình</a>.</p></details>
+  <details><summary>Có phần nào làm mà không thành công không?</summary>
+    <p>Có: cảnh báo dự báo bắt đầu lệch, thử hai vòng theo luật ghi trước, không ngưỡng nào đạt nên em ghi là kết quả âm tính, không đưa vào dashboard. Hiệu chỉnh lệch ở khâu dự báo và cảnh báo bão cũng bị loại theo luật.
+    Mở: <a href="../reports/word/do_an_ban_nhap.pdf#page=48" target="_blank">mục 4.8.1 (trang 48)</a>.</p></details>
+</section>
+
+<p class="phu" style="font-size:13px">Số trang PDF theo bản nháp tạo ngày 13/11/2026. Mở trang này bằng tệp <code>BAO_CAO_TIEN_DO.cmd</code> để dashboard cùng chạy.</p>
+</main>
+<script>
+  // Dashboard co dang chay khong (no-cors: chi biet ket noi duoc hay khong)
+  const tt = document.getElementById("tt");
+  async function kiem() {
+    try {
+      await fetch("http://localhost:8501/_stcore/health", { mode: "no-cors", cache: "no-store" });
+      tt.textContent = "Dashboard: đang chạy"; tt.classList.add("on");
+    } catch (e) {
+      tt.textContent = "Dashboard: chưa chạy (bấm BAO_CAO_TIEN_DO.cmd)"; tt.classList.remove("on");
+    }
+  }
+  kiem(); setInterval(kiem, 5000);
+</script>
+</body>
+</html>

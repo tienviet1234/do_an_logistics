@@ -1,0 +1,242 @@
+[10/11 22:05] 01 ap gia thi truong
+   xong 3s
+[10/11 22:05] 02 lam sach
+   xong 2s
+[10/11 22:05] 03 dac trung
+   xong 5s
+[10/11 22:05] 04 EDA
+   xong 48s
+[10/11 22:06] 05 Naive, Seasonal Naive
+   xong 20s
+[10/11 22:07] 06 mo hinh moc
+   xong 4064s
+[10/11 23:14] 07 Prophet
+   xong 1489s
+[10/11 23:39] 08 LightGBM
+   xong 147s
+[10/11 23:42] 09 chon mo hinh vong 1
+   xong 8s
+[10/11 23:42] 10 TB truot validation2
+   xong 14s
+[10/11 23:42] 11 LightGBM validation2
+   xong 69s
+[10/11 23:43] 12 Prophet validation2
+   xong 711s
+[10/11 23:55] 13 chon mo hinh vong 2
+   xong 11s
+[10/11 23:55] 14 vong 3 goc
+   xong 78s
+[10/11 23:56] 15 vong 3 A
+   xong 309s
+[11/11 00:02] 16 vong 3 B
+   xong 358s
+[11/11 00:08] 17 vong 3 F
+Giu may thuc suot lan chay: co; nguon: dang cam sac
+[11/11 19:46] 17 vong 3 F
+Giu may thuc suot lan chay: co; nguon: dang cam sac
+[11/11 20:13] 17 vong 3 F
+   LOI ma 3221225786 sau 4s, xem C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\nhat_ky_chay_lai/17.log
+^CGiu may thuc suot lan chay: co; nguon: dang cam sac
+[11/11 20:34] 17 vong 3 F
+   xong 1485s
+[11/11 20:59] 18 vong 3 ghep
+   xong 11s
+[11/11 20:59] 19 vong 3 test
+   xong 221s
+[11/11 21:03] 20 vong 3 bao_cao
+   xong 5s
+[11/11 21:03] 21 vong 4 rui ro
+   xong 2s
+[11/11 21:03] 22 vong 4 chay tuan lgb
+   xong 631s
+[11/11 21:14] 23 vong 4 chay tuan prophet
+   xong 1295s
+[11/11 21:35] 24 vong 4 chay tuan moc
+   xong 17s
+[11/11 21:36] 25 vong 4 B1
+   xong 2s
+[11/11 21:36] 26 vong 4 B2
+   xong 2s
+[11/11 21:36] 27 vong 4 B3
+   LOI ma 1 sau 5s, xem C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\nhat_ky_chay_lai/27.log
+Giu may thuc suot lan chay: co; nguon: dang cam sac
+[11/11 21:54] 27 nap CSDL tam (ket_hop_v3)
+   xong 82s
+[11/11 21:56] 28 vong 4 B3
+   xong 12s
+[11/11 21:56] 29 vong 4 B4
+   xong 12s
+[11/11 21:56] 30 vong 4 chay tuan lgb test
+   xong 955s
+[11/11 22:12] 31 vong 4 chay tuan prophet test
+   xong 1973s
+[11/11 22:45] 32 vong 4 chay tuan moc test
+   xong 16s
+[11/11 22:45] 33 vong 4 test
+   xong 46s
+[11/11 22:46] 34 vong 4 bao_cao
+   xong 2s
+[11/11 22:46] 35 bang so sanh
+   xong 7s
+[11/11 22:46] 36 nap CSDL
+   xong 85s
+[11/11 22:48] 37 du bao tuong lai: kiem lai
+   xong 72s
+[11/11 22:49] 38 du bao tuong lai
+   xong 100s
+[11/11 22:50] 39 ton kho
+   xong 38s
+[11/11 22:51] 40 do nhay
+   xong 380s
+[11/11 22:57] 41 chi_so_kho
+   xong 1s
+[11/11 22:57] 42 gom_don
+   xong 18s
+[11/11 22:58] 43 cham_diem_ncc
+   xong 9s
+[11/11 22:58] 44 rang_buoc_kho
+   xong 36s
+[11/11 22:58] 45 newsvendor_mua_vu
+   xong 46s
+[11/11 22:59] 46 tru_hang_live
+   xong 745s
+[11/11 23:12] 47 do_nhay_chi_phi_dat
+   xong 45s
+[11/11 23:12] 48 canh_bao_lech
+   xong 2s
+[11/11 23:12] 49 canh_bao_lech_v2
+   xong 15s
+[11/11 23:13] 50 so sanh khuyen mai
+   xong 29s
+[11/11 23:13] 51 LSTM/RNN chon_ham (GPU)
+   xong 554s
+[11/11 23:22] 52 lstm validation2 (GPU)
+   xong 864s
+[11/11 23:37] 53 rnn validation2 (GPU)
+   xong 531s
+[11/11 23:46] 54 LSTM/RNN ghep (GPU)
+   xong 16s
+[11/11 23:46] 55 lstm test (GPU)
+   xong 875s
+[12/11 00:00] 56 rnn test (GPU)
+   xong 518s
+[12/11 00:09] 57 LSTM/RNN test (GPU)
+   xong 12s
+[12/11 00:09] 58 LSTM/RNN bao_cao
+   xong 5s
+[12/11 00:09] 59 M5: dung thu muc
+   xong 8s
+[12/11 00:10] 60 M5: dac trung
+   xong 7s
+[12/11 00:10] 61 M5: tb_truot validation2
+   xong 17s
+[12/11 00:10] 62 M5: lap_tuan validation2
+   xong 17s
+[12/11 00:10] 63 M5: prophet validation2
+   xong 2454s
+[12/11 00:51] 64 M5: lightgbm validation2
+   xong 839s
+[12/11 01:05] 65 M5: rnn validation2 (GPU)
+   xong 510s
+[12/11 01:14] 66 M5: lstm validation2 (GPU)
+   xong 870s
+[12/11 01:28] 67 M5: chon
+   xong 17s
+[12/11 01:28] 68 M5: tb_truot test
+   xong 20s
+[12/11 01:29] 69 M5: lap_tuan test
+   xong 19s
+[12/11 01:29] 70 M5: prophet test
+   xong 2695s
+[12/11 02:14] 71 M5: lightgbm test
+   xong 1043s
+[12/11 02:31] 72 M5: rnn test (GPU)
+   xong 513s
+[12/11 02:40] 73 M5: lstm test (GPU)
+   xong 876s
+[12/11 02:54] 74 M5: test
+   xong 13s
+[12/11 02:55] 75 M5: bao_cao
+   xong 8s
+[12/11 02:55] 76 M5 tuong lai: kiem lai
+   xong 94s
+[12/11 02:56] 77 M5 tuong lai: RNN (GPU)
+   xong 542s
+[12/11 03:05] 78 M5 tuong lai: ghep
+   xong 133s
+[12/11 03:08] 79 Dominick's gop
+   xong 205s
+[12/11 03:11] 80 Dominick's tinh
+   xong 124s
+[12/11 03:13] 81 M5 kho: dung
+   xong 10s
+[12/11 03:13] 82 M5 kho: nap CSDL
+   xong 23s
+[12/11 03:14] 83 M5 kho: ton kho
+   xong 38s
+[12/11 03:14] 84 M5 kho: do nhay
+   xong 361s
+[12/11 03:20] 85 M5 kho: chi_so_kho
+   xong 1s
+[12/11 03:20] 86 M5 kho: gom_don
+   xong 15s
+[12/11 03:21] 87 M5 kho: do_nhay_chi_phi_dat
+   xong 41s
+[12/11 03:21] 88 M5 kho: canh_bao_lech
+   xong 2s
+[12/11 03:21] 89 M5 kho: canh_bao_lech_v2
+   xong 15s
+[12/11 03:22] 90 Dominick's sau doi chieu
+   xong 168s
+[12/11 03:24] 91 NF mo phong: tide validation2 (GPU)
+   xong 469s
+[12/11 03:32] 92 NF mo phong: nhits validation2 (GPU)
+   xong 469s
+[12/11 03:40] 93 NF mo phong: tft validation2 (GPU)
+   xong 1181s
+[12/11 04:00] 94 NF mo phong: ghep
+   xong 8s
+[12/11 04:00] 95 NF mo phong: tide test (GPU)
+   xong 589s
+[12/11 04:10] 96 NF mo phong: nhits test (GPU)
+   xong 597s
+[12/11 04:20] 97 NF mo phong: tft test (GPU)
+   xong 1253s
+[12/11 04:40] 98 NF mo phong: test
+   xong 5s
+[12/11 04:41] 99 NF mo phong: bao_cao
+   xong 1s
+[12/11 04:41] 100 NF M5: tide validation2 (GPU)
+   xong 516s
+[12/11 04:49] 101 NF M5: nhits validation2 (GPU)
+   xong 527s
+[12/11 04:58] 102 NF M5: tft validation2 (GPU)
+   xong 993s
+[12/11 05:15] 103 NF M5: ghep
+   xong 8s
+[12/11 05:15] 104 NF M5: tide test (GPU)
+   xong 586s
+[12/11 05:24] 105 NF M5: nhits test (GPU)
+   xong 596s
+[12/11 05:34] 106 NF M5: tft test (GPU)
+   xong 1047s
+[12/11 05:52] 107 NF M5: test
+   xong 6s
+[12/11 05:52] 108 NF M5: bao_cao
+   xong 1s
+[12/11 05:52] 109 bang so sanh (du mo hinh)
+   xong 9s
+[12/11 05:52] 110 bieu do ket qua
+   xong 4s
+[12/11 05:52] 111 Power BI
+   xong 5s
+[12/11 05:52] 112 trang luong
+   xong 2s
+[12/11 05:52] 113 so do bao cao
+   LOI ma 1 sau 0s, xem C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\nhat_ky_chay_lai/113.log
+Giu may thuc suot lan chay: co; nguon: dang cam sac
+[12/11 06:14] 113 so so lieu
+   xong 2s
+[12/11 06:14] 114 so do bao cao
+   xong 0s
+XONG 114 / 114 buoc, tong 11.0 gio

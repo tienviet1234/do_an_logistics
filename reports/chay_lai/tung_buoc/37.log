@@ -1,0 +1,17 @@
+Kiem lai moc 2026-09-01 (moc tuan cuoi cua test)
+  LightGBM: 20s
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+22:48:27 - cmdstanpy - INFO - Chain [1] start processing
+22:48:27 - cmdstanpy - INFO - Chain [1] start processing
+22:48:27 - cmdstanpy - INFO - Chain [1] start processing
+22:48:27 - cmdstanpy - INFO - Chain [1] start processing
+22:48:27 - cmdstanpy - INFO - Chain [1] done processing
+22:48:27 - cmdstanpy - INFO - Chain [1] done processing
+22:48:28 - cmdstanpy - INFO - Chain [1] done processing
+22:48:28 - cmdstanpy - INFO - Chain [1] done processing
+  Prophet: 48s
+So dong: luu 3388, chay lai 3388, khop 3388; lech tuyet doi lon nhat 4.547e-13, tong du bao 259957.1 / 259957.1
+KET LUAN: TRUNG

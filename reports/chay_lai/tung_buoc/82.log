@@ -1,0 +1,30 @@
+Tao moi data/kho_hang.db tu database/schema.sql
+1. Danh muc
+  dm_nha_cung_cap              7 dong
+  dm_sku                     121 dong
+  phan_loai_sku              121 dong
+2. Lich va su kien
+  lich_su_kien             2,082 dong
+  lich_ngay_nghi               5 dong
+  lich_khuyen_mai            157 dong
+  su_kien_dot_bien             0 dong
+3. Giao dich
+  giao_dich_tho          234,861 dong
+  giao_dich_sach         234,861 dong
+  nhat_ky_sua_loi              0 dong
+  nhu_cau_that           234,861 dong
+4. Mo hinh va du bao
+  mo_hinh                      8 dong
+  ket_qua_mo_hinh             16 dong
+  du_bao                 667,436 dong
+
+Kiem tra toan ven:
+  [DAT] Khoa ngoai bi vi pham (PRAGMA foreign_key_check): 0
+  [DAT] Toan ven file (PRAGMA integrity_check): ok
+  [DAT] So dong giao_dich_sach = file CSV: 234861
+  [DAT] Tong qty_out trong DB = file CSV: 2218752
+  [DAT] SKU trong giao dich khong co trong danh muc: 0
+  [DAT] Dong vi pham dang thuc kho (ton cuoi = ton dau + nhap - xuat): 0
+  [DAT] Mo hinh duoc chon: ket_hop_dl
+
+Hoan tat - data/kho_hang.db: 179 MB

@@ -1,0 +1,22 @@
+Du bao tuong lai tu 2016-05-22: 2016-05-23 .. 2016-06-19
+  LightGBM: 27s
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+03:06:31 - cmdstanpy - INFO - Chain [1] start processing
+03:06:31 - cmdstanpy - INFO - Chain [1] start processing
+03:06:31 - cmdstanpy - INFO - Chain [1] start processing
+03:06:31 - cmdstanpy - INFO - Chain [1] done processing
+03:06:31 - cmdstanpy - INFO - Chain [1] start processing
+03:06:32 - cmdstanpy - INFO - Chain [1] done processing
+03:06:32 - cmdstanpy - INFO - Chain [1] done processing
+03:06:32 - cmdstanpy - INFO - Chain [1] done processing
+  Prophet: 67s
+| So sánh, trung bình mỗi ngày | Số bán / dự báo |
+|---|---:|
+| Cùng kỳ 1 năm trước (2015-05-25 … 2015-06-21) | 1.255 |
+| Cùng kỳ 2 năm trước (2014-05-26 … 2014-06-22) | 1.395 |
+| 28 ngày gần nhất trước ngày lập | 1.456 |
+| **Dự báo 28 ngày tới** | **1.350** |
+Da ghi reports/du_bao/day_du/ket_hop_dl_tuong_lai.csv: 3388 dong, thieu khoang 0

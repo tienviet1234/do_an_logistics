@@ -1,0 +1,37 @@
+validation2 k = 1 {'so_dong': 1364, 'so_phieu': 701, 'fill_rate': 99.74} 514.1
+validation2 k = 2 {'so_dong': 1364, 'so_phieu': 568, 'fill_rate': 99.76} 515.8
+validation2 k = 3 {'so_dong': 1362, 'so_phieu': 472, 'fill_rate': 99.78} 512.3
+validation2 k = 5 {'so_dong': 1364, 'so_phieu': 362, 'fill_rate': 99.82} 518.5
+# Gom đơn theo nhà cung cấp
+
+Luật ghi trước: docs/10 mục 10.6. Chính sách AI + hiệu chỉnh, mức phục vụ 95%, quy tắc lượng đặt eoq. Nguồn: số bán thật M5 (Walmart), dựng thành kho tổng; lead time, chi phí, nhà cung cấp là giả định; tỉ lệ chi phí chung của phiếu là **giả định**. Chi phí đặt ở đây tính theo dòng đặt nên hơi khác `ket_qua_ton_kho` (tính theo số ngày nhận hàng).
+
+## Validation2: chọn k (tỉ lệ 0,5)
+
+| Phương án | Dòng đặt | Số phiếu | Fill Rate | Tồn TB (tr đ) | CP đặt riêng | CP đặt gom | CP liên quan riêng | CP liên quan gom |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Chỉ gom cùng ngày | 1.361 | 953 | 99,63% | 1.539,3 | 224,6 | 190,9 | 574,7 | 541,1 |
+| k = 1 | 1.364 | 701 | 99,74% | 1.586,3 | 225,1 | 170,4 | 568,8 | 514,1 |
+| k = 2 | 1.364 | 568 | 99,76% | 1.639,6 | 225,1 | 159,4 | 581,5 | 515,8 |
+| k = 3 | 1.362 | 472 | 99,78% | 1.684,6 | 224,7 | 151,3 | 585,8 | 512,3 |
+| k = 5 | 1.364 | 362 | 99,82% | 1.798,8 | 225,1 | 142,4 | 601,2 | 518,5 |
+
+Theo luật: **đặt kèm k = 3**.
+
+## Test (chỉ báo cáo)
+
+| Phương án | Dòng đặt | Số phiếu | Fill Rate | Tồn TB (tr đ) | CP đặt riêng | CP đặt gom | CP liên quan riêng | CP liên quan gom |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Chỉ gom cùng ngày, tỉ lệ 0,3 | 1.418 | 1.008 | 99,71% | 1.623,3 | 234,0 | 213,7 | 581,4 | 561,1 |
+| Chỉ gom cùng ngày, tỉ lệ 0,5 | 1.418 | 1.008 | 99,71% | 1.623,3 | 234,0 | 200,1 | 581,4 | 547,5 |
+| Chỉ gom cùng ngày, tỉ lệ 0,7 | 1.418 | 1.008 | 99,71% | 1.623,3 | 234,0 | 186,6 | 581,4 | 534,0 |
+| Đặt kèm k = 3, tỉ lệ 0,3 | 1.427 | 473 | 99,78% | 1.758,6 | 235,5 | 188,2 | 604,3 | 557,1 |
+| Đặt kèm k = 3, tỉ lệ 0,5 | 1.427 | 473 | 99,78% | 1.758,6 | 235,5 | 156,8 | 604,3 | 525,6 |
+| Đặt kèm k = 3, tỉ lệ 0,7 | 1.427 | 473 | 99,78% | 1.758,6 | 235,5 | 125,3 | 604,3 | 494,1 |
+
+## Lợi ích đến từ đâu (test, tỉ lệ 0,5)
+
+- Mức 1, chỉ gom cùng ngày: giảm **33,8 triệu đ** chi phí liên quan, không đổi tồn kho, không đổi Fill Rate.
+- Mức 2 so với mức 1: giảm **22,0 triệu đ**, gồm đặt hàng 43,4, lưu kho -27,0, lợi nhuận mất 5,6.
+- Phần lớn lợi ích đến từ **chia sẻ chi phí phiếu** (đặt hàng 43,4 triệu đ), nên phụ thuộc giả định tỉ lệ chi phí chung; đổi lại hàng được đặt sớm hơn nên tồn kho tăng (lưu kho thêm 27,0 triệu đ).
+

@@ -1,0 +1,14 @@
+# Bao cao tao dac trung
+
+- Dau vao: 234,861 dong, 121 SKU, 2011-01-29 den 2016-05-22
+- Dau ra: 234,861 dong x 79 cot -> data/features/dac_trung.csv
+- Cot su kien (31): sk_halloween, sk_le_30_4_2_9, sk_m5_chanukahend, sk_m5_cincodemayo, sk_m5_columbusday, sk_m5_easter, sk_m5_eidaladha, sk_m5_eidalfitr, sk_m5_fathersday, sk_m5_independenceday, sk_m5_lentstart, sk_m5_lentweek2, sk_m5_martinlutherkingday, sk_m5_memorialday, sk_m5_newyear, sk_m5_orthodoxchristmas, sk_m5_orthodoxeaster, sk_m5_pesachend, sk_m5_presidentsday, sk_m5_purimend, sk_m5_ramadanstarts, sk_m5_stpatricksday, sk_m5_thanksgiving, sk_m5_veteransday, sk_noel, sk_phu_nu_vn, sk_snap_ca, sk_snap_tx, sk_snap_wi, sk_the_thao, sk_valentine
+- Ngay co bao (muc > 0): 0 ngay; ngay sale: 15; dong khuyen mai: 0
+- Dong don B2B dot bien (loai khoi huan luyen): 0
+- y_cau bo trong (het hang hoac kho dong cua): 43,617 dong
+
+## Phan loai SKU tren tap train (den 2015-05-23)
+- ABC: {'A': 41, 'B': 34, 'C': 46}  (sku_master tinh tren 36 thang: {'B': 121})
+- XYZ: {'X': 84, 'Y': 36, 'Z': 1}  (sku_master: {'Y': 121})
+- Loai nhu cau (ADI/CV2): {'smooth (đều)': 92, 'intermittent (rời rạc)': 17, 'erratic (thất thường)': 7, 'lumpy (rời rạc + thất thường)': 5}
+- SKU doi nhom ABC so voi sku_master: 87; doi XYZ: 85

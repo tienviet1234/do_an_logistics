@@ -60,19 +60,19 @@ say("## Hinh")
 tot = df.groupby("date").y.sum()
 tot_open = tot[df.groupby("date").la_ngay_nghi.max() == 0]
 fig, ax = plt.subplots(figsize=(11, 4))
-ax.plot(tot_open.index, tot_open.values, color="#b7d3f6", linewidth=0.8)
-ax.plot(tot_open.rolling(7, center=True).mean(), color=BLUE, linewidth=2)
+ax.plot(tot_open.index, tot_open.values, color="#b7d3f6", linewidth=0.8, label="Từng ngày")
+ax.plot(tot_open.rolling(7, center=True).mean(), color=BLUE, linewidth=2, label="Trung bình 7 ngày")
 ymax = tot_open.max()
 for r in lich[lich.holiday == "tet"].itertuples():
-    ax.axvspan(r.ds + pd.Timedelta(days=r.lower_window), r.ds + pd.Timedelta(days=r.upper_window), color=BAND, zorder=0)
+    ax.axvspan(r.ds + pd.Timedelta(days=r.lower_window), r.ds + pd.Timedelta(days=r.upper_window), color=BAND, zorder=0,
+               label="Mùa Tết (−28 đến +7 ngày)" if r.Index == lich[lich.holiday == "tet"].index[0] else None)
     ax.text(r.ds, ymax * 1.02, f"Tết {r.ds.year}", ha="center", fontsize=8, color=INK2)
 yagi = shock.loc[shock.su_kien.str.contains("Yagi"), "tu_ngay"].iloc[0]
-ax.axvline(yagi, color=MUTED, linestyle="--", linewidth=1)
+ax.axvline(yagi, color=MUTED, linestyle="--", linewidth=1, label="Ngày bão Yagi")
 ax.text(yagi, ymax * 0.93, " Bão Yagi", fontsize=8, color=INK2)
 ax.set_title("Tổng lượng xuất kho theo ngày, toàn kho (121 SKU)")
 ax.set_ylabel("Đơn vị / ngày")
-ax.text(0.99, 0.02, "Đường đậm: trung bình 7 ngày · Vùng xám: mùa Tết (−28 đến +7 ngày)", transform=ax.transAxes,
-        ha="right", fontsize=8, color=INK2)
+ax.legend(loc="upper left", fontsize=8.5, ncol=4, bbox_to_anchor=(0, -0.08), frameon=False)
 ax.set_ylim(0, ymax * 1.1)
 save(fig, "h01_tong_xuat_theo_ngay.png", "tổng xuất theo ngày (bỏ ngày kho đóng cửa): đỉnh lớn nhất trước Tết, đỉnh phụ tháng 9–10 (Trung thu, khai giảng, bão), Chủ nhật tụt rõ.")
 
@@ -91,8 +91,8 @@ if lump: reps.append(("Bán rời rạc (lumpy)", lump[0]))
 fig, axes = plt.subplots(len(reps) // 2 + len(reps) % 2, 2, figsize=(11, 2.4 * ((len(reps) + 1) // 2)), sharex=True)
 for ax, (lab, s) in zip(axes.flat, reps):
     ser = df[df.ma_sku == s].set_index("date").y
-    ax.plot(ser.index, ser.values, color="#b7d3f6", linewidth=0.6)
-    ax.plot(ser.rolling(7, center=True).mean(), color=BLUE, linewidth=1.6)
+    ax.plot(ser.index, ser.values, color="#b7d3f6", linewidth=0.6, label="Từng ngày")
+    ax.plot(ser.rolling(7, center=True).mean(), color=BLUE, linewidth=1.6, label="Trung bình 7 ngày")
     ten = pl.set_index("ma_sku").ten_sku[s]
     ax.set_title(f"{lab}: {s} {ten if len(ten) <= 30 else ten[:29] + '…'}", fontsize=9.5)
     ax.xaxis.set_major_locator(mdates.YearLocator()); ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
@@ -100,6 +100,7 @@ for ax, (lab, s) in zip(axes.flat, reps):
 for ax in axes.flat[len(reps):]:
     ax.set_visible(False)
 fig.suptitle("Chuỗi nhu cầu của các SKU đại diện (mỗi ô một thang đo riêng)", x=0.0, ha="left", fontweight="bold")
+fig.legend(*axes.flat[0].get_legend_handles_labels(), loc="upper right", ncol=2, fontsize=9, frameon=False)
 fig.tight_layout()
 save(fig, "h02_sku_dai_dien.png", "6 SKU đại diện cho các kiểu nhu cầu: ổn định, mùa vụ dịp lễ, tăng khi bão, rời rạc.")
 

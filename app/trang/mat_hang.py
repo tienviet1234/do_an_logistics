@@ -56,7 +56,8 @@ with trai:
         ht = C.mo_phong("hien_trang")
         y["ton_ht"] = ht[ht.ma_sku == ma].set_index("ngay").ton_cuoi.reindex(y.ngay).values
         chuoi.append(("Tồn cuối ngày: hiện trạng*", C.C_HT, "ton_ht"))
-    mau = alt.Scale(domain=[c[0] for c in chuoi], range=[c[1] for c in chuoi])
+    THEM = [("Ngày đặt hàng (vạch nhỏ)", C.HO_PHACH), ("Ngày đang xem", C.MUC)]           # lop vach / ngay dang xem cung vao chu thich
+    mau = alt.Scale(domain=[c[0] for c in chuoi] + [n for n, _ in THEM], range=[c[1] for c in chuoi] + [m for _, m in THEM])
     ten_chuoi = " : ".join(f"datum.key == '{c}' ? '{n}'" for n, _, c in chuoi) + " : ''"
     # dung chung: bieu do ton kho + dai trang thai. Mien ngay phai la alt.DateTime: Timestamp bi doi thanh chuoi ISO,
     # Vega-Lite khong hieu -> truc thoi gian hong, bieu do trong (da gap, chi thay khi chup trinh duyet that)
@@ -70,17 +71,19 @@ with trai:
     duong = goc_y.transform_fold([c for _, _, c in chuoi]).transform_calculate(chuoi=ten_chuoi).mark_line(
         strokeWidth=1.8, interpolate="step-after").encode(
         x=truc_x, y=alt.Y("value:Q", title=r.don_vi),
-        color=alt.Color("chuoi:N", scale=mau, title=None, legend=alt.Legend(orient="top")),
+        color=alt.Color("chuoi:N", scale=mau, title=None, legend=alt.Legend(orient="top", labelLimit=320)),
         strokeDash=alt.condition(alt.datum.key == "rop", alt.value([5, 3]), alt.value([1, 0])))
-    vach = goc_y.transform_filter(alt.datum.dat_hang > 0).mark_tick(color=C.HO_PHACH, thickness=2, size=10).encode(
-        x="d:T", y=alt.datum(0), tooltip=[alt.Tooltip("d:T", title="Ngày đặt", format="%d/%m/%Y"),
+    mau_them = lambda i: alt.Color("chuoi:N", scale=mau, title=None, legend=alt.Legend(orient="top", labelLimit=320))
+    vach = goc_y.transform_filter(alt.datum.dat_hang > 0).transform_calculate(chuoi=f"'{THEM[0][0]}'").mark_tick(thickness=2, size=10).encode(
+        x="d:T", y=alt.datum(0), color=mau_them(0), tooltip=[alt.Tooltip("d:T", title="Ngày đặt", format="%d/%m/%Y"),
                                             alt.Tooltip("dat_hang:Q", title="Lượng đặt", format=",.0f")])
     gan = alt.selection_point(nearest=True, on="pointerover", fields=["d"], empty=False, clear="pointerout")
     re_ = goc_y.mark_rule(color=C.MUC2).encode(
         x="d:T", opacity=alt.condition(gan, alt.value(0.6), alt.value(0)),
         tooltip=[alt.Tooltip("d:T", title="Ngày", format="%d/%m/%Y"), alt.Tooltip("ton_cuoi:Q", title="Tồn cuối", format=",.0f"),
                  alt.Tooltip("rop:Q", title="ROP", format=",.0f")]).add_params(gan)
-    vh = goc_y.transform_filter(alt.datum.dang_xem == 1).mark_rule(color=C.MUC, strokeWidth=1.5, strokeDash=[3, 2]).encode(x="d:T")
+    vh = goc_y.transform_filter(alt.datum.dang_xem == 1).transform_calculate(chuoi=f"'{THEM[1][0]}'").mark_rule(
+        strokeWidth=1.5, strokeDash=[3, 2]).encode(x="d:T", color=mau_them(1))
     C.ve_bd(alt.layer(duong, vach, re_, vh).properties(height=300))
     # dai trang thai tung ngay cua ma (1 lop o chu nhat: Streamlit 1.45 chi bat duoc cu bam tren bieu do 1 lop, va bieu do
     # duong khong nhan cu bam "gan nhat") -> bam 1 ngay de doi ngay lap phieu
@@ -93,11 +96,15 @@ with trai:
         x=alt.X("d:T", title=None, axis=None, scale=thang), x2="d2:T",
         y=alt.value(0), y2=alt.value(34),                          # o chu nhat khong co y thi cao 0: khong hien, khong bam duoc
         color=alt.Color("nhom:N", title=None, scale=alt.Scale(domain=TEN4, range=C.C_TT + ["#c9dccb", C.MUC]),
-                        legend=None),               # chu thich lam vung ve 34px gan bang 0 -> giai thich mau o ghi chu ben duoi
+                        legend=None),               # chu thich trong bieu do ep vung ve 34px -> chu thich rieng ngay duoi (HTML)
         tooltip=[alt.Tooltip("d:T", title="Ngày", format="%d/%m/%Y"), alt.Tooltip("nhom:N", title="Trạng thái"),
                  alt.Tooltip("ton_cuoi:Q", title="Tồn cuối", format=",.0f")]).add_params(sel)
     khoa_dai = f"dai_{ma}_{cs}_{t}"                                # du lieu doi -> khoa doi
     C.ve_bd(dai.properties(height=34), selection_mode="chon_ngay", key=khoa_dai, on_select=lambda: C.khi_chon_ngay(khoa_dai))
+    mau4 = C.C_TT + ["#c9dccb", C.MUC]
+    st.markdown("<style>" + "".join(f".o-tt{i} {{ background: {m}; }}" for i, m in enumerate(mau4)) + "</style>"
+                '<div class="chu-thich-dai"><b>Dải trạng thái cuối ngày</b> (bấm để lập phiếu ngày đó): '
+                + "".join(f'<span><i class="o-tt{i}"></i>{t}</span>' for i, t in enumerate(TEN4)) + "</div>", unsafe_allow_html=True)
     kq = C.q("""SELECT ma_chinh_sach, 100.0 * da_dap_ung / nhu_cau AS fr, so_ngay_thieu, ton_tb, so_lan_nhap
                 FROM ket_qua_ton_kho WHERE ma_sku = ? AND ROUND(muc_phuc_vu, 2) = ?""", (ma, C.MAIN)).set_index("ma_chinh_sach")
     C.ghi("đường bậc thang là tồn cuối mỗi ngày (bậc nhảy lên là ngày hàng về); nét đứt là ROP; vạch nhỏ phía dưới là ngày "
@@ -144,7 +151,8 @@ with trai:
     g = g.copy()
     for c, _, _ in chuoi:
         g[f"doan_{c}"] = g[c].isna().cumsum()
-    mau = alt.Scale(domain=[c[1] for c in chuoi], range=[c[2] for c in chuoi])
+    mau = alt.Scale(domain=[c[1] for c in chuoi] + (["Khoảng 80% của dự báo AI"] if gop == "Ngày" and w.thap_80.notna().any() else []),
+                    range=[c[2] for c in chuoi] + ([C.C_KHOANG80] if gop == "Ngày" and w.thap_80.notna().any() else []))
     goc_g = alt.Chart(g)
     lines = goc_g.transform_fold([c for c, _, _ in chuoi]).transform_filter("isValid(datum.value)").transform_calculate(
         chuoi=" : ".join(f"datum.key == '{c}' ? '{n}'" for c, n, _ in chuoi) + " : ''",
@@ -163,8 +171,9 @@ with trai:
         tip.append(alt.Tooltip("thap_80:Q", title="Khoảng 80%: thấp", format=",.0f"))
         tip.append(alt.Tooltip("cao_80:Q", title="Khoảng 80%: cao", format=",.0f"))
         rule = rule.encode(tooltip=tip)
-        dai = goc_g.transform_filter("isValid(datum.thap_80)").mark_area(color=C.C_AI, opacity=0.16).encode(
-            x="d:T", y="thap_80:Q", y2="cao_80:Q")
+        dai = goc_g.transform_filter("isValid(datum.thap_80)").transform_calculate(chuoi="'Khoảng 80% của dự báo AI'").mark_area().encode(
+            x="d:T", y="thap_80:Q", y2="cao_80:Q",
+            color=alt.Color("chuoi:N", scale=mau, title=None, legend=alt.Legend(orient="top", labelLimit=320)))
         lop = [dai, lines, rule]
     C.ve_bd(alt.layer(*lop).properties(height=280))
     trong = w[ok & w.thap_80.notna()]

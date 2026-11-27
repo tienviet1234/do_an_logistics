@@ -1,0 +1,101 @@
+{
+ "luoi": [
+  {
+   "pham_vi": "Một phương trình chung cho mọi mã",
+   "su_kien": true,
+   "alpha": 1.0,
+   "WMAPE": 0.6701886554225078,
+   "giay": 25
+  },
+  {
+   "pham_vi": "Một phương trình chung cho mọi mã",
+   "su_kien": true,
+   "alpha": 10.0,
+   "WMAPE": 0.66647169034459,
+   "giay": 22
+  },
+  {
+   "pham_vi": "Một phương trình chung cho mọi mã",
+   "su_kien": false,
+   "alpha": 1.0,
+   "WMAPE": 0.6454193522914378,
+   "giay": 22
+  },
+  {
+   "pham_vi": "Một phương trình chung cho mọi mã",
+   "su_kien": false,
+   "alpha": 10.0,
+   "WMAPE": 0.6442005489042106,
+   "giay": 23
+  },
+  {
+   "pham_vi": "Mỗi nhóm hàng một phương trình",
+   "su_kien": true,
+   "alpha": 1.0,
+   "WMAPE": 0.6231206939059976,
+   "giay": 38
+  },
+  {
+   "pham_vi": "Mỗi nhóm hàng một phương trình",
+   "su_kien": true,
+   "alpha": 10.0,
+   "WMAPE": 0.6044050844915473,
+   "giay": 31
+  },
+  {
+   "pham_vi": "Mỗi nhóm hàng một phương trình",
+   "su_kien": false,
+   "alpha": 1.0,
+   "WMAPE": 0.6113750727296485,
+   "giay": 25
+  },
+  {
+   "pham_vi": "Mỗi nhóm hàng một phương trình",
+   "su_kien": false,
+   "alpha": 10.0,
+   "WMAPE": 0.5958808154338864,
+   "giay": 27
+  },
+  {
+   "pham_vi": "Mỗi mã một phương trình",
+   "su_kien": true,
+   "alpha": 1.0,
+   "WMAPE": 0.5568717407803038,
+   "giay": 61
+  },
+  {
+   "pham_vi": "Mỗi mã một phương trình",
+   "su_kien": true,
+   "alpha": 10.0,
+   "WMAPE": 0.4940512621535956,
+   "giay": 54
+  },
+  {
+   "pham_vi": "Mỗi mã một phương trình",
+   "su_kien": false,
+   "alpha": 1.0,
+   "WMAPE": 0.5433990849935381,
+   "giay": 51
+  },
+  {
+   "pham_vi": "Mỗi mã một phương trình",
+   "su_kien": false,
+   "alpha": 10.0,
+   "WMAPE": 0.4893215622510877,
+   "giay": 59
+  }
+ ],
+ "chon": {
+  "pham_vi": "Mỗi mã một phương trình",
+  "su_kien": false,
+  "alpha": 10.0
+ },
+ "test": {
+  "WMAPE": 0.461,
+  "WMAPE_tuan": 0.318,
+  "MAE": 29.5849,
+  "RMSE": 117.4769,
+  "MASE": 0.9283,
+  "Bias_pct": -0.0025
+ }
+}

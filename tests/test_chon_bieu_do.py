@@ -72,10 +72,25 @@ def test_dac_ta_nhung_khong_co_bo_du_lieu_dat_ten():
     for bd in [goc.mark_line(), goc.mark_line() + goc.mark_point()]:
         spec = C.dac_ta_nhung(bd)
         assert "datasets" not in spec
-        assert "values" in spec["data"] and len(spec["data"]["values"]) == 3 and "name" not in spec["data"]
-        assert spec["data"]["values"][1]["y"] is None                      # thieu du lieu van la rong, khong thanh so
-        assert spec["data"]["values"][0]["d"].startswith("2026-01-01")      # ngay giu dung, khong doi mui gio
+        for du in ([spec["data"]] if "layer" not in spec else [lop["data"] for lop in spec["layer"]]):
+            assert "values" in du and len(du["values"]) == 3 and "name" not in du
+            assert du["values"][1]["y"] is None                            # thieu du lieu van la rong, khong thanh so
+            assert du["values"][0]["d"].startswith("2026-01-01")            # ngay giu dung, khong doi mui gio
     assert alt.data_transformers.consolidate_datasets is True             # khong de lai thay doi toan cuc cho code khac
+
+
+def test_bieu_do_nhieu_lop_khong_de_du_lieu_o_cap_ngoai():
+    """Hoi quy 26/11: Streamlit 1.45 tach data.values o cap ngoai cung ra cap nhat rieng -> bieu do nhieu lop dung chung 1 bang giu
+    du lieu lan chay truoc (o chi so man Thu nghiem). Bang phai nam o tung lop; lop co bang rieng giu nguyen bang cua no."""
+    import altair as alt
+    import pandas as pd
+    f = pd.DataFrame({"x": [1.0, 2.0], "t": ["a", "b"]})
+    b = alt.Chart(f).encode(x="x:Q", y="t:N")
+    spec = C.dac_ta_nhung(b.mark_bar() + b.mark_text())
+    assert "data" not in spec and all(len(lop["data"]["values"]) == 2 for lop in spec["layer"])
+    rieng = alt.Chart(pd.DataFrame({"x": [1.0]})).mark_rule().encode(x="x:Q")
+    spec = C.dac_ta_nhung(alt.layer(b.mark_bar(), rieng))
+    assert "data" not in spec and [len(lop["data"]["values"]) for lop in spec["layer"]] == [2, 1]
 
 
 def test_it_hon_5000_dong_van_nhung_duoc():

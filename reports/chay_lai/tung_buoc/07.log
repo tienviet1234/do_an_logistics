@@ -1,0 +1,23 @@
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+Yearly seasonality is enabled with less than 730 days (approximately 2 years) of history. The model may be under-identified, and the trend/seasonality decomposition can be unstable and dependent on the Prophet/Stan version. Consider disabling yearly seasonality or providing more history.
+Yearly seasonality is enabled with less than 730 days (approximately 2 years) of history. The model may be under-identified, and the trend/seasonality decomposition can be unstable and dependent on the Prophet/Stan version. Consider disabling yearly seasonality or providing more history.
+Yearly seasonality is enabled with less than 730 days (approximately 2 years) of history. The model may be under-identified, and the trend/seasonality decomposition can be unstable and dependent on the Prophet/Stan version. Consider disabling yearly seasonality or providing more history.
+Yearly seasonality is enabled with less than 730 days (approximately 2 years) of history. The model may be under-identified, and the trend/seasonality decomposition can be unstable and dependent on the Prophet/Stan version. Consider disabling yearly seasonality or providing more history.
+23:14:56 - cmdstanpy - INFO - Chain [1] start processing
+23:14:56 - cmdstanpy - INFO - Chain [1] start processing
+23:14:56 - cmdstanpy - INFO - Chain [1] start processing
+23:14:56 - cmdstanpy - INFO - Chain [1] start processing
+23:14:57 - cmdstanpy - INFO - Chain [1] done processing
+23:14:57 - cmdstanpy - INFO - Chain [1] done processing
+23:14:57 - cmdstanpy - INFO - Chain [1] done processing
+23:14:57 - cmdstanpy - INFO - Chain [1] done processing
+  prophet_addi/validation moc 1/6 (2025-03-31) - 38s  prophet_addi/validation moc 2/6 (2025-04-28) - 71s  prophet_addi/validation moc 3/6 (2025-05-26) - 117s  prophet_addi/validation moc 4/6 (2025-06-23) - 159s  prophet_addi/validation moc 5/6 (2025-07-21) - 199s  prophet_addi/validation moc 6/6 (2025-08-18) - 241s
+prophet_addi validation 0.434 0.285 0.379 -0.032
+  prophet_mult/validation moc 1/6 (2025-03-31) - 41s  prophet_mult/validation moc 2/6 (2025-04-28) - 87s  prophet_mult/validation moc 3/6 (2025-05-26) - 137s  prophet_mult/validation moc 4/6 (2025-06-23) - 237s  prophet_mult/validation moc 5/6 (2025-07-21) - 331s  prophet_mult/validation moc 6/6 (2025-08-18) - 446s
+prophet_mult validation 0.535 0.403 0.418 -0.108
+Chon seasonality_mode = additive (WMAPE validation 0.434)
+  prophet/test moc 1/13 (2025-09-30) - 48s  prophet/test moc 2/13 (2025-10-28) - 90s  prophet/test moc 3/13 (2025-11-25) - 130s  prophet/test moc 4/13 (2025-12-23) - 189s  prophet/test moc 5/13 (2026-01-20) - 246s  prophet/test moc 6/13 (2026-02-17) - 343s  prophet/test moc 7/13 (2026-03-17) - 408s  prophet/test moc 8/13 (2026-04-14) - 460s  prophet/test moc 9/13 (2026-05-12) - 517s  prophet/test moc 10/13 (2026-06-09) - 567s  prophet/test moc 11/13 (2026-07-07) - 636s  prophet/test moc 12/13 (2026-08-04) - 726s  prophet/test moc 13/13 (2026-09-01) - 787s
+prophet test 0.454 0.257 0.387 -0.049

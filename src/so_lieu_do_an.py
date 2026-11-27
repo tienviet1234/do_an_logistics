@@ -125,6 +125,9 @@ def tao():
         L += ["", f"Sai số trên tổng lead time (test): {so(v4['test']['test']['v4']['lead_time'], 3)}."]
     else:
         L.append(CHUA_CO)
+    bd = [x for x in doc_tep("reports/bao_cao_bieu_do_ket_qua.md") if x.startswith(("- `k10", "- `k11"))]
+    L += ["", "### 4.1. Tồn kho tính từ dự báo, độ tin cậy khoảng theo nhóm và tuần (nguồn: `reports/bao_cao_bieu_do_ket_qua.md`, "
+          "chương trình `src/bieu_do_ket_qua.py`)", ""] + (bd or [CHUA_CO])
     L += ["", "## 5. Bảng rủi ro (nguồn: `reports/rui_ro_du_bao.md`)", ""] + doc_tep("reports/rui_ro_du_bao.md")
     L += ["", "## 6. Tồn kho theo chính sách và mức phục vụ (nguồn: CSDL, `v_so_sanh_chinh_sach`)", ""]
     L += bang(["Chính sách", "Mức phục vụ", "Fill Rate", "Ngày-mã thiếu", "Tồn TB (tr đ)", "Số lần nhập", "CP đặt + lưu", "LN mất", "CP liên quan"],
@@ -168,7 +171,7 @@ def tao():
     L += ["", "### 10.6. Độ nhạy theo chi phí đặt trên bộ M5 (nguồn: `du_lieu_nguon/m5_kho/reports/do_nhay_chi_phi_dat.md`)", ""] + doc_tep("du_lieu_nguon/m5_kho/reports/do_nhay_chi_phi_dat.md")
     L += ["", "## 11. Nguồn dữ liệu công khai cần trích dẫn", "", "- M5 Forecasting: bản sao Zenodo record 12636070, gốc từ Kaggle (Walmart, University of Nicosia). Zenodo ghi CC BY 4.0, người đăng là bên thứ ba: cần hỏi giảng viên.",
           "- Dominick's Dataset: Kilts Center for Marketing, University of Chicago Booth School of Business. Chỉ dùng cho nghiên cứu học thuật, phải ghi nguồn.", "",
-          "## 12. Hình cho đồ án", "", "- Kết quả: `reports/ket_qua/k01`–`k07`. Khám phá dữ liệu: `reports/eda/h01`–`h08`. Sơ đồ: `reports/so_do/`.", "",
+          "## 12. Hình cho đồ án", "", "- Kết quả: `reports/ket_qua/k01`–`k11`. Khám phá dữ liệu: `reports/eda/h01`–`h08`. Sơ đồ: `reports/so_do/`.", "",
           "## 13. Luật và quyết định", "", "Toàn bộ luật ghi trước, kết quả từng vòng và nhật ký: `docs/10_bao_cao_giai_doan_2.md` (mục 9.4–9.9, 10.2–10.7, mục 14).", ""]
     return L
 

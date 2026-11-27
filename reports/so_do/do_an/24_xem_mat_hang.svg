@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="946" height="434" viewBox="0 0 946 434" font-family="Times New Roman" fill="#000"><defs><marker id="ten" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><marker id="ten_rong" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L11,6 L0,12" fill="none" stroke="#000" stroke-width="1.3"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><path d="M296.0,80.0 L332.0,80.0" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<path d="M614.0,80.0 L650.0,80.0" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<path d="M791.0,146.0 L791.0,220.0" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<rect x="14.0" y="14.0" width="282" height="132.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="24.0" y="45.7" font-size="21.0" text-anchor="start" font-weight="bold">1. Thông tin mã</text>
+<text x="24.0" y="72.7" font-size="21.0" text-anchor="start">• Nhóm hàng, ABC, XYZ</text>
+<text x="24.0" y="99.7" font-size="21.0" text-anchor="start">• Tồn kho 12 tháng</text>
+<text x="24.0" y="126.7" font-size="21.0" text-anchor="start">• Bấm ngày: đổi ngày phiếu</text>
+<rect x="332.0" y="14.0" width="282" height="132.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="342.0" y="45.7" font-size="21.0" text-anchor="start" font-weight="bold">2. Thử nếu</text>
+<text x="342.0" y="72.7" font-size="21.0" text-anchor="start">• Phục vụ 90–99,5%</text>
+<text x="342.0" y="99.7" font-size="21.0" text-anchor="start">• Hàng về chậm 0–7 ngày</text>
+<text x="342.0" y="126.7" font-size="21.0" text-anchor="start">• Tính lại SS, ROP, EOQ</text>
+<rect x="650.0" y="14.0" width="282" height="132.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="660.0" y="45.7" font-size="21.0" text-anchor="start" font-weight="bold">3. So sánh</text>
+<text x="660.0" y="72.7" font-size="21.0" text-anchor="start">• So với 95%, không chậm</text>
+<text x="660.0" y="99.7" font-size="21.0" text-anchor="start">• Vốn dự phòng tăng, giảm</text>
+<text x="660.0" y="126.7" font-size="21.0" text-anchor="start">• Kết quả 4 chính sách</text>
+<rect x="650.0" y="220.0" width="282" height="132.0" rx="22" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="660.0" y="251.7" font-size="21.0" text-anchor="start" font-weight="bold">Đạt được</text>
+<text x="660.0" y="278.7" font-size="21.0" text-anchor="start">• Biết cần thêm bao nhiêu</text>
+<text x="673.0" y="305.7" font-size="21.0" text-anchor="start">tồn an toàn khi chậm</text>
+<text x="660.0" y="332.7" font-size="21.0" text-anchor="start">• Trùng mô phỏng ở 95%</text>
+<text x="473.0" y="394.8" font-size="17.2" text-anchor="middle" font-style="italic">Thử nếu chỉ tính lại cho ngày đang xem; sai số tăng theo căn bậc hai số ngày chờ. Chương trình:</text>
+<text x="473.0" y="420.5" font-size="17.2" text-anchor="middle" font-style="italic">app/trang/mat_hang.py.</text></svg>

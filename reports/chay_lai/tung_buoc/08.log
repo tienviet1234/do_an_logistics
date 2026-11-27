@@ -1,0 +1,20 @@
+  lightgbm_l2/validation moc 1/6 (2025-03-31) - 5s  lightgbm_l2/validation moc 2/6 (2025-04-28) - 8s  lightgbm_l2/validation moc 3/6 (2025-05-26) - 13s  lightgbm_l2/validation moc 4/6 (2025-06-23) - 17s  lightgbm_l2/validation moc 5/6 (2025-07-21) - 22s  lightgbm_l2/validation moc 6/6 (2025-08-18) - 27s
+lightgbm_l2 validation 0.425 0.277 0.363 -0.043
+  lightgbm_tweedie/validation moc 1/6 (2025-03-31) - 5s  lightgbm_tweedie/validation moc 2/6 (2025-04-28) - 11s  lightgbm_tweedie/validation moc 3/6 (2025-05-26) - 15s  lightgbm_tweedie/validation moc 4/6 (2025-06-23) - 23s  lightgbm_tweedie/validation moc 5/6 (2025-07-21) - 27s  lightgbm_tweedie/validation moc 6/6 (2025-08-18) - 31s
+lightgbm_tweedie validation 0.353 0.208 0.322 0.048
+Chon ham mat mat = tweedie (WMAPE validation 0.353)
+  lightgbm/test moc 1/13 (2025-09-30) - 5s  lightgbm/test moc 2/13 (2025-10-28) - 9s  lightgbm/test moc 3/13 (2025-11-25) - 14s  lightgbm/test moc 4/13 (2025-12-23) - 20s  lightgbm/test moc 5/13 (2026-01-20) - 25s  lightgbm/test moc 6/13 (2026-02-17) - 30s  lightgbm/test moc 7/13 (2026-03-17) - 35s  lightgbm/test moc 8/13 (2026-04-14) - 40s  lightgbm/test moc 9/13 (2026-05-12) - 45s  lightgbm/test moc 10/13 (2026-06-09) - 51s  lightgbm/test moc 11/13 (2026-07-07) - 57s  lightgbm/test moc 12/13 (2026-08-04) - 64s  lightgbm/test moc 13/13 (2026-09-01) - 70s
+lightgbm test 0.399 0.269 0.335 0.117
+Top 12 dac trung (ty trong gain):
+ma_sku             0.3555
+tb7_tre28          0.1080
+lag_364            0.0766
+loai_mua_vu        0.0733
+tb28_tre28         0.0577
+so_ngay_den_tet    0.0553
+lag_28             0.0413
+sk_trung_thu       0.0317
+dlc28_tre28        0.0229
+thu                0.0201
+xyz_train          0.0166
+ngay_trong_nam     0.0164

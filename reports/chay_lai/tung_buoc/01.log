@@ -1,0 +1,5 @@
+- Ma doi gia: **37**; giu gia cu: 84 (84 ma: hang chung chung / khong tra duoc / gia cu nam trong khoang tra duoc).
+- Gia moi / gia cu (ma doi gia): trung vi x1.20, thap nhat x0.52, cao nhat x2.18.
+- Tong gia tri xuat 36 thang (gia von): 736 ty -> 821 ty (+11.5%).
+- ABC (36 thang) truoc: {'A': 31, 'B': 41, 'C': 49} -> sau: {'A': 28, 'B': 40, 'C': 53}; 11 ma doi nhom.
+Da ghi data/reference/sku_master.csv, reports/cap_nhat_gia.md

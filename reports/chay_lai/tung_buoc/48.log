@@ -1,0 +1,19 @@
+C:\Users\ASUS-PRO\AppData\Local\Temp\claude\ff04640baf8e8930\9612a880-1145-4cfd-b446-15b48ea4a3b3\scratchpad\chay_lai\src\canh_bao_lech.py:74: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  return pd.concat(phan).rename_axis("ma_sku").reset_index().set_index(["ma_sku", "moc"])
+validation2 [(3, 0.725, 0.515, 1.22, False), (4, 0.651, 0.518, 1.23, False), (5, 0.579, 0.52, 1.33, False), (6, 0.505, 0.529, 1.38, False)]
+test [(3, 0.753, 0.565, 1.38, False), (4, 0.675, 0.572, 1.45, False), (5, 0.602, 0.581, 1.47, False), (6, 0.536, 0.592, 1.57, False)]
+# Cảnh báo dự báo bắt đầu lệch
+
+Luật ghi trước: docs/10 mục 10.14. Dữ liệu mô phỏng. Mô hình ket_hop_v4, dự báo gốc. TS = tổng sai số / MAD trên 28 ngày đến hết ngày lập phiếu (ít nhất 14 ngày có thực tế). Lệch = (thực tế − dự báo) / dự báo của 28 ngày kế tiếp.
+
+## Validation2: chọn ngưỡng
+
+| Ngưỡng \|TS\| | Cặp (mã, mốc) | Cảnh báo | Tỉ lệ cảnh báo | Cùng chiều | Trung vị \|lệch\| có cảnh báo | Trung vị \|lệch\| không cảnh báo | Gấp | Mã bị cảnh báo quá nửa số mốc | Đạt luật |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 3 | 5.657 | 4.102 | 72,5% | 51,5% | 12,4% | 10,2% | 1,22 | 120 | ❌ |
+| 4 | 5.657 | 3.685 | 65,1% | 51,8% | 12,6% | 10,3% | 1,23 | 112 | ❌ |
+| 5 | 5.657 | 3.274 | 57,9% | 52,0% | 13,2% | 9,9% | 1,33 | 83 | ❌ |
+| 6 | 5.657 | 2.855 | 50,5% | 52,9% | 13,8% | 10,0% | 1,38 | 59 | ❌ |
+
+Theo luật: **không ngưỡng nào đạt, cảnh báo chưa đủ tin cậy**.
+

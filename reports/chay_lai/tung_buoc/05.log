@@ -1,0 +1,15 @@
+Validation: 6 moc (2025-03-31 .. 2025-08-18), Test: 13 moc (2025-09-30 .. 2026-09-01), tam 28 ngay
+  naive/validation moc 1/6 (2025-03-31) - 0s  naive/validation moc 2/6 (2025-04-28) - 0s  naive/validation moc 3/6 (2025-05-26) - 0s  naive/validation moc 4/6 (2025-06-23) - 0s  naive/validation moc 5/6 (2025-07-21) - 1s  naive/validation moc 6/6 (2025-08-18) - 1s
+mo_hinh        tap  so_diem    MAE   RMSE  WMAPE  WMAPE_tuan  MASE  Bias_pct
+  naive validation  19209.0 30.103 76.939  0.517       0.402 0.984    -0.039
+  naive/test moc 1/13 (2025-09-30) - 0s  naive/test moc 2/13 (2025-10-28) - 0s  naive/test moc 3/13 (2025-11-25) - 0s  naive/test moc 4/13 (2025-12-23) - 0s  naive/test moc 5/13 (2026-01-20) - 1s  naive/test moc 6/13 (2026-02-17) - 1s  naive/test moc 7/13 (2026-03-17) - 1s  naive/test moc 8/13 (2026-04-14) - 1s  naive/test moc 9/13 (2026-05-12) - 1s  naive/test moc 10/13 (2026-06-09) - 1s  naive/test moc 11/13 (2026-07-07) - 1s  naive/test moc 12/13 (2026-08-04) - 1s  naive/test moc 13/13 (2026-09-01) - 2s
+mo_hinh  tap  so_diem    MAE    RMSE  WMAPE  WMAPE_tuan  MASE  Bias_pct
+  naive test  40990.0 47.409 193.959  0.739       0.634  1.49    -0.091
+  seasonal_naive_7/validation moc 1/6 (2025-03-31) - 0s  seasonal_naive_7/validation moc 2/6 (2025-04-28) - 0s  seasonal_naive_7/validation moc 3/6 (2025-05-26) - 0s  seasonal_naive_7/validation moc 4/6 (2025-06-23) - 0s  seasonal_naive_7/validation moc 5/6 (2025-07-21) - 0s  seasonal_naive_7/validation moc 6/6 (2025-08-18) - 1s
+         mo_hinh        tap  so_diem    MAE   RMSE  WMAPE  WMAPE_tuan  MASE  Bias_pct
+seasonal_naive_7 validation  19209.0 29.009 76.515  0.498       0.298 0.953     0.019
+  seasonal_naive_7/test moc 1/13 (2025-09-30) - 0s  seasonal_naive_7/test moc 2/13 (2025-10-28) - 0s  seasonal_naive_7/test moc 3/13 (2025-11-25) - 0s  seasonal_naive_7/test moc 4/13 (2025-12-23) - 0s  seasonal_naive_7/test moc 5/13 (2026-01-20) - 1s  seasonal_naive_7/test moc 6/13 (2026-02-17) - 1s  seasonal_naive_7/test moc 7/13 (2026-03-17) - 1s  seasonal_naive_7/test moc 8/13 (2026-04-14) - 1s  seasonal_naive_7/test moc 9/13 (2026-05-12) - 1s  seasonal_naive_7/test moc 10/13 (2026-06-09) - 1s  seasonal_naive_7/test moc 11/13 (2026-07-07) - 1s  seasonal_naive_7/test moc 12/13 (2026-08-04) - 2s  seasonal_naive_7/test moc 13/13 (2026-09-01) - 2s
+         mo_hinh  tap  so_diem    MAE    RMSE  WMAPE  WMAPE_tuan  MASE  Bias_pct
+seasonal_naive_7 test  40990.0 49.602 229.578  0.773       0.598 1.523     -0.11
+
+Da ghi reports/ket_qua_mo_hinh.csv va reports/du_bao/

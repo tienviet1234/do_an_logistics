@@ -1,0 +1,17 @@
+Kiem lai LightGBM, Prophet tai moc 2016-04-23
+  LightGBM: 27s
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+Importing plotly failed. Interactive plots will not work.
+02:55:53 - cmdstanpy - INFO - Chain [1] start processing
+02:55:53 - cmdstanpy - INFO - Chain [1] start processing
+02:55:53 - cmdstanpy - INFO - Chain [1] start processing
+02:55:54 - cmdstanpy - INFO - Chain [1] start processing
+02:55:54 - cmdstanpy - INFO - Chain [1] done processing
+02:55:54 - cmdstanpy - INFO - Chain [1] done processing
+02:55:54 - cmdstanpy - INFO - Chain [1] done processing
+02:55:54 - cmdstanpy - INFO - Chain [1] done processing
+  Prophet: 62s
+  lightgbm: khop 3388 dong, lech lon nhat 1.421e-14
+  prophet: khop 3388 dong, lech lon nhat 1.421e-14

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="946" height="488" viewBox="0 0 946 488" font-family="Times New Roman" fill="#000"><defs><marker id="ten" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><marker id="ten_rong" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L11,6 L0,12" fill="none" stroke="#000" stroke-width="1.3"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><path d="M296.0,93.5 L332.0,93.5" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<path d="M614.0,93.5 L650.0,93.5" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<path d="M791.0,173.0 L791.0,247.0" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<path d="M650.0,326.5 L614.0,326.5" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<path d="M332.0,326.5 L296.0,326.5" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<rect x="14.0" y="14.0" width="282" height="159.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="24.0" y="45.7" font-size="21.0" text-anchor="start" font-weight="bold">1. Dữ liệu vào</text>
+<text x="24.0" y="72.7" font-size="21.0" text-anchor="start">• Nhập – xuất – tồn</text>
+<text x="24.0" y="99.7" font-size="21.0" text-anchor="start">• Danh mục mã, giá, NCC</text>
+<text x="24.0" y="126.7" font-size="21.0" text-anchor="start">• Lịch lễ, khuyến mãi</text>
+<text x="24.0" y="153.7" font-size="18.1" text-anchor="start" font-style="italic">→ tệp CSV gốc</text>
+<rect x="332.0" y="14.0" width="282" height="159.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="342.0" y="45.7" font-size="21.0" text-anchor="start" font-weight="bold">2. Làm sạch, đặc trưng</text>
+<text x="342.0" y="72.7" font-size="21.0" text-anchor="start">• Sửa theo đẳng thức tồn</text>
+<text x="342.0" y="99.7" font-size="21.0" text-anchor="start">• Đánh dấu hết hàng</text>
+<text x="342.0" y="126.7" font-size="21.0" text-anchor="start">• Đặc trưng, ABC × XYZ</text>
+<text x="342.0" y="153.7" font-size="18.1" text-anchor="start" font-style="italic">→ bảng đặc trưng</text>
+<rect x="650.0" y="14.0" width="282" height="159.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="660.0" y="45.7" font-size="21.0" text-anchor="start" font-weight="bold">3. Mô hình dự báo</text>
+<text x="660.0" y="72.7" font-size="21.0" text-anchor="start">• Mốc, Prophet, LightGBM</text>
+<text x="660.0" y="99.7" font-size="21.0" text-anchor="start">• Hồi quy, học sâu</text>
+<text x="660.0" y="126.7" font-size="21.0" text-anchor="start">• Chọn theo luật</text>
+<text x="660.0" y="153.7" font-size="18.1" text-anchor="start" font-style="italic">→ dự báo, kết quả</text>
+<rect x="650.0" y="247.0" width="282" height="159.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="660.0" y="278.7" font-size="21.0" text-anchor="start" font-weight="bold">4. Cơ sở dữ liệu</text>
+<text x="660.0" y="305.7" font-size="21.0" text-anchor="start">• Nạp, kiểm tra toàn vẹn</text>
+<text x="660.0" y="332.7" font-size="21.0" text-anchor="start">• Dự báo 28 ngày tới</text>
+<text x="660.0" y="359.7" font-size="21.0" text-anchor="start">• Tồn kho, nghiệp vụ kho</text>
+<text x="660.0" y="386.7" font-size="18.1" text-anchor="start" font-style="italic">→ SQLite kho_hang.db</text>
+<rect x="332.0" y="247.0" width="282" height="159.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="342.0" y="278.7" font-size="21.0" text-anchor="start" font-weight="bold">5. Sử dụng</text>
+<text x="342.0" y="305.7" font-size="21.0" text-anchor="start">• Dashboard 6 màn</text>
+<text x="342.0" y="332.7" font-size="21.0" text-anchor="start">• Power BI</text>
+<text x="342.0" y="359.7" font-size="21.0" text-anchor="start">• Báo cáo, sổ số liệu</text>
+<text x="342.0" y="386.7" font-size="18.1" text-anchor="start" font-style="italic">→ chỉ đọc CSDL</text>
+<rect x="14.0" y="247.0" width="282" height="159.0" rx="22" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="24.0" y="278.7" font-size="21.0" text-anchor="start" font-weight="bold">Đạt được</text>
+<text x="24.0" y="305.7" font-size="21.0" text-anchor="start">• 21 bảng, 3.744.542 dòng</text>
+<text x="24.0" y="332.7" font-size="21.0" text-anchor="start">• Toàn vẹn: đạt</text>
+<text x="24.0" y="359.7" font-size="21.0" text-anchor="start">• Mọi số đọc từ CSDL</text>
+<text x="24.0" y="386.7" font-size="21.0" text-anchor="start">• Chạy lại ra cùng kết quả</text>
+<text x="473.0" y="448.8" font-size="17.2" text-anchor="middle" font-style="italic">Cùng luồng cho số bán thật M5 (du_lieu_nguon/m5, du_lieu_nguon/m5_kho). Chạy lại toàn bộ: python</text>
+<text x="473.0" y="474.5" font-size="17.2" text-anchor="middle" font-style="italic">src/chay_lai_toan_bo.py.</text></svg>

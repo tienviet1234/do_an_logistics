@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="946" height="555" viewBox="0 0 946 555" font-family="Times New Roman" fill="#000"><defs><marker id="ten" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><marker id="ten_rong" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L11,6 L0,12" fill="none" stroke="#000" stroke-width="1.3"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><path d="M296.0,93.5 L332.0,93.5" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<path d="M614.0,93.5 L650.0,93.5" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<path d="M791.0,173.0 L791.0,287.0" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<path d="M721.0,173.0 L721.0,207.0 L155.0,207.0 L155.0,173.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#ten)"/>
+<rect x="14.0" y="14.0" width="282" height="159.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="24.0" y="59.2" font-size="21.0" text-anchor="start" font-weight="bold">1. Đầu ngày, từng mã</text>
+<text x="24.0" y="86.2" font-size="21.0" text-anchor="start">• Kho nghỉ: bỏ qua ngày</text>
+<text x="24.0" y="113.2" font-size="21.0" text-anchor="start">• Nhận hàng đến hạn</text>
+<text x="24.0" y="140.2" font-size="21.0" text-anchor="start">• Bán; thiếu là mất bán</text>
+<rect x="332.0" y="14.0" width="282" height="159.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="342.0" y="45.7" font-size="21.0" text-anchor="start" font-weight="bold">2. Tính điểm đặt</text>
+<text x="342.0" y="72.7" font-size="21.0" text-anchor="start">• Dự báo mốc gần nhất</text>
+<text x="342.0" y="99.7" font-size="21.0" text-anchor="start">• SS theo sai số dự báo</text>
+<text x="342.0" y="126.7" font-size="21.0" text-anchor="start">• ROP = dự báo L + SS</text>
+<text x="342.0" y="153.7" font-size="18.1" text-anchor="start" font-style="italic">→ SS, ROP</text>
+<rect x="650.0" y="14.0" width="282" height="159.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="660.0" y="45.7" font-size="21.0" text-anchor="start" font-weight="bold">3. Quyết định đặt</text>
+<text x="660.0" y="72.7" font-size="21.0" text-anchor="start">• IP = tồn + hàng đang về</text>
+<text x="660.0" y="99.7" font-size="21.0" text-anchor="start">• IP ≤ ROP thì đặt</text>
+<text x="660.0" y="126.7" font-size="21.0" text-anchor="start">• X, Y: EOQ; Z: đến mức</text>
+<text x="660.0" y="153.7" font-size="18.1" text-anchor="start" font-style="italic">→ đơn về sau lead time</text>
+<rect x="650.0" y="287.0" width="282" height="186.0" rx="22" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="660.0" y="318.7" font-size="21.0" text-anchor="start" font-weight="bold">Đạt được (tập kiểm tra)</text>
+<text x="660.0" y="345.7" font-size="21.0" text-anchor="start">• Fill Rate 95,8%</text>
+<text x="673.0" y="372.7" font-size="21.0" text-anchor="start">(mốc: 91,7%)</text>
+<text x="660.0" y="399.7" font-size="21.0" text-anchor="start">• Ngày-mã thiếu: 735</text>
+<text x="673.0" y="426.7" font-size="21.0" text-anchor="start">(mốc: 916)</text>
+<text x="660.0" y="453.7" font-size="21.0" text-anchor="start">• Tồn kho bình quân −39%</text>
+<text x="438.0" y="232.6" font-size="19.0" text-anchor="middle">sang ngày t + 1</text>
+<text x="473.0" y="515.8" font-size="17.2" text-anchor="middle" font-style="italic">SS = z · √(σ²_LTD + d² · σ²_LT); EOQ = √(2DS / H); nhóm Z đặt đến mức: dự báo L + 7 ngày + SS</text>
+<text x="473.0" y="541.5" font-size="17.2" text-anchor="middle" font-style="italic">− IP. Quy tắc lai chọn trên validation2. Chương trình: src/ton_kho.py.</text></svg>

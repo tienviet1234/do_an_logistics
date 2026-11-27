@@ -1,0 +1,100 @@
+Test 2015-05-24 .. 2016-05-21, quy tac luong dat eoq, muc phuc vu 95%
+  xong goc
+  xong tac_cang_3_20150524
+  xong tac_cang_5_20150524
+  xong tac_cang_7_20150524
+  xong tac_cang_3_20150621
+  xong tac_cang_5_20150621
+  xong tac_cang_7_20150621
+  xong tac_cang_3_20150719
+  xong tac_cang_5_20150719
+  xong tac_cang_7_20150719
+  xong tac_cang_3_20150816
+  xong tac_cang_5_20150816
+  xong tac_cang_7_20150816
+  xong tac_cang_3_20150913
+  xong tac_cang_5_20150913
+  xong tac_cang_7_20150913
+  xong tac_cang_3_20151011
+  xong tac_cang_5_20151011
+  xong tac_cang_7_20151011
+  xong tac_cang_3_20151108
+  xong tac_cang_5_20151108
+  xong tac_cang_7_20151108
+  xong tac_cang_3_20151206
+  xong tac_cang_5_20151206
+  xong tac_cang_7_20151206
+  xong tac_cang_3_20160103
+  xong tac_cang_5_20160103
+  xong tac_cang_7_20160103
+  xong tac_cang_3_20160131
+  xong tac_cang_5_20160131
+  xong tac_cang_7_20160131
+  xong tac_cang_3_20160228
+  xong tac_cang_5_20160228
+  xong tac_cang_7_20160228
+  xong tac_cang_3_20160327
+  xong tac_cang_5_20160327
+  xong tac_cang_7_20160327
+  xong tac_cang_3_20160424
+  xong tac_cang_5_20160424
+  xong tac_cang_7_20160424
+  xong lead_time_2
+  xong lead_time_2_cap_nhat
+  xong chi_phi_dat_120
+  xong chi_phi_luu_115
+Kiem tra: kich ban goc trung khop ket qua GD F
+Da ghi CSDL: 44 kich ban, 16335 dong (vi pham khoa ngoai: 0)
+
+| ma_chinh_sach             |   fill_rate |   ngay_thieu |   ton_tb |    cplq |
+|:--------------------------|------------:|-------------:|---------:|--------:|
+| Du bao moc                |       99.67 |          112 |  1658.62 |  605.14 |
+| AI                        |       99.64 |          127 |  1584.39 |  597.24 |
+| AI + hieu chinh (de xuat) |       99.71 |          126 |  1623.28 |  594.9  |
+| Hien trang*               |       99.38 |          303 |  1194.95 | 1244.99 |
+
+## 2. Tac cang 3 tuan (nguoi lap ke hoach khong biet truoc)
+
+13 dot, moi dot bat dau cach nhau 4 tuan; bang ghi trung binh tren 13 dot va dot xau nhat. `doi_*`: so voi kich ban goc (Fill Rate: diem %, chi phi lien quan: %).
+
+|   tre_them_ngay | chinh_sach                |   fill_rate_tb |   doi_fill_rate_tb_diem |   doi_fill_rate_xau_nhat_diem | dot_xau_nhat   |   doi_cp_lien_quan_tb_pt |   doi_cp_lien_quan_xau_nhat_pt |
+|----------------:|:--------------------------|---------------:|------------------------:|------------------------------:|:---------------|-------------------------:|-------------------------------:|
+|               3 | AI                        |          99.49 |                   -0.15 |                         -0.25 | 2016-01-03     |                     2.22 |                           3.86 |
+|               3 | AI + hieu chinh (de xuat) |          99.56 |                   -0.15 |                         -0.25 | 2015-10-11     |                     2.2  |                           4.05 |
+|               3 | Du bao moc                |          99.54 |                   -0.13 |                         -0.27 | 2016-01-31     |                     2.02 |                           4.97 |
+|               5 | AI                        |          99.22 |                   -0.42 |                         -0.59 | 2016-03-27     |                     6.99 |                          10.81 |
+|               5 | AI + hieu chinh (de xuat) |          99.27 |                   -0.44 |                         -0.67 | 2015-10-11     |                     7.06 |                          11.01 |
+|               5 | Du bao moc                |          99.28 |                   -0.38 |                         -0.66 | 2016-01-31     |                     6.37 |                          12.16 |
+|               7 | AI                        |          98.86 |                   -0.78 |                         -1.06 | 2016-03-27     |                    12.97 |                          18.61 |
+|               7 | AI + hieu chinh (de xuat) |          98.91 |                   -0.8  |                         -0.98 | 2015-08-16     |                    12.6  |                          16.42 |
+|               7 | Du bao moc                |          98.93 |                   -0.73 |                         -1.12 | 2016-01-31     |                    11.89 |                          18.55 |
+
+So dot moi chinh sach co chi phi lien quan thap nhat (trong 3 chinh sach theo cong thuc):
+
+- Tre them 3 ngay: AI + hieu chinh (de xuat) 9/13, AI 4/13
+- Tre them 5 ngay: AI + hieu chinh (de xuat) 5/13, Du bao moc 5/13, AI 3/13
+- Tre them 7 ngay: AI + hieu chinh (de xuat) 8/13, Du bao moc 4/13, AI 1/13
+## 3. Lead time dai them 2 ngay ca nam
+
+| ma_kich_ban          | chinh_sach                |   fill_rate_pt |   doi_fill_rate_diem |   so_ngay_sku_thieu |   ton_tb_trieu_vnd |   doi_ton_tb_pt |   so_lan_nhap |   chi_phi_lien_quan_trieu |   doi_cp_lien_quan_pt |
+|:---------------------|:--------------------------|---------------:|---------------------:|--------------------:|-------------------:|----------------:|--------------:|--------------------------:|----------------------:|
+| lead_time_2          | AI                        |          98.3  |                -1.34 |                 598 |             1402.7 |          -11.47 |          1481 |                     725.3 |                 21.44 |
+| lead_time_2          | AI + hieu chinh (de xuat) |          98.46 |                -1.25 |                 546 |             1443.6 |          -11.07 |          1471 |                     690.1 |                 16    |
+| lead_time_2          | Du bao moc                |          98.68 |                -0.99 |                 459 |             1492.6 |          -10.01 |          1466 |                     673.4 |                 11.28 |
+| lead_time_2_cap_nhat | AI                        |          99.64 |                 0    |                 170 |             1626.2 |            2.64 |          1508 |                     611.4 |                  2.37 |
+| lead_time_2_cap_nhat | AI + hieu chinh (de xuat) |          99.64 |                -0.07 |                 150 |             1675.1 |            3.19 |          1499 |                     618.6 |                  3.98 |
+| lead_time_2_cap_nhat | Du bao moc                |          99.61 |                -0.06 |                 125 |             1717.1 |            3.53 |          1488 |                     632   |                  4.44 |
+
+## 4. Chi phi tang (co hien trang)
+
+| ma_kich_ban     | chinh_sach                |   fill_rate_pt |   doi_fill_rate_diem |   so_ngay_sku_thieu |   ton_tb_trieu_vnd |   doi_ton_tb_pt |   so_lan_nhap |   chi_phi_lien_quan_trieu |   doi_cp_lien_quan_pt |
+|:----------------|:--------------------------|---------------:|---------------------:|--------------------:|-------------------:|----------------:|--------------:|--------------------------:|----------------------:|
+| chi_phi_dat_120 | AI                        |          99.64 |                 0    |                 150 |             1684.2 |            6.3  |          1398 |                     653.5 |                  9.42 |
+| chi_phi_dat_120 | AI + hieu chinh (de xuat) |          99.68 |                -0.03 |                 132 |             1718.2 |            5.85 |          1385 |                     653.1 |                  9.78 |
+| chi_phi_dat_120 | Du bao moc                |          99.64 |                -0.03 |                 109 |             1777.5 |            7.17 |          1370 |                     663.5 |                  9.64 |
+| chi_phi_dat_120 | Hien trang*               |          99.38 |                -0    |                 303 |             1195   |            0    |          5830 |                    1437.4 |                 15.45 |
+| chi_phi_luu_115 | AI                        |          99.6  |                -0.04 |                 155 |             1505.1 |           -5    |          1607 |                     649.6 |                  8.77 |
+| chi_phi_luu_115 | AI + hieu chinh (de xuat) |          99.59 |                -0.12 |                 150 |             1539.2 |           -5.18 |          1590 |                     652.1 |                  9.61 |
+| chi_phi_luu_115 | Du bao moc                |          99.65 |                -0.02 |                  98 |             1586.4 |           -4.35 |          1574 |                     659.3 |                  8.95 |
+| chi_phi_luu_115 | Hien trang*               |          99.38 |                -0    |                 303 |             1195   |            0    |          5830 |                    1280.7 |                  2.87 |
+

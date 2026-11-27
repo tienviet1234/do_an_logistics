@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="946" height="506" viewBox="0 0 946 506" font-family="Times New Roman" fill="#000"><defs><marker id="ten" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><marker id="ten_rong" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L11,6 L0,12" fill="none" stroke="#000" stroke-width="1.3"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><path d="M296.0,93.5 L332.0,93.5" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<path d="M614.0,93.5 L650.0,93.5" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<path d="M791.0,173.0 L791.0,287.0" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<path d="M650.0,366.5 L614.0,366.5" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<path d="M721.0,173.0 L721.0,207.0 L473.0,207.0 L473.0,173.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#ten)"/>
+<rect x="14.0" y="14.0" width="282" height="159.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="24.0" y="59.2" font-size="21.0" text-anchor="start" font-weight="bold">1. Chia tập cố định</text>
+<text x="24.0" y="86.2" font-size="21.0" text-anchor="start">• Huấn luyện</text>
+<text x="24.0" y="113.2" font-size="21.0" text-anchor="start">• Kiểm định: validation2</text>
+<text x="24.0" y="140.2" font-size="21.0" text-anchor="start">• Kiểm tra: để riêng</text>
+<rect x="332.0" y="14.0" width="282" height="159.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="342.0" y="45.7" font-size="21.0" text-anchor="start" font-weight="bold">2. Thử ứng viên</text>
+<text x="342.0" y="72.7" font-size="21.0" text-anchor="start">• Mỗi lần một thay đổi</text>
+<text x="342.0" y="99.7" font-size="21.0" text-anchor="start">• Kiểm định cuốn chiếu</text>
+<text x="355.0" y="126.7" font-size="21.0" text-anchor="start">trên validation2</text>
+<text x="342.0" y="153.7" font-size="18.1" text-anchor="start" font-style="italic">→ WMAPE, Bias</text>
+<rect x="650.0" y="14.0" width="282" height="159.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="660.0" y="45.7" font-size="21.0" text-anchor="start" font-weight="bold">3. Áp luật ghi trước</text>
+<text x="660.0" y="72.7" font-size="21.0" text-anchor="start">• WMAPE giảm ≥ 0,005</text>
+<text x="660.0" y="99.7" font-size="21.0" text-anchor="start">• |Bias| tăng ≤ 1 điểm %</text>
+<text x="660.0" y="126.7" font-size="21.0" text-anchor="start">• Đạt: thay; không: giữ</text>
+<text x="660.0" y="153.7" font-size="18.1" text-anchor="start" font-style="italic">→ mô hình đang dùng</text>
+<rect x="650.0" y="287.0" width="282" height="159.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="660.0" y="332.2" font-size="21.0" text-anchor="start" font-weight="bold">4. Chấm tập kiểm tra</text>
+<text x="660.0" y="359.2" font-size="21.0" text-anchor="start">• Chạy đúng một lần</text>
+<text x="660.0" y="386.2" font-size="21.0" text-anchor="start">• Chỉ để báo cáo</text>
+<text x="660.0" y="413.2" font-size="21.0" text-anchor="start">• Không chọn lại</text>
+<rect x="332.0" y="287.0" width="282" height="159.0" rx="22" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="342.0" y="318.7" font-size="21.0" text-anchor="start" font-weight="bold">Đạt được</text>
+<text x="342.0" y="345.7" font-size="21.0" text-anchor="start">• Chọn ket_hop_v4</text>
+<text x="342.0" y="372.7" font-size="21.0" text-anchor="start">• Kiểm định: 0,358</text>
+<text x="342.0" y="399.7" font-size="21.0" text-anchor="start">• Kiểm tra: 0,356</text>
+<text x="342.0" y="426.7" font-size="21.0" text-anchor="start">• Không chọn theo đề thi</text>
+<text x="597.0" y="232.6" font-size="19.0" text-anchor="middle">còn ứng viên</text>
+<text x="473.0" y="488.8" font-size="17.2" text-anchor="middle" font-style="italic">Luật dùng chung cho mọi vòng; ngưỡng đọc từ src/nang_cap_du_bao_v4.py.</text></svg>

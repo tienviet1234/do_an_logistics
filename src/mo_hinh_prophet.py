@@ -46,14 +46,15 @@ def _quiet():
     warnings.filterwarnings("ignore")
 
 
-def hoc_prophet(train, hol, mode):
-    """Hoc Prophet cho 1 SKU (dung chung cho backtest va giai thich tren dashboard). Qua it du lieu -> None (du bao 0)."""
+def hoc_prophet(train, hol, mode, **tham_so):
+    """Hoc Prophet cho 1 SKU (dung chung cho backtest va giai thich tren dashboard). Qua it du lieu -> None (du bao 0).
+    tham_so: tham so them cho Prophet (man Thu nghiem mo hinh, src/thu_nghiem.py); de trong = dung cau hinh cua do an."""
     _quiet()
     from prophet import Prophet
     if train.y.notna().sum() < 30 or train.y.fillna(0).sum() == 0:
         return None
     m = Prophet(holidays=hol, seasonality_mode=mode, yearly_seasonality=True,
-                weekly_seasonality=True, daily_seasonality=False)
+                weekly_seasonality=True, daily_seasonality=False, **tham_so)
     if train.khuyen_mai.nunique() > 1:                     # du lieu khong co khuyen mai: cot hang so lam Prophet chia cho 0
         m.add_regressor("khuyen_mai")
     m.fit(train)

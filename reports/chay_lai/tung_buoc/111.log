@@ -1,0 +1,8 @@
+dim_sku.csv: 121 dong x 12 cot
+dim_chinh_sach.csv: 4 dong x 5 cot
+dim_ngay.csv: 364 dong x 9 cot
+fact_du_bao.csv: 44,044 dong x 8 cot
+fact_ton_kho_ngay.csv: 176,176 dong x 12 cot
+fact_ket_qua_sku.csv: 1,452 dong x 16 cot
+
+Da ghi reports/power_bi/so_doi_chieu.md (Fill Rate, chi phi, WMAPE khop CSDL)

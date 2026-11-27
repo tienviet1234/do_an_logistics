@@ -1,0 +1,3 @@
+ket_hop_v3 validation2 WMAPE 0.3792 Bias +0.0713 Z 0.573 lead time 0.2162  trong so {'X': 0.9, 'Y': 1.0, 'Z': 0.7}
+  -> WMAPE giam +0.0089 (can >= 0.005), |Bias| tang -0.0076 (toi da 0.01): GIU
+Trang thai: {"cfg": {"A": true, "B": true, "params": {}}, "ten": "lgb_v3_AB", "nhat_ky": [["goc", 0.4027598535982171], ["A", 0.39177520679136546, "giu"], ["B", 0.3851241866866158, "giu"], ["F", 0.38357346492248634, "lgb_v3_F6", "bo"], ["ghep", 0.37923584151531486, {"X": 0.9, "Y": 1.0, "Z": 0.7}, "thay mo hinh dang dung"]], "w": {"X": 0.9, "Y": 1.0, "Z": 0.7}, "thay": true}

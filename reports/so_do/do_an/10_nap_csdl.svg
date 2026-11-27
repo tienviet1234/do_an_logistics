@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="946" height="479" viewBox="0 0 946 479" font-family="Times New Roman" fill="#000"><defs><marker id="ten" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><marker id="ten_rong" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L11,6 L0,12" fill="none" stroke="#000" stroke-width="1.3"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><path d="M296.0,93.5 L332.0,93.5" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<path d="M614.0,93.5 L650.0,93.5" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<path d="M791.0,173.0 L791.0,287.0" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<path d="M533.0,173.0 L533.0,207.0 L413.0,207.0 L413.0,173.0" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#ten)"/>
+<rect x="14.0" y="14.0" width="282" height="159.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="24.0" y="59.2" font-size="21.0" text-anchor="start" font-weight="bold">1. Tạo lại từ đầu</text>
+<text x="24.0" y="86.2" font-size="21.0" text-anchor="start">• Xóa tệp cũ</text>
+<text x="24.0" y="113.2" font-size="21.0" text-anchor="start">• Tạo bảng theo schema.sql</text>
+<text x="24.0" y="140.2" font-size="21.0" text-anchor="start">• Bật khóa ngoại</text>
+<rect x="332.0" y="14.0" width="282" height="159.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="342.0" y="59.2" font-size="21.0" text-anchor="start" font-weight="bold">2. Nạp từng bảng</text>
+<text x="342.0" y="86.2" font-size="21.0" text-anchor="start">• Theo thứ tự khóa ngoại</text>
+<text x="342.0" y="113.2" font-size="21.0" text-anchor="start">• Ghi nhật ký từng bảng</text>
+<text x="342.0" y="140.2" font-size="21.0" text-anchor="start">• Lỗi: hoàn tác, dừng</text>
+<rect x="650.0" y="14.0" width="282" height="159.0" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="660.0" y="45.7" font-size="21.0" text-anchor="start" font-weight="bold">3. Kiểm tra toàn vẹn</text>
+<text x="660.0" y="72.7" font-size="21.0" text-anchor="start">• Khóa ngoại, tệp CSDL</text>
+<text x="660.0" y="99.7" font-size="21.0" text-anchor="start">• Số dòng, tổng xuất khớp</text>
+<text x="660.0" y="126.7" font-size="21.0" text-anchor="start">• Đẳng thức tồn kho</text>
+<text x="660.0" y="153.7" font-size="18.1" text-anchor="start" font-style="italic">→ mã thoát 0 hoặc 1</text>
+<rect x="650.0" y="287.0" width="282" height="132.0" rx="22" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="660.0" y="318.7" font-size="21.0" text-anchor="start" font-weight="bold">Đạt được</text>
+<text x="660.0" y="345.7" font-size="21.0" text-anchor="start">• 21 bảng, 3.744.542 dòng</text>
+<text x="660.0" y="372.7" font-size="21.0" text-anchor="start">• Toàn vẹn: đạt</text>
+<text x="660.0" y="399.7" font-size="21.0" text-anchor="start">• Chạy lại ra cùng kết quả</text>
+<text x="473.0" y="232.6" font-size="19.0" text-anchor="middle">còn bảng: nạp bảng sau</text>
+<text x="473.0" y="461.8" font-size="17.2" text-anchor="middle" font-style="italic">Chương trình: src/nap_database.py.</text></svg>

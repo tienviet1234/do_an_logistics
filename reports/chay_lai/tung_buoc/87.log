@@ -1,0 +1,21 @@
+số bán thật M5 (Walmart), dựng thành kho tổng: test 2015-05-24 .. 2016-05-21, quy tac eoq, muc phuc vu 95%
+  S x 0.1: EOQ 11.6 ngay ban, loi ich AI +6.4%
+  S x 0.25: EOQ 18.4 ngay ban, loi ich AI +0.4%
+  S x 0.5: EOQ 26.0 ngay ban, loi ich AI +2.6%
+Kiem tra: S x 1 trung ket qua ton kho
+  S x 1.0: EOQ 36.7 ngay ban, loi ich AI +1.7%
+  S x 2.0: EOQ 51.9 ngay ban, loi ich AI +0.1%
+# Độ nhạy theo chi phí đặt hàng
+
+Luật ghi trước: docs/10 mục 10.13. Nguồn: số bán thật M5 (Walmart), dựng thành kho tổng; chi phí, lead time là giả định. Tập test, mức phục vụ 95%, quy tắc lượng đặt **eoq** (giữ nguyên), EOQ tính lại theo S. Quy tắc kinh nghiệm / hiện trạng giữ nguyên đơn, chỉ tính lại chi phí. Đây là phân tích độ nhạy, không đổi giả định chính.
+
+| S so với gốc | EOQ (ngày bán, trung vị) | Lợi ích AI so với dự báo mốc | Fill AI + HC | Fill dự báo mốc | Ngày-mã thiếu AI + HC | Ngày-mã thiếu dự báo mốc | Tồn AI + HC (tr đ) | Tồn dự báo mốc (tr đ) | CP liên quan AI + HC (tr đ) | CP liên quan dự báo mốc (tr đ) | CP liên quan hiện trạng (tr đ) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| × 0,10 | 11,6 | +6,4% | 99,41% | 99,30% | 315 | 265 | 863,1 | 901,4 | 299,8 | 320,3 | 379,2 |
+| × 0,25 | 18,4 | +0,4% | 99,42% | 99,30% | 256 | 229 | 1.068,9 | 1.099,8 | 385,6 | 387,0 | 523,5 |
+| × 0,50 | 26,0 | +2,6% | 99,63% | 99,45% | 149 | 159 | 1.287,7 | 1.319,5 | 462,7 | 475,2 | 764,0 |
+| × 1,00 | 36,7 | +1,7% | 99,71% | 99,67% | 126 | 112 | 1.623,3 | 1.658,6 | 594,9 | 605,1 | 1.245,0 |
+| × 2,00 | 51,9 | +0,1% | 99,78% | 99,73% | 103 | 84 | 2.082,9 | 2.122,1 | 807,2 | 808,1 | 2.206,9 |
+
+**Theo luật:** lợi ích AI ở S × 0,1 cao hơn ở S × 1 4,7 điểm %, ngưỡng 5,0 điểm → **không phụ thuộc rõ**.
+
