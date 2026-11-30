@@ -872,6 +872,12 @@ VI_TRI = {   # bang: (x trai, y tren, rong); duong noi ve theo toa do o so_erd (
 }
 
 
+def cot_erd(b, t):
+    """Cac cot cua bang b hien tren ERD: khoa (PK, FK) roi cac cot chinh trong THEM (dung chung voi chu giai o src/chu_giai_csdl.py)."""
+    cot = [c for c, _ in t["cot"] if c in t["pk"] or c in t["fk"]]
+    return cot + [c for c in THEM.get(b, []) if c not in cot]
+
+
 def so_erd():
     sch = doc_schema()
     thieu_bang = set(sch) ^ set(VI_TRI)
@@ -885,8 +891,7 @@ def so_erd():
     o = {}
     for b, (x, y, w) in VI_TRI.items():
         t = sch[b]
-        cot = [c for c, _ in t["cot"] if c in t["pk"] or c in t["fk"]]
-        cot += [c for c in THEM.get(b, []) if c not in cot]
+        cot = cot_erd(b, t)
         an = len(t["cot"]) - len(cot)
         h = 30 + 19 * (len(cot) + (1 if an > 0 else 0)) + 8
         o[b] = (x, y, w, h)

@@ -129,8 +129,10 @@ def lay_lo(d, m, s, o):
     return x_mh, x_gm, d.cat[s], i_gm, ss
 
 
-def hoc(mh, opt, d, m, ham, so_luot, lr, bao=None):
-    """bao(luot, loss_tb): tuy chon, chi de theo doi qua trinh hoc (src/demo_hoc_sau.py); khong doi phep tinh."""
+def hoc(mh, opt, d, m, ham, so_luot, lr, bao=None, sau_luot=None):
+    """bao(luot, loss_tb): tuy chon, chi de theo doi qua trinh hoc (src/demo_hoc_sau.py); khong doi phep tinh.
+    sau_luot(luot, mh): tuy chon (man Thu nghiem), goi sau moi luot de do du bao cua mang; mang duoc dua lai che do hoc ngay sau do
+    (du_doan khong dung so ngau nhien nen cac lo sau khong doi: test_sau_luot_khong_doi_ket_qua_hoc)."""
     for g in opt.param_groups:
         g["lr"] = lr
     mh.train()
@@ -158,6 +160,9 @@ def hoc(mh, opt, d, m, ham, so_luot, lr, bao=None):
                 tong, so_lo = tong + gia_tri.item(), so_lo + 1
         if bao is not None:
             bao(luot + 1, tong / so_lo)
+        if sau_luot is not None:
+            sau_luot(luot + 1, mh)
+            mh.train()
 
 
 @torch.no_grad()
@@ -168,8 +173,9 @@ def du_doan(mh, d, m):
     return (torch.exp(mh(x_mh, x_gm, cat)) * m["tl"][:, None]).cpu().numpy()
 
 
-def make_model(d, loai, ham, ten="", bao=None):
-    """Ham (hist, fut) -> du bao, dung trong backtest(). Moi hat giong 1 mo hinh, hoc tiep tu moc truoc."""
+def make_model(d, loai, ham, ten="", bao=None, sau_luot=None):
+    """Ham (hist, fut) -> du bao, dung trong backtest(). Moi hat giong 1 mo hinh, hoc tiep tu moc truoc.
+    sau_luot(k, luot, mh, m): tuy chon, xem hoc(); m = du lieu cua moc dang hoc."""
     so_dt = d.co_dinh.shape[2] + 6
     cap = []
     for hg in HAT_GIONG:
@@ -185,7 +191,8 @@ def make_model(d, loai, ham, ten="", bao=None):
         for k, (mh, opt) in enumerate(cap):
             torch.manual_seed(HAT_GIONG[k] + m["o"])
             hoc(mh, opt, d, m, ham, *((LUOT_TIEP, LR_TIEP) if da_hoc[0] else (LUOT_DAU, LR_DAU)),
-                bao=None if bao is None else (lambda luot, l, k=k: bao(k, luot, l)))
+                bao=None if bao is None else (lambda luot, l, k=k: bao(k, luot, l)),
+                sau_luot=None if sau_luot is None else (lambda luot, mh_, k=k: sau_luot(k, luot, mh_, m)))
         da_hoc[0] = True
         f = np.mean([du_doan(mh, d, m) for mh, _ in cap], axis=0)
         print(f"  {ten} moc {moc.date()}: {time.time() - t0:.0f}s", flush=True)

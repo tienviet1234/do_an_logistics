@@ -398,64 +398,27 @@ with a:
           "WMAPE trung bình " + ", ".join(f"tuần {int(k)}: {pt(v)}" for k, v in tuan.items()) + "." if len(tuan) else "chưa đủ điểm.")
 with b:
     them = kq["them"]
-    if them.get("he_so"):
-        st.markdown('<div class="nhan-bd"><b>Hồi quy: hệ số của từng yếu tố</b><span>12 hệ số lớn nhất (theo trị tuyệt đối), mốc cuối</span></div>',
+    if them.get("quan_trong_cot"):
+        st.markdown('<div class="nhan-bd"><b>LightGBM dựa vào cột nào</b><span>15 cột có tổng mức giảm sai số (gain) lớn nhất, tô theo nhóm</span></div>',
                     unsafe_allow_html=True)
-        hs = pd.Series(them["he_so"])
-        hs = hs[hs.abs().sort_values(ascending=False).index[:12]].rename("he_so").reset_index().rename(columns={"index": "yeu_to"})
-        hs["chieu"] = np.where(hs.he_so >= 0, "Làm tăng", "Làm giảm")
-        hs["nhan"] = hs.he_so.map(lambda v: ("+" if v >= 0 else "") + vn(v, 2))
-        hs["vi_tri"] = hs.he_so.clip(lower=0)
-        bh = alt.Chart(hs).encode(y=alt.Y("yeu_to:N", sort=list(hs.yeu_to), title=None, axis=alt.Axis(labelLimit=230)))
-        mien = [min(0.0, hs.he_so.min()) * 1.2, max(hs.he_so.max(), 0.05) * 1.3]
-        C.ve_bd((bh.mark_bar(height=14).encode(
-            x=alt.X("he_so:Q", title="Hệ số" + (" (lần mức bán trung bình của mã)" if s.tn_hien[4] and dict(s.tn_hien[4]).get("chuan_hoa") else ""),
-                    scale=alt.Scale(domain=mien, nice=False)),
-            color=alt.Color("chieu:N", scale=alt.Scale(domain=["Làm tăng", "Làm giảm"], range=[C.C_AI, C.HO_PHACH]), legend=alt.Legend(orient="top", title=None)),
-            tooltip=[alt.Tooltip("yeu_to:N", title="Yếu tố"), alt.Tooltip("he_so:Q", title="Hệ số", format="+.3f")])
-                 + bh.mark_text(align="left", dx=4, color=C.MUC, fontSize=11, fontWeight=600).encode(x="vi_tri:Q", text="nhan:N")
-                 ).properties(height=alt.Step(22)))
-        C.ghi("mỗi thanh là hệ số của một yếu tố trong phương trình: yếu tố có mặt (= 1) thì dự báo cộng thêm chừng ấy lần mức bán trung bình "
-              "của mã; với số ngày đến / sau Tết và số bán các ngày trước, hệ số nhân với giá trị của yếu tố. Hệ số chặn (mức gốc) "
-              f"{vn(them['he_so_chan'], 2)}.",
-              f"mạnh nhất: {hs.yeu_to.iloc[0].lower()} ({hs.nhan.iloc[0]}), rồi {hs.yeu_to.iloc[1].lower()} ({hs.nhan.iloc[1]}).")
-    elif them.get("quan_trong"):
-        st.markdown('<div class="nhan-bd"><b>LightGBM dựa vào yếu tố nào</b><span>tỉ trọng mức giảm sai số (gain) theo nhóm yếu tố</span></div>',
-                    unsafe_allow_html=True)
-        qt = pd.Series(them["quan_trong"]).sort_values(ascending=False)
-        qt = (qt / qt.sum() * 100).rename("pt").reset_index().rename(columns={"index": "nhom"})
-        qt["nhan"] = qt.pt.map(lambda v: vn(v, 1))
-        bq = alt.Chart(qt).encode(y=alt.Y("nhom:N", sort=list(qt.nhom), title=None, axis=alt.Axis(labelLimit=230)),
-                                  x=alt.X("pt:Q", title="% tổng gain", scale=alt.Scale(domain=[0, qt.pt.max() * 1.18])))
-        C.ve_bd((bq.mark_bar(height=14, color=C.C_AI).encode(tooltip=[alt.Tooltip("nhom:N", title="Nhóm"), alt.Tooltip("pt:Q", title="%", format=".1f")])
+        qc = pd.Series(them["quan_trong_cot"]).sort_values(ascending=False)
+        qc = (qc / qc.sum() * 100).head(15).rename("pt").reset_index().rename(columns={"index": "cot"})
+        qc["nhom"] = qc.cot.map(them.get("nhom_cot", {})).fillna("Khác")
+        qc["nhan"] = qc.pt.map(lambda v: vn(v, 1))
+        ds_nhom = list(dict.fromkeys(qc.nhom))
+        bq = alt.Chart(qc).encode(y=alt.Y("cot:N", sort=list(qc.cot), title=None, axis=alt.Axis(labelLimit=200)),
+                                  x=alt.X("pt:Q", title="% tổng gain", scale=alt.Scale(domain=[0, qc.pt.max() * 1.2])))
+        C.ve_bd((bq.mark_bar(height=13).encode(
+            color=alt.Color("nhom:N", scale=alt.Scale(domain=ds_nhom, range=([C.C_AI, C.HO_PHACH, C.LA, C.MUC2, C.C_AI2, C.C_MOC] * 3)[:len(ds_nhom)]),
+                            legend=alt.Legend(orient="top", title=None, columns=3)),
+            tooltip=[alt.Tooltip("cot:N", title="Cột"), alt.Tooltip("nhom:N", title="Nhóm"), alt.Tooltip("pt:Q", title="%", format=".1f")])
                  + bq.mark_text(align="left", dx=4, color=C.MUC, fontSize=11, fontWeight=600).encode(text="nhan:N")
-                 ).properties(height=26 * len(qt) + 40))
-        C.ghi("thanh càng dài, mô hình càng dựa vào nhóm yếu tố đó khi chia nhánh cây.",
-              f"mạnh nhất: {qt.nhom.iloc[0].lower()} ({vn(qt.pt.iloc[0], 0)}%), rồi {qt.nhom.iloc[1].lower()} ({vn(qt.pt.iloc[1], 0)}%).")
-    elif them.get("loss"):
-        st.markdown('<div class="nhan-bd"><b>Mạng học thế nào</b><span>mất mát trung bình mỗi lượt học (càng thấp càng khớp dữ liệu học)</span></div>',
-                    unsafe_allow_html=True)
-        ls = pd.DataFrame(them["loss"])
-        ls["duong"] = "Mốc " + ls.moc.astype(str) + " · mạng " + ls.mang.astype(str)
-        C.ve_bd(alt.Chart(ls).mark_line(strokeWidth=2, point=alt.OverlayMarkDef(size=18)).encode(
-            x=alt.X("luot:Q", title="Lượt học", axis=alt.Axis(tickMinStep=1, format="d")), y=alt.Y("loss:Q", title="Mất mát", scale=alt.Scale(zero=False)),
-            color=alt.Color("duong:N", legend=alt.Legend(orient="top", title=None) if ls.duong.nunique() > 1 else None,
-                            scale=alt.Scale(range=[C.C_AI, C.C_MOC, C.LA, C.HO_PHACH, C.C_AI2, C.MUC2])),
-            tooltip=[alt.Tooltip("duong:N", title=" "), alt.Tooltip("luot:Q", title="Lượt"), alt.Tooltip("loss:Q", title="Mất mát", format=".4f")]
-        ).properties(height=240, padding={"left": 12, "top": 5, "right": 5, "bottom": 5}))
-        dau_ls = ls[ls.moc == 1].groupby("luot").loss.mean()
-        C.ghi("mỗi điểm là mất mát trung bình trên dữ liệu học ở một lượt; mốc sau học tiếp từ mạng của mốc trước (4 lượt), như đồ án.",
-              f"mốc 1: từ {vn(dau_ls.iloc[0], 4)} ở lượt đầu xuống {vn(dau_ls.iloc[-1], 4)} ở lượt {int(dau_ls.index[-1])}"
-              + ("; đường vẫn còn dốc xuống: thêm lượt học có thể khớp hơn." if len(dau_ls) > 2 and dau_ls.iloc[-1] < dau_ls.iloc[-2] * 0.99 else "; đường đã gần phẳng."))
-    elif them.get("mo_hinh_tung_ma"):
-        st.markdown('<div class="nhan-bd"><b>Mô hình máy chọn cho từng mã</b><span>dạng / bậc cuối cùng sau khi học (mốc cuối)</span></div>',
-                    unsafe_allow_html=True)
-        mh = pd.Series(them["mo_hinh_tung_ma"]).rename("mo_hinh")
-        dem = mh.value_counts().rename_axis("Mô hình").rename("Số mã").reset_index()
-        st.dataframe(dem.head(12), hide_index=True, use_container_width=True)
-        C.ghi("ARIMA(p,d,q)(P,D,Q)[7]: bậc hồi quy, sai phân, trung bình trượt và phần mùa vụ tuần; ETS(sai số, xu hướng, mùa): A cộng, M nhân, N không có.",
-              f"mã {ma_cham_h[0] if len(ma_cham_h) == 1 else (ma if ma in mh.index else mh.index[0])}: "
-              f"{mh.get(ma_cham_h[0] if len(ma_cham_h) == 1 else (ma if ma in mh.index else mh.index[0]), '—')}; dạng phổ biến nhất: {dem.iloc[0, 0]} ({dem.iloc[0, 1]} mã).")
+                 ).properties(height=alt.Step(22)))
+        qt = pd.Series(them["quan_trong"]).sort_values(ascending=False)
+        qt = qt / qt.sum() * 100
+        C.ghi("thanh càng dài, mô hình càng dựa vào cột đó khi chia nhánh cây (cộng qua mọi cây, mọi mốc).",
+              f"cột mạnh nhất: {qc.cot.iloc[0]} ({vn(qc.pt.iloc[0], 0)}%); theo nhóm: {qt.index[0].lower()} {vn(qt.iloc[0], 0)}%, "
+              f"{qt.index[1].lower()} {vn(qt.iloc[1], 0)}%.")
     elif len(ma_cham_h) == 1:
         TREN, DUOI = ("Tồn thật cao hơn dự kiến", "Tồn thật thấp hơn dự kiến") if LA_TON else ("Dự báo thiếu", "Dự báo thừa")
         st.markdown(f'<div class="nhan-bd"><b>Lệch từng ngày: số thật − dự báo</b><span>trên 0: {TREN.lower()} · dưới 0: {DUOI.lower()}</span></div>',
@@ -482,11 +445,191 @@ with b:
             tooltip=[alt.Tooltip("ma_sku:N", title="Mã"), alt.Tooltip("pt:Q", title="WMAPE %", format=".1f"),
                      alt.Tooltip("tong_that:Q", title="Tổng thật", format=",.0f")])
                  + bm_.mark_text(align="left", dx=4, color=C.MUC, fontSize=11, fontWeight=600).encode(text="nhan:N")
-                 ).properties(height=22 * len(tm) + 40))
+                 ).properties(height=alt.Step(22)))
         C.ghi("mỗi thanh là sai số của một mã trên các ngày được chấm.",
               f"mã sai nhiều nhất trong nhóm bán chạy: {tm.sort_values('WMAPE').ma_sku.iloc[-1]} ({pt(tm.WMAPE.max())}).")
 
-# 3. so sanh cac lan chay
+# 3. qua trinh huan luyen: cau hinh + du lieu hoc, duong hoc (theo cay / theo luot) hoac phan rieng cua thuat toan, chan doan sai so
+C.muc("Quá trình huấn luyện", "cấu hình, dữ liệu học, đường học và chẩn đoán sai số của lần thực thi này (số đo ngay trong lúc chạy)")
+tth, dlh = them.get("thong_tin_hoc", {}), them.get("du_lieu_hoc", {})
+gia_tri = lambda v: ("bật" if v else "tắt") if isinstance(v, (bool, np.bool_)) else (vn(v, 0) if isinstance(v, (int, np.integer))
+                                                                                   else (f"{v:g}".replace(".", ",") if isinstance(v, float) else str(v)))
+hang = [("Thuật toán", tt_h.ten), ("Nhóm", tt_h.nhom), ("Cách học", "một mô hình chung cho mọi mã" if tt_h.hoc == "toan_kho" else "mỗi mã một mô hình")]
+for p_ in T.dang_dung(tt_h, kq["ts"]):
+    v_, v_da = kq["ts"][p_.khoa], p_.gia_tri_do_an
+    hang.append((p_.nhan.split(" (")[0], gia_tri(v_) + ("" if v_ == v_da else f"  (đồ án: {gia_tri(v_da)})")))
+if not tt_h.tham_so:
+    hang.append(("Tham số", "không có: không học tham số nào"))
+if dlh:
+    hang.append(("Lịch sử dùng để học (mốc cuối)", f"{dlh['so_ma']} mã · {ngay_vn(dlh['tu'])} – {ngay_vn(dlh['den'])}"))
+    hang.append(("Ô mã × ngày có nhu cầu tin được", vn(dlh["so_dong_tin_duoc"], 0)))
+if tth.get("so_dac_trung"):
+    hang.append(("Số đặc trưng đầu vào", vn(tth["so_dac_trung"], 0)))
+if tth.get("so_dong_hoc"):
+    hang.append(("Số dòng học (mốc cuối)", vn(tth["so_dong_hoc"], 0) + (f" {tth['don_vi_dong']}" if tth.get("don_vi_dong") else "")))
+if tth.get("so_mo_hinh"):
+    hang.append(("Mô hình được học (mốc cuối)", f"{vn(tth['so_mo_hinh'], 0)} · {tth.get('mo_hinh_con', '')}"))
+if them.get("mang"):
+    hang.append(("Số tham số của mạng", vn(them["mang"]["so_tham_so"], 0) + " mỗi mạng"))
+hang.append(("Thiết bị", them["mang"]["thiet_bi"].replace("NVIDIA GeForce ", "") if them.get("mang") else "CPU"))
+if them.get("giay_moc"):
+    g_, gd_ = them["giay_moc"], sum(them.get("giay_do", []))
+    hang.append(("Thời gian học + dự báo", f"{vn((sum(g_) - gd_) / len(g_), 1)} giây / mốc · {len(g_)} mốc"))
+    if gd_ >= 0.5:
+        hang.append(("Thời gian đo đường học", f"{vn(gd_, 1)} giây (chỉ để vẽ, không thuộc lúc học)"))
+
+a, b = st.columns([0.42, 0.58], gap="large")
+with a:
+    st.markdown('<div class="nhan-bd"><b>Cấu hình và dữ liệu học</b><span>giá trị khác lần chạy chính của đồ án ghi kèm trong ngoặc</span></div>',
+                unsafe_allow_html=True)
+    st.dataframe(pd.DataFrame(hang, columns=["Mục", "Giá trị"]), hide_index=True, use_container_width=True, height=36 * len(hang) + 38)
+with b:
+    if them.get("duong_hoc"):
+        dh = pd.DataFrame.from_dict(them["duong_hoc"], orient="index", columns=["sh", "yh", "sd", "yd"]).sort_index()
+        dh["hoc"], dh["doan"] = dh.sh / dh.yh * 100, (dh.sd / dh.yd.where(dh.yd > 0)) * 100
+        HOC, DOAN = f"Dữ liệu học (mẫu {vn(T.MAU_DUONG_HOC, 0)} dòng)", "28 ngày cần đoán (chỉ quan sát)"
+        ve = pd.concat([pd.DataFrame({"k": dh.index, "pt": dh.hoc, "loai": HOC}), pd.DataFrame({"k": dh.index, "pt": dh.doan, "loai": DOAN})]).dropna()
+        st.markdown('<div class="nhan-bd"><b>Đường học: sai số theo số cây</b><span>WMAPE khi chỉ dùng k cây đầu của mô hình đã học, cộng mọi mốc</span></div>',
+                    unsafe_allow_html=True)
+        k_min = dh.doan.idxmin() if dh.doan.notna().any() else None
+        lop = [alt.Chart(ve).mark_line(strokeWidth=2, point=alt.OverlayMarkDef(size=14)).encode(
+            x=alt.X("k:Q", title="Số cây đã học", axis=alt.Axis(format="d")), y=alt.Y("pt:Q", title="WMAPE (%)", scale=alt.Scale(zero=False)),
+            color=alt.Color("loai:N", scale=alt.Scale(domain=[HOC, DOAN], range=[C.C_AI, C.HO_PHACH]), legend=alt.Legend(orient="top", title=None, labelLimit=400)),
+            strokeDash=alt.condition(f"datum.loai == '{DOAN}'", alt.value([5, 3]), alt.value([1, 0])),
+            tooltip=[alt.Tooltip("loai:N", title=" "), alt.Tooltip("k:Q", title="Số cây"), alt.Tooltip("pt:Q", title="WMAPE %", format=".1f")])]
+        if k_min is not None:
+            lop.append(alt.Chart(pd.DataFrame({"k": [k_min], "pt": [dh.doan[k_min]]})).mark_point(size=110, color=C.HO_PHACH, filled=True).encode(
+                x="k:Q", y="pt:Q", tooltip=[alt.Tooltip("k:Q", title="Thấp nhất ở số cây"), alt.Tooltip("pt:Q", title="WMAPE %", format=".1f")]))
+        C.ve_bd(alt.layer(*lop).properties(height=300))
+        n_cay = int(dh.index.max())
+        C.ghi("đường xanh: sai số trên dữ liệu học, giảm dần khi thêm cây. Đường cam đứt: sai số trên 28 ngày sau mốc của mọi mã, chỉ để quan sát, "
+              "không dùng để dừng sớm hay chọn số cây (số cây chọn trên giai đoạn kiểm định). Hai đường càng tách xa, mô hình càng học thuộc dữ liệu học.",
+              f"với {n_cay} cây: dữ liệu học {vn(dh.hoc.iloc[-1], 1)}%, 28 ngày cần đoán {vn(dh.doan.iloc[-1], 1)}%"
+              + (f"; thấp nhất {vn(dh.doan[k_min], 1)}% ở {k_min} cây" + (", thêm cây sau đó gần như không giúp đoán tốt hơn." if k_min < 0.7 * n_cay
+                                                                            and dh.doan.iloc[-1] - dh.doan[k_min] < 1 else
+                                                                            (", thêm cây sau đó làm sai số tăng (bắt đầu quá khớp)." if k_min < 0.7 * n_cay else "."))
+                 if k_min is not None else "."))
+    elif them.get("loss"):
+        ls = pd.DataFrame(them["loss"])
+        if them.get("wmape"):
+            ls = ls.merge(pd.DataFrame(them["wmape"]), on=["moc", "mang", "luot"], how="left")
+        ls["buoc"] = ls.groupby(["mang"]).cumcount() + 1                   # luot hoc lien tiep cua moi mang qua cac moc
+        ls["duong"] = "Mạng " + ls.mang.astype(str)
+        mau_ = alt.Scale(range=[C.C_AI, C.C_MOC, C.LA])
+        st.markdown('<div class="nhan-bd"><b>Đường học theo lượt</b><span>trên: mất mát trên dữ liệu học · dưới: WMAPE trên 28 ngày sau mốc (chỉ quan sát)</span></div>',
+                    unsafe_allow_html=True)
+        x_ = alt.X("buoc:Q", title="Lượt học (nối tiếp qua các mốc)", axis=alt.Axis(tickMinStep=1, format="d"))
+        tip = [alt.Tooltip("duong:N", title=" "), alt.Tooltip("moc:Q", title="Mốc"), alt.Tooltip("luot:Q", title="Lượt trong mốc")]
+        C.ve_bd(alt.Chart(ls).mark_line(strokeWidth=2, point=alt.OverlayMarkDef(size=16)).encode(
+            x=x_, y=alt.Y("loss:Q", title="Mất mát", scale=alt.Scale(zero=False)),
+            color=alt.Color("duong:N", scale=mau_, legend=alt.Legend(orient="top", title=None) if ls.duong.nunique() > 1 else None),
+            tooltip=tip + [alt.Tooltip("loss:Q", title="Mất mát", format=".4f")]).properties(height=160))
+        if "wmape" in ls and ls.wmape.notna().any():
+            ls["pt"] = ls.wmape * 100
+            C.ve_bd(alt.Chart(ls).mark_line(strokeWidth=2, strokeDash=[5, 3], point=alt.OverlayMarkDef(size=16)).encode(
+                x=x_, y=alt.Y("pt:Q", title="WMAPE (%)", scale=alt.Scale(zero=False)), color=alt.Color("duong:N", scale=mau_, legend=None),
+                tooltip=tip + [alt.Tooltip("pt:Q", title="WMAPE %", format=".1f")]).properties(height=160))
+        m1 = ls[ls.mang == 1]
+        C.ghi("mỗi điểm là một lượt học. Mất mát đo trên dữ liệu học (càng thấp càng khớp); WMAPE đo dự báo của chính mạng đó cho 28 ngày sau mốc, "
+              "mọi mã, sau mỗi lượt, chỉ để quan sát. Các mốc sau học tiếp từ mạng của mốc trước, như đồ án.",
+              f"mạng 1: mất mát {vn(m1.loss.iloc[0], 4)} → {vn(m1.loss.iloc[-1], 4)}"
+              + (f"; WMAPE 28 ngày {pt(m1.wmape.iloc[0])} → {pt(m1.wmape.iloc[-1])}, thấp nhất {pt(m1.wmape.min())} ở lượt {int(m1.buoc[m1.wmape.idxmin()])}"
+                 + ("; mất mát vẫn giảm nhưng sai số dự báo không giảm theo: học thêm chưa giúp đoán tốt hơn (có thể bắt đầu học thuộc)."
+                    if len(m1) > 3 and m1.wmape.iloc[-1] > m1.wmape.min() * 1.03 else ".")
+                 if "wmape" in m1 and m1.wmape.notna().any() else "."))
+    elif them.get("he_so"):
+        st.markdown('<div class="nhan-bd"><b>Hồi quy: hệ số học được của từng yếu tố</b><span>12 hệ số lớn nhất (theo trị tuyệt đối), mốc cuối</span></div>',
+                    unsafe_allow_html=True)
+        hs = pd.Series(them["he_so"])
+        hs = hs[hs.abs().sort_values(ascending=False).index[:12]].rename("he_so").reset_index().rename(columns={"index": "yeu_to"})
+        hs["chieu"] = np.where(hs.he_so >= 0, "Làm tăng", "Làm giảm")
+        hs["nhan"] = hs.he_so.map(lambda v: ("+" if v >= 0 else "") + vn(v, 2))
+        hs["vi_tri"] = hs.he_so.clip(lower=0)
+        bh = alt.Chart(hs).encode(y=alt.Y("yeu_to:N", sort=list(hs.yeu_to), title=None, axis=alt.Axis(labelLimit=230)))
+        mien = [min(0.0, hs.he_so.min()) * 1.2, max(hs.he_so.max(), 0.05) * 1.3]
+        C.ve_bd((bh.mark_bar(height=14).encode(
+            x=alt.X("he_so:Q", title="Hệ số" + (" (lần mức bán trung bình của mã)" if kq["ts"].get("chuan_hoa") else ""),
+                    scale=alt.Scale(domain=mien, nice=False)),
+            color=alt.Color("chieu:N", scale=alt.Scale(domain=["Làm tăng", "Làm giảm"], range=[C.C_AI, C.HO_PHACH]), legend=alt.Legend(orient="top", title=None)),
+            tooltip=[alt.Tooltip("yeu_to:N", title="Yếu tố"), alt.Tooltip("he_so:Q", title="Hệ số", format="+.3f")])
+                 + bh.mark_text(align="left", dx=4, color=C.MUC, fontSize=11, fontWeight=600).encode(x="vi_tri:Q", text="nhan:N")
+                 ).properties(height=alt.Step(22)))
+        C.ghi("Ridge giải một lần (không học lặp): mỗi thanh là hệ số của một yếu tố; yếu tố có mặt (= 1) thì dự báo cộng thêm chừng ấy lần mức bán "
+              f"trung bình của mã. Hệ số chặn (mức gốc) {vn(them['he_so_chan'], 2)}.",
+              f"mạnh nhất: {hs.yeu_to.iloc[0].lower()} ({hs.nhan.iloc[0]}), rồi {hs.yeu_to.iloc[1].lower()} ({hs.nhan.iloc[1]}).")
+    elif them.get("thanh_phan"):
+        tp = them["thanh_phan"]
+        bang_tp = tp["bang"]
+        st.markdown(f'<div class="nhan-bd"><b>Prophet tách mã {tp["ma"]} thành các thành phần</b><span>365 ngày trước mốc cuối + ngày dự báo; '
+                    f'{"cộng" if kq["ts"]["che_do"].startswith("Cộng") else "nhân (tỉ lệ)"}</span></div>', unsafe_allow_html=True)
+        for ten_tp in dict.fromkeys(bang_tp.thanh_phan):
+            x_tp = bang_tp[bang_tp.thanh_phan == ten_tp]
+            C.ve_bd(alt.layer(
+                alt.Chart(x_tp).mark_line(strokeWidth=1.6, color=C.C_AI).encode(
+                    x=alt.X("date:T", title=None, axis=alt.Axis(format="%m/%Y", labels=ten_tp == list(dict.fromkeys(bang_tp.thanh_phan))[-1])),
+                    y=alt.Y("gia_tri:Q", title=None, axis=alt.Axis(tickCount=3, format="~s")),
+                    tooltip=[alt.Tooltip("date:T", title="Ngày", format="%d/%m/%Y"), alt.Tooltip("gia_tri:Q", title=ten_tp, format=",.2f")]),
+                alt.Chart(pd.DataFrame({"date": [moc_h[-1]]})).mark_rule(color=C.MUC2, strokeDash=[2, 2]).encode(x="date:T"),
+                alt.Chart(pd.DataFrame({"date": [x_tp.date.min()], "t": [ten_tp]})).mark_text(
+                    align="left", baseline="top", dx=2, color=C.MUC, fontSize=12, fontWeight=600).encode(x="date:T", y=alt.value(2), text="t:N")
+            ).properties(height=105))
+        C.ghi("Prophet học một đường xu hướng và các nhịp lặp lại; dự báo là tổng (hoặc tích) các thành phần. Vạch đứt là ngày mốc.",
+              "các thành phần có trong mô hình: " + ", ".join(t.lower() for t in dict.fromkeys(bang_tp.thanh_phan)) + ".")
+    elif them.get("mo_hinh_tung_ma"):
+        st.markdown('<div class="nhan-bd"><b>Mô hình máy chọn cho từng mã</b><span>dạng / bậc cuối cùng sau khi học (mốc cuối)</span></div>',
+                    unsafe_allow_html=True)
+        mh = pd.Series(them["mo_hinh_tung_ma"]).rename("mo_hinh")
+        dem = mh.value_counts().rename_axis("Mô hình").rename("Số mã").reset_index()
+        st.dataframe(dem.head(12), hide_index=True, use_container_width=True)
+        ma_mh = ma_cham_h[0] if len(ma_cham_h) == 1 else (ma if ma in mh.index else mh.index[0])
+        C.ghi("ARIMA(p,d,q)(P,D,Q)[7]: bậc hồi quy, sai phân, trung bình trượt và phần mùa vụ tuần; ETS(sai số, xu hướng, mùa): A cộng, M nhân, N không có. "
+              "Máy thử nhiều dạng và giữ dạng có AIC nhỏ nhất.",
+              f"mã {ma_mh}: {mh.get(ma_mh, '—')}; dạng phổ biến nhất: {dem.iloc[0, 0]} ({dem.iloc[0, 1]} mã).")
+    else:
+        st.markdown('<div class="nhan-bd"><b>Không có bước học lặp</b><span>thuật toán mốc so sánh</span></div>', unsafe_allow_html=True)
+        st.markdown(f"**{tt_h.ten}** không học tham số từ dữ liệu: {tt_h.mo_ta[0].lower() + tt_h.mo_ta[1:]} Vì vậy không có đường học; "
+                    "phần chẩn đoán sai số bên dưới vẫn so được với các thuật toán khác.")
+
+# chan doan sai so: du bao so voi thuc te, phan bo sai so
+dg = p.dropna(subset=["y_that", "du_bao"])
+if len(dg):
+    a, b = st.columns(2, gap="large")
+    with a:
+        st.markdown('<div class="nhan-bd"><b>Dự báo so với thực tế</b><span>mỗi điểm là một mã × một ngày được chấm; đường chéo = dự báo đúng</span></div>',
+                    unsafe_allow_html=True)
+        dv = dg.sample(min(len(dg), 3000), random_state=0)
+        lon_ = float(max(dv.y_that.max(), dv.du_bao.max(), 1))
+        C.ve_bd(alt.layer(
+            alt.Chart(dv).mark_circle(size=16, opacity=0.35, color=C.C_AI).encode(
+                x=alt.X("du_bao:Q", title=f"Dự báo ({don_vi} / ngày)", scale=alt.Scale(domain=[0, lon_])),
+                y=alt.Y("y_that:Q", title=f"Thực tế ({don_vi} / ngày)", scale=alt.Scale(domain=[0, lon_])),
+                tooltip=[alt.Tooltip("ma_sku:N", title="Mã"), alt.Tooltip("date:T", title="Ngày", format="%d/%m/%Y"),
+                         alt.Tooltip("du_bao:Q", title="Dự báo", format=",.1f"), alt.Tooltip("y_that:Q", title="Thực tế", format=",.1f")]),
+            alt.Chart(pd.DataFrame({"x": [0.0, lon_], "y": [0.0, lon_]})).mark_line(color=C.MUC2, strokeDash=[4, 3]).encode(x="x:Q", y="y:Q")
+        ).properties(height=280))
+        r_ = float(np.corrcoef(dg.du_bao, dg.y_that)[0, 1]) if len(dg) > 2 and dg.du_bao.std() > 0 else np.nan
+        C.ghi("điểm nằm trên đường chéo: thực tế cao hơn dự báo (dự báo thiếu); dưới đường chéo: dự báo thừa."
+              + (f" Vẽ {vn(len(dv), 0)} / {vn(len(dg), 0)} điểm lấy ngẫu nhiên." if len(dv) < len(dg) else ""),
+              f"{pt((dg.y_that > dg.du_bao).mean(), 0)} điểm dự báo thiếu; hệ số tương quan dự báo – thực tế {vn(r_, 2) if r_ == r_ else '—'}.")
+    with b:
+        st.markdown(f'<div class="nhan-bd"><b>Phân bố sai số</b><span>thực tế − dự báo ({don_vi} / ngày); bỏ 1% hai đầu cho dễ nhìn</span></div>',
+                    unsafe_allow_html=True)
+        e_ = (dg.y_that - dg.du_bao).rename("e").to_frame()
+        lo_, hi_ = e_.e.quantile([0.01, 0.99])
+        e_v = e_[e_.e.between(lo_, hi_)].assign(chieu=lambda x: np.where(x.e >= 0, "Dự báo thiếu", "Dự báo thừa"))
+        C.ve_bd(alt.layer(
+            alt.Chart(e_v).mark_bar().encode(
+                x=alt.X("e:Q", bin=alt.Bin(maxbins=40), title="Sai số"), y=alt.Y("count():Q", title="Số điểm"),
+                color=alt.Color("chieu:N", scale=alt.Scale(domain=["Dự báo thiếu", "Dự báo thừa"], range=[C.HO_PHACH, C.C_AI]),
+                                legend=alt.Legend(orient="top", title=None)),
+                tooltip=[alt.Tooltip("count():Q", title="Số điểm")]),
+            alt.Chart(pd.DataFrame({"x": [0.0]})).mark_rule(color=C.MUC, strokeDash=[4, 3]).encode(x="x:Q")
+        ).properties(height=280))
+        C.ghi("cột càng dồn quanh 0 (vạch đứt), dự báo càng sát; lệch hẳn về một bên là dự báo lệch có hệ thống.",
+              f"trung vị {vn(e_.e.median(), 1)}, trung bình {vn(e_.e.mean(), 1)} {don_vi} / ngày; "
+              f"80% điểm sai trong khoảng {vn(e_.e.quantile(0.1), 1)} đến {vn(e_.e.quantile(0.9), 1)}.")
+
+# 4. so sanh cac lan chay
 C.muc("So sánh các lần chạy", "mỗi lần bấm Thực thi được giữ lại trong phiên này; đổi thuật toán / tham số rồi chạy lại để so")
 ls = pd.DataFrame(s.tn_lich_su)
 la = lambda cot, v: ls[cot].apply(lambda x: x == v)                     # so tuple tung o (== cua pandas se trai tuple ra)

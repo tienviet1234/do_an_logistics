@@ -265,3 +265,73 @@ def test_chay_ton_kho_tu_nhu_cau_khong_nhin_truoc():
     b = T.chay(rac, "ton_kho", "naive_tuan", {}, moc, 28, ["A"])
     assert np.allclose(a["du_bao"].du_bao.values, b["du_bao"].du_bao.values)
     assert "chi_so_nhu_cau" in a["them"] and (a["du_bao"].du_bao >= 0).all()
+
+
+# ------------------------------------------------------------------ 28/11: so do qua trinh huan luyen (chi doc, khong doi mo hinh)
+def test_moc_so_cay_tang_deu_co_dau_cuoi():
+    k = T.moc_so_cay(600)
+    assert k[0] == 1 and k[-1] == 600 and k == sorted(set(k)) and len(k) <= 41
+    assert T.moc_so_cay(5) == [1, 2, 3, 4, 5]
+
+
+def test_sai_so_theo_so_cay_dung_mo_hinh_da_hoc():
+    """Diem cuoi duong hoc (k = so cay) phai bang dung du bao that cua mo hinh; it cay hon thi sai hon tren du lieu hoc."""
+    import lightgbm as lgb
+    rng = np.random.default_rng(0)
+    X = pd.DataFrame({"a": rng.normal(size=600), "b": rng.normal(size=600)})
+    y = np.exp(1 + X.a * 0.8) + rng.poisson(1, 600)
+    m = lgb.LGBMRegressor(n_estimators=60, objective="tweedie", verbose=-1).fit(X, y)
+    ks = T.moc_so_cay(60)
+    r = T.sai_so_theo_so_cay(m.booster_, X, y, ks)
+    assert [k for k, _, _ in r] == ks
+    assert r[-1][1] == pytest.approx(np.abs(y - m.predict(X)).sum())
+    assert r[0][1] > r[-1][1] and all(t == pytest.approx(y.sum()) for _, _, t in r)
+    assert T.sai_so_theo_so_cay(m.booster_, X.iloc[:0], [], ks) == []
+
+
+def test_wmape_mang_bo_o_khong_cham():
+    y = np.array([[10.0, np.nan], [20.0, 5.0]])
+    nghi = np.array([[False, False], [False, True]])
+    assert T.wmape_mang(np.array([[12.0, 99.0], [20.0, 0.0]]), y, nghi) == pytest.approx(2 / 30)
+    assert np.isnan(T.wmape_mang(np.zeros((1, 1)), np.array([[np.nan]]), np.array([[False]])))
+
+
+def test_sau_luot_khong_doi_ket_qua_hoc(monkeypatch):
+    """Do du bao cua mang sau moi luot (man Thu nghiem) khong duoc lam doi trong so mang hoc ra (cung hat giong, chay CPU)."""
+    import types
+    import mo_hinh_dl as M
+    torch = M.torch
+    monkeypatch.setattr(M, "TB", "cpu")
+    monkeypatch.setattr(M, "MAU_MOI_LUOT", 1024)
+    monkeypatch.setattr(M, "CUA_SO", 14)
+    monkeypatch.setattr(M, "AN", 8)
+    monkeypatch.setattr(M, "LOP", 2)
+    S, Tn, F = 3, 120, 4
+    g = torch.Generator().manual_seed(1)
+    so_nhom = [(S, 2), (1, 2), (1, 2), (1, 2), (1, 2), (1, 2)]
+    d = types.SimpleNamespace(skus=list("abc"), co_dinh=torch.rand(S, Tn, F, generator=g), cat=torch.tensor([[i, 0, 0, 0, 0, 0] for i in range(S)]),
+                              so_nhom=so_nhom, nghi=torch.zeros(S, Tn, dtype=torch.bool))
+    Y = torch.rand(S, Tn, generator=g) * 10
+    m = dict(o=80, Y=Y, co=torch.ones(S, Tn, dtype=torch.bool), tl=torch.ones(S), Z=torch.log1p(Y), tre=torch.zeros(S, Tn, 6))
+
+    def mot_lan(sau_luot):
+        torch.manual_seed(5)
+        mh = M.MaHoaGiaiMa("lstm", F + 6, so_nhom)
+        opt = torch.optim.Adam(mh.parameters(), lr=1e-3)
+        torch.manual_seed(9)
+        M.hoc(mh, opt, d, m, "l1", 3, 1e-3, sau_luot=sau_luot)
+        return [p.detach().clone() for p in mh.parameters()]
+
+    da_do = []
+    a = mot_lan(None)
+    b = mot_lan(lambda luot, mh: da_do.append(M.du_doan(mh, d, m).shape))
+    assert len(da_do) == 3 and all(torch.equal(x, y) for x, y in zip(a, b))
+
+
+def test_prophet_ghi_thanh_phan_va_thong_tin_hoc():
+    dl = _du_lieu(so_ngay=400)
+    r = T.chay(dl, "nhu_cau", "prophet", {"ngay_le": False}, [pd.Timestamp("2024-11-01")], 28, ["A"])
+    tp = r["them"]["thanh_phan"]
+    assert tp["ma"] == "A" and {"Xu hướng", "Mùa trong tuần"} <= set(tp["bang"].thanh_phan)
+    assert tp["bang"].date.max() == pd.Timestamp("2024-11-29") and r["them"]["thong_tin_hoc"]["so_mo_hinh"] == 1
+    assert len(r["them"]["giay_moc"]) == 1 and r["them"]["du_lieu_hoc"]["so_ma"] == 1

@@ -411,7 +411,9 @@ def _ham_statsforecast(tao, so_ngay, them):
 
     def fn(hist, fut):
         sf = StatsForecast(models=[tao()], freq="D", n_jobs=1, fallback_model=SeasonalNaive(season_length=7))
-        sf.fit(df=_chuoi(hist, so_ngay))
+        chuoi = _chuoi(hist, so_ngay)
+        sf.fit(df=chuoi)
+        them["thong_tin_hoc"] = dict(so_mo_hinh=int(chuoi.unique_id.nunique()), so_dong_hoc=int(len(chuoi)), mo_hinh_con="mỗi mã một mô hình")
         fc = sf.predict(h=TAM)
         cot = [c for c in fc.columns if c not in ("unique_id", "ds")][0]
         for i, u in enumerate(sf.uids):
@@ -460,8 +462,8 @@ def _ham_prophet(ts, lich, them):
     mode = "multiplicative" if ts["che_do"].startswith("Nhân") else "additive"
 
     def fn(hist, fut):
-        ra = []
-        for ma, h in hist.groupby("ma_sku"):
+        ra, so_mh, so_dong = [], 0, 0
+        for i, (ma, h) in enumerate(hist.groupby("ma_sku")):
             tr = h.assign(y=h.y_cham)[["date", "y", "khuyen_mai"]].rename(columns={"date": "ds"}).reset_index(drop=True)
             if not ts["khuyen_mai"]:
                 tr["khuyen_mai"] = 0
@@ -472,8 +474,45 @@ def _ham_prophet(ts, lich, them):
                 fm = fm.assign(khuyen_mai=0)
             d, _ = du_bao_prophet(m, fm)
             ra.append(d.assign(ma_sku=ma))
+            if m is not None:
+                so_mh, so_dong = so_mh + 1, so_dong + int(tr.y.notna().sum())
+                if i == 0:                                                       # ma dau: tach thanh phan 365 ngay truoc moc + 28 ngay sau
+                    them["thanh_phan"] = dict(ma=ma, bang=thanh_phan_prophet_ve(m, tr, fm))
+        them["thong_tin_hoc"] = dict(so_mo_hinh=so_mh, so_dong_hoc=so_dong, mo_hinh_con="mỗi mã một mô hình")
         return pd.concat(ra, ignore_index=True)
     return fn
+
+
+THANH_PHAN_PROPHET = {"trend": "Xu hướng", "weekly": "Mùa trong tuần", "yearly": "Mùa trong năm", "holidays": "Ngày lễ, sale",
+                      "extra_regressors_additive": "Khuyến mãi", "extra_regressors_multiplicative": "Khuyến mãi"}
+
+
+def thanh_phan_prophet_ve(m, tr, fm):
+    """Bang dai (date, thanh_phan, gia_tri) cac thanh phan Prophet DA HOC cua 1 ma: 365 ngay cuoi truoc moc + cac ngay du bao.
+    Chi goi m.predict (khong hoc lai). Cot thanh phan khong co (VD khong dung ngay le) thi bo."""
+    ds = pd.concat([tr[["ds", "khuyen_mai"]].tail(365), fm[["date", "khuyen_mai"]].rename(columns={"date": "ds"})], ignore_index=True)
+    fc = m.predict(ds)
+    cot = [c for c in THANH_PHAN_PROPHET if c in fc.columns and fc[c].abs().sum() > 0]
+    ra = fc[["ds"] + cot].melt(id_vars="ds", var_name="thanh_phan", value_name="gia_tri").rename(columns={"ds": "date"})
+    ra["thanh_phan"] = ra.thanh_phan.map(THANH_PHAN_PROPHET)
+    return ra.drop_duplicates(["date", "thanh_phan"]).reset_index(drop=True)
+
+
+MAU_DUONG_HOC = 5000                       # so dong du lieu hoc lay mau de ve duong hoc LightGBM (du on dinh, ve nhanh)
+
+
+def moc_so_cay(n, so_diem=25):
+    """Cac so cay (1..n) dung de ve duong hoc: tang deu, luon co 1 va n."""
+    return sorted({int(round(v)) for v in np.linspace(1, n, min(n, so_diem))} | {1, n})
+
+
+def sai_so_theo_so_cay(booster, X, y, ks):
+    """Du bao cua mo hinh LightGBM DA HOC khi chi dung k cay dau (k trong ks): [(k, tong |y - du bao|, tong y)].
+    Chi doc mo hinh, khong hoc lai. k = so cay da hoc -> dung bang du bao that cua mo hinh."""
+    y = np.asarray(y, float)
+    if len(y) == 0:
+        return []
+    return [(k, float(np.abs(y - booster.predict(X, num_iteration=k)).sum()), float(y.sum())) for k in ks]
 
 
 def _ham_lightgbm(ts, df, lich, them):
@@ -483,20 +522,39 @@ def _ham_lightgbm(ts, df, lich, them):
     sk = [c for c in df.attrs["known_ahead"] if c.startswith("sk_")]
     cal = N.lich_su_kien(df.date.unique(), ev=lich)
     params = {k: ts[k] for k in ("num_leaves", "learning_rate", "n_estimators", "min_child_samples", "colsample_bytree", "tweedie_variance_power")}
-    goc = N.make_model(dict(A=ts["tach_tam"], B=ts["am_lich"], params=params), cats, sk, cal)
+    goc = N.make_model(dict(A=ts["tach_tam"], B=ts["am_lich"], params=params, ghi_mau=MAU_DUONG_HOC), cats, sk, cal)
+    y_that = df.set_index(["date", "ma_sku"]).y_cham
+
+    def nhom(f):
+        try:
+            return nhom_cua(f)
+        except ValueError:
+            return "Khác"
 
     def fn(hist, fut):
         p = goc(hist, fut)
-        qt = {}
+        qt, dh = them.setdefault("quan_trong", {}), them.setdefault("duong_hoc", {})
+        qc = them.setdefault("quan_trong_cot", {})
+        t_do = time.time()
         for x in goc.da_hoc["mo_hinh"]:
-            for f, v in zip(x["feats"], x["m"].booster_.feature_importance("gain")):
-                try:
-                    n = nhom_cua(f)
-                except ValueError:
-                    n = "Khác"
-                qt[n] = qt.get(n, 0.0) + float(v)
-        for n, v in qt.items():
-            them.setdefault("quan_trong", {})[n] = them.get("quan_trong", {}).get(n, 0.0) + v
+            b = x["m"].booster_
+            for f, v in zip(x["feats"], b.feature_importance("gain")):
+                qt[nhom(f)] = qt.get(nhom(f), 0.0) + float(v)
+                qc[f] = qc.get(f, 0.0) + float(v)
+            ks = moc_so_cay(b.current_iteration())
+            k_te = x["khoa_te"]
+            yt = y_that.reindex(pd.MultiIndex.from_frame(k_te[["date", "ma_sku"]])).to_numpy(float)
+            co = ~np.isnan(yt) & (k_te.la_ngay_nghi.to_numpy() == 0)       # 28 ngay can doan: chi ngay co nhu cau tin duoc
+            for (k, s_h, y_h), (_, s_d, y_d) in zip(sai_so_theo_so_cay(b, x["X_mau"], x["y_mau"], ks),
+                                                    sai_so_theo_so_cay(b, x["X_te"][co], yt[co], ks) or [(k, 0.0, 0.0) for k in ks]):
+                a = dh.setdefault(k, [0.0, 0.0, 0.0, 0.0])
+                a[0] += s_h; a[1] += y_h; a[2] += s_d; a[3] += y_d
+        them.setdefault("giay_do", []).append(time.time() - t_do)         # thoi gian ve duong hoc: tru ra khi bao thoi gian hoc
+        them["thong_tin_hoc"] = dict(so_dac_trung=len(goc.da_hoc["mo_hinh"][0]["feats"]),
+                                     so_dong_hoc=int(sum(x["so_dong_hoc"] for x in goc.da_hoc["mo_hinh"])),
+                                     so_mo_hinh=len(goc.da_hoc["mo_hinh"]),
+                                     mo_hinh_con=", ".join(f"tầm {x['lo']}–{x['hi']}" for x in goc.da_hoc["mo_hinh"]))
+        them["nhom_cot"] = {f: nhom(f) for f in qc}
         return p
     return fn
 
@@ -560,6 +618,8 @@ def _ham_hoi_quy(ts, df, them):
         ra["du_bao"] = np.where(ra.la_ngay_nghi == 1, 0, np.clip(y, 0, None))
         ten = lambda c: (_THU[int(c[4:])] if c.startswith("thu_") else f"Tháng {c[6:]}" if c.startswith("thang_")
                          else ("Lễ: " + c[3:].replace("_", " ")) if c.startswith("sk_") else TEN_YEU_TO.get(c, c))
+        them["thong_tin_hoc"] = dict(so_dac_trung=int(Xtr.shape[1]), so_dong_hoc=int(len(tr)), so_mo_hinh=len(mh),
+                                     mo_hinh_con=ts["pham_vi"].lower())
         if mh:                                                                   # he so de giai thich: phuong trinh cua ma / nhom dau tien
             g0 = g_te[0] if g_te[0] in mh else next(iter(mh))
             them["he_so"] = {ten(c): float(v) for c, v in zip(Xtr.columns, mh[g0].coef_)}
@@ -569,8 +629,18 @@ def _ham_hoi_quy(ts, df, them):
     return fn
 
 
-def _chay_hoc_sau(ma_tt, ts, df, lich, moc_list, bao_luot, d_san=None):
-    """RNN / LSTM bang dung ma do an (mo_hinh_dl), doi tam cac hang so cau hinh trong luc chay (co khoa, tra lai sau)."""
+def wmape_mang(du_bao, y_that, nghi):
+    """WMAPE cua du bao mang (ma x 28 ngay) tren cac o co nhu cau tin duoc (y_that khong NaN, kho khong nghi). Khong co o nao -> NaN."""
+    y = np.asarray(y_that, float)
+    co = ~np.isnan(y) & ~np.asarray(nghi, bool)
+    tong = y[co].sum()
+    return float(np.abs(y[co] - np.asarray(du_bao, float)[co]).sum() / tong) if co.any() and tong > 0 else np.nan
+
+
+def _chay_hoc_sau(ma_tt, ts, df, lich, moc_list, bao_luot, d_san=None, theo_doi=None):
+    """RNN / LSTM bang dung ma do an (mo_hinh_dl), doi tam cac hang so cau hinh trong luc chay (co khoa, tra lai sau).
+    theo_doi: dict nhan them (tuy chon): 'wmape' [(moc, mang, luot, WMAPE 28 ngay can doan)] do sau moi luot (chi quan sat),
+    'mang' (so tham so, thiet bi), 'giay_moc'."""
     import mo_hinh_dl as M
     from danh_gia import du_bao_mot_moc
     ts = day_du(ma_tt, ts)
@@ -587,13 +657,33 @@ def _chay_hoc_sau(ma_tt, ts, df, lich, moc_list, bao_luot, d_san=None):
             known = df.attrs["known_ahead"]
             ham = "tweedie" if ts["ham"].startswith("Tweedie") else "l1"
             k_moc = [0]
-            fn = M.make_model(d, ma_tt, ham, ten=ma_tt, bao=lambda k, luot, loss: bao_luot(k_moc[0], k, luot, loss))
+            sau_luot = None
+            if theo_doi is not None:
+                def sau_luot(k, luot, mh, m):
+                    if "mang" not in theo_doi:
+                        theo_doi["mang"] = dict(so_tham_so=int(sum(x.numel() for x in mh.parameters())),
+                                                thiet_bi=(f"GPU {M.torch.cuda.get_device_name(0)}" if M.TB == "cuda" else "CPU"))
+                    o, t_do = m["o"], time.time()
+                    f = M.du_doan(mh, d, m)                                      # chi doan, khong hoc: do sai so 28 ngay sau moc
+                    n = min(TAM, d.y.shape[1] - o - 1)
+                    theo_doi.setdefault("wmape", []).append(dict(moc=k_moc[0] + 1, mang=k + 1, luot=luot,
+                                                                wmape=wmape_mang(f[:, :n], d.y[:, o + 1:o + 1 + n],
+                                                                                 d.nghi[:, o + 1:o + 1 + n].cpu().numpy())))
+                    theo_doi.setdefault("giay_do", []).append(time.time() - t_do)
+            fn = M.make_model(d, ma_tt, ham, ten=ma_tt, bao=lambda k, luot, loss: bao_luot(k_moc[0], k, luot, loss), sau_luot=sau_luot)
             ra = []
             for i, o in enumerate(moc_list):
                 k_moc[0] = i
                 hist = df[df.date <= o]
                 fut = df[(df.date > o) & (df.date <= o + pd.Timedelta(days=TAM))][known].copy()
+                t0 = time.time()
                 ra.append(du_bao_mot_moc(fn, hist, fut, o))
+                if theo_doi is not None:
+                    theo_doi.setdefault("giay_moc", []).append(time.time() - t0)
+            if theo_doi is not None:
+                theo_doi["thong_tin_hoc"] = dict(so_dac_trung=int(d.co_dinh.shape[2] + 6), so_mo_hinh=len(M.HAT_GIONG),
+                                                 so_dong_hoc=int(M.MAU_MOI_LUOT // M.BATCH * M.BATCH), mo_hinh_con="một mạng chung cho mọi mã",
+                                                 don_vi_dong="mẫu mỗi lượt")
             return pd.concat(ra, ignore_index=True)
         finally:
             for k, v in cu.items():
@@ -644,7 +734,7 @@ def chay(du_lieu, muc_tieu, ma_tt, ts, moc_list, tam, ma_cham, bao=None, dl_san=
         p = _chay_hoc_sau(ma_tt, ts, df_chay, du_lieu["lich"], moc_list,
                           lambda i, k, luot, l: (them["loss"].append(dict(moc=i + 1, mang=k + 1, luot=luot, loss=float(l))),
                                                  bao(2, f"Mốc {i + 1}/{len(moc_list)} · mạng {k + 1} · lượt {luot}: mất mát {l:.4f}")),
-                          d_san=dl_san)
+                          d_san=dl_san, theo_doi=them)
     else:
         fn = tao_ham(ma_tt, ts, df_chay, du_lieu["lich"], them)
         ra = []
@@ -652,9 +742,14 @@ def chay(du_lieu, muc_tieu, ma_tt, ts, moc_list, tam, ma_cham, bao=None, dl_san=
             bao(2, f"Mốc {i + 1}/{len(moc_list)} ({o:%d/%m/%Y}): học trên dữ liệu đến ngày mốc, dự báo {TAM} ngày sau.")
             hist = df_chay[df_chay.date <= o]
             fut = df_chay[(df_chay.date > o) & (df_chay.date <= o + pd.Timedelta(days=TAM))][known].copy()
+            t_moc = time.time()
             ra.append(du_bao_mot_moc(fn, hist, fut, o))
+            them.setdefault("giay_moc", []).append(time.time() - t_moc)
         p = pd.concat(ra, ignore_index=True)
     giay = time.time() - t0
+    lich_su = df_chay[df_chay.date <= moc_list[-1]]
+    them["du_lieu_hoc"] = dict(so_ma=int(lich_su.ma_sku.nunique()), tu=lich_su.date.min(), den=moc_list[-1],
+                               so_dong_tin_duoc=int(lich_su.y_cham.notna().sum()))
     p_goc = p.copy()
     if hc["che_do"] != HIEU_CHINH[0]:
         y_cham = df[["date", "ma_sku", "y_cham"]].rename(columns={"y_cham": "y_that"})

@@ -7,6 +7,8 @@
 
 ## Chạy từng khâu
 
+Table: Lệnh chạy từng khâu của hệ thống {#bang:pl-lenh}
+
 | Khâu | Lệnh |
 |---|---|
 | Làm sạch | `python src/lam_sach.py` |

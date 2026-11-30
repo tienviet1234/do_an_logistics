@@ -3,7 +3,7 @@
 Chương này trình bày bài toán mà đề tài giải quyết và dữ liệu dùng để giải quyết nó. Vì đề tài không sử dụng số liệu của một đơn vị cụ thể, bài toán được phát biểu cho một **kho tổng của chuỗi siêu thị nói chung**. Bài toán được kiểm tra trên hai bộ dữ liệu bổ sung cho nhau: bộ **M5** chứa số bán thật của chuỗi bán lẻ Walmart (Mỹ), và bộ **mô phỏng** được xây dựng để thể hiện các nghiệp vụ đặc thù của kho hàng tiêu dùng tại Việt Nam.
 
 ## 3.1. Bối cảnh: kho tổng của chuỗi siêu thị {#muc:o3-1}
-Kho tổng (trung tâm phân phối) là điểm tập trung hàng hóa giữa các nhà cung cấp và hệ thống cửa hàng của một chuỗi bán lẻ. Hàng từ nhà cung cấp về kho theo đơn đặt hàng của kho, được lưu trữ, rồi xuất đi các cửa hàng theo nhu cầu bán ra của từng cửa hàng, và với một số chuỗi còn phục vụ thêm đơn hàng trực tuyến. [CẦN TRÍCH DẪN: mô tả mô hình trung tâm phân phối của chuỗi bán lẻ, ví dụ giáo trình quản trị logistics hoặc báo cáo công khai của một chuỗi siêu thị tại Việt Nam.]
+Kho tổng (trung tâm phân phối) là điểm tập trung hàng hóa giữa các nhà cung cấp và hệ thống cửa hàng của một chuỗi bán lẻ. Hàng từ nhà cung cấp về kho theo đơn đặt hàng của kho, được lưu trữ, rồi xuất đi các cửa hàng theo nhu cầu bán ra của từng cửa hàng, và với một số chuỗi còn phục vụ thêm đơn hàng trực tuyến. (Chopra, 2019, chương 4). Với các chuỗi bán lẻ Việt Nam, nhu cầu hàng hóa của các siêu thị, cửa hàng được tập hợp về các trung tâm phân phối, nơi kết nối nhu cầu của doanh nghiệp bán lẻ với nhà cung cấp và vận chuyển hàng tới cửa hàng; chuỗi Vinmart là một ví dụ có liên kết hệ thống cửa hàng, nhà cung cấp và các trung tâm phân phối (Đặng Thị Hương và Vũ Thị Minh Hiền, 2019).
 
 Luồng hàng và luồng thông tin của kho tổng được mô tả như sau:
 
@@ -137,7 +137,7 @@ Table: Nguồn gốc các thành phần dữ liệu {#bang:nguon-goc-cac-thanh-p
 | Tồn kho, hàng nhập, hết hàng | Không có trong M5. Tồn kho được tạo bằng một quy tắc đặt hàng kinh nghiệm (giả định) để làm phương án "hiện trạng" | Mô phỏng theo chính sách đặt hàng (s, Q) dựa trên dự báo có sai lệch của người lập kế hoạch |
 | Lead time, chi phí đặt, chi phí lưu kho | **Giả định**: lead time 7 ± 1,5 ngày, chi phí đặt 165.000 đ/lần, lưu kho 20%/năm, MOQ 1 | Giả định theo nhà cung cấp và theo mã |
 
-*Nguồn: `docs/10`, mục 2 và 10.13; biên lãi Dominick's: `reports/dominicks.md`. Tài liệu của Dominick's yêu cầu ghi nguồn khi sử dụng. [CẦN TRÍCH DẪN: James M. Kilts Center for Marketing, University of Chicago Booth School of Business, Dominick's Dataset.]*
+*Nguồn: `docs/10`, mục 2 và 10.13; biên lãi Dominick's: `reports/dominicks.md`. Dữ liệu Dominick's do James M. Kilts Center for Marketing, Trường Kinh doanh Booth, Đại học Chicago cung cấp, chỉ dùng cho nghiên cứu học thuật; theo yêu cầu của đơn vị cung cấp, đề tài ghi công Kilts Center khi sử dụng (Kilts Center for Marketing, không ghi năm).*
 
 Vì nhu cầu của bộ mô phỏng được sinh ra từ chính các yếu tố mà mô hình được biết trước (lịch lễ, khuyến mãi, mùa vụ), mô hình trí tuệ nhân tạo trên bộ này có lợi thế mà trên số bán thật không có. Chương 4 cho thấy mức chênh này lớn đến đâu, và đó là lý do kết quả dự báo chính được báo trên bộ M5.
 

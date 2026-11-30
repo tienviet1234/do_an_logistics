@@ -136,7 +136,12 @@ def make_model(cfg, cats, sk_cols, cal):
             out = te[["date", "ma_sku", "la_ngay_nghi"]].copy()
             out["du_bao"] = np.where(out.la_ngay_nghi == 1, 0, m.predict(chuan_bi(te, feats)))
             outs.append(out[["date", "ma_sku", "du_bao"]])
-            fn.da_hoc["mo_hinh"].append(dict(lo=lo, hi=hi, L=L, feats=feats, m=m))
+            rec = dict(lo=lo, hi=hi, L=L, feats=feats, m=m, so_dong_hoc=len(tr))
+            if cfg.get("ghi_mau"):                       # man Thu nghiem: giu mau du lieu hoc + khung du bao de ve duong hoc (chi doc, khong doi mo hinh)
+                mau = tr.sample(min(len(tr), int(cfg["ghi_mau"])), random_state=0)
+                rec.update(X_mau=chuan_bi(mau, feats), y_mau=mau.y_cham.to_numpy(float), X_te=chuan_bi(te, feats),
+                           khoa_te=te[["date", "ma_sku", "la_ngay_nghi"]].reset_index(drop=True))
+            fn.da_hoc["mo_hinh"].append(rec)
         return pd.concat(outs, ignore_index=True)
 
     def chuan_bi(x, feats):

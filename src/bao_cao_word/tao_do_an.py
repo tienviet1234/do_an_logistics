@@ -214,23 +214,38 @@ Mã số SV: {TT['mssv']}       Lớp: {TT['lop']}
         s = doc(f)
         if "{{BANG_THANH_PHAN_DU_LIEU}}" in s or "{{BANG_DAC_TRUNG}}" in s:
             s = s.replace("{{BANG_THANH_PHAN_DU_LIEU}}", bang_thanh_phan_du_lieu()).replace("{{BANG_DAC_TRUNG}}", bang_dac_trung())
+        if "{{BANG_CHU_GIAI_CSDL}}" in s or "{{BANG_VI_DU_CSDL}}" in s:
+            CG = _chu_giai()
+            s = s.replace("{{BANG_CHU_GIAI_CSDL}}", CG.bang_chu_giai()).replace("{{BANG_VI_DU_CSDL}}", CG.bang_vi_du())
         T.append(tien_xu_ly(s, "than"))
     T.append(the("SECTION:than"))
-    for f in sorted(glob.glob(os.path.join(DO_AN, "3[0-9]_*.md"))):
+    ds_pl = sorted(glob.glob(os.path.join(DO_AN, "3[0-9]_*.md")))
+    for k, f in enumerate(ds_pl):
         s = doc(f).replace("{{BANG_CSDL}}", bang_csdl()).replace("{{BANG_MO_HINH}}", bang_mo_hinh())
         T.append(tien_xu_ly(s, "phu_luc").replace("⟪ID:", "⟪IDPL:"))
+        if k < len(ds_pl) - 1:
+            T.append(the("SECTION:phu_luc"))       # moi phu luc mot phan: dau trang "Phu luc k" (mau PL03_B)
     return "\n\n".join(T)
 
 
+def _chu_giai():
+    sys.path.insert(0, os.path.join(GOC, "src"))
+    import chu_giai_csdl
+    return chu_giai_csdl
+
+
 def bang_csdl():
-    """Bang cot cua moi bang, doc tu database/schema.sql (dung chung ham doc cua src/ve_so_do.py)."""
+    """Bang cot cua moi bang, doc tu database/schema.sql (dung chung ham doc cua src/ve_so_do.py), kem y nghia tung cot (src/chu_giai_csdl.py)."""
     sys.path.insert(0, os.path.join(GOC, "src"))
     from ve_so_do import doc_schema, VI
-    L = ["Table: Các cột của 21 bảng trong cơ sở dữ liệu {#bang:pl-csdl}", "", "| Bảng | Cột | Kiểu | Khóa |", "|---|---|---|---|"]
-    for b, t in doc_schema().items():
+    CG = _chu_giai()
+    sch = doc_schema()
+    L = [f"Table: Các cột của {len(sch)} bảng trong cơ sở dữ liệu và ý nghĩa {{#bang:pl-csdl}}", "",
+         "| Bảng | Cột | Kiểu | Khóa | Ý nghĩa |", "|----------|------------|--------|-------|-----------------|"]
+    for b, t in sch.items():
         for i, (c, k) in enumerate(t["cot"]):
             khoa = ", ".join(x for x in ["PK" if c in t["pk"] else "", f"FK → {t['fk'][c]}" if c in t["fk"] else ""] if x)
-            L.append(f"| {'`' + b + '` (' + VI.get(b, '') + ')' if i == 0 else ''} | `{c}` | {k} | {khoa} |")
+            L.append(f"| {'`' + b + '` (' + VI.get(b, '') + ')' if i == 0 else ''} | `{c}` | {k} | {khoa} | {CG.y_nghia(b, c) or ''} |")
     return "\n".join(L)
 
 
@@ -780,6 +795,7 @@ class HauXuLy:
         cac_phan = self.thay_dau_hieu()
         phu_luc = False
         h1 = self.sid("Heading 1")
+        tieu_de = {h1, self.sid("Heading 2"), self.sid("Heading 3"), self.sid("Heading 4"), "MucKhongSo", "TieuMucKhongSo"}
         for p in list(self.body.iter(qn("w:p"))):
             ppr = p.find(qn("w:pPr"))
             kieu_p = ppr.find(qn("w:pStyle")).get(qn("w:val")) if ppr is not None and ppr.find(qn("w:pStyle")) is not None else ""
@@ -791,6 +807,16 @@ class HauXuLy:
                 self.khong_so(p)
                 if chu.replace(NUT_KS, "").strip().upper().startswith("PHỤ LỤC"):
                     phu_luc = True
+            if phu_luc and kieu_p not in tieu_de:                    # mau PL03_B: noi dung phu luc co chu 12
+                for r in p.iter(qn("w:r")):
+                    rpr = r.find(qn("w:rPr"))
+                    if rpr is None:
+                        rpr = phan_tu("w:rPr")
+                        r.insert(0, rpr)
+                    for c in rpr.findall(qn("w:sz")) + rpr.findall(qn("w:szCs")):
+                        rpr.remove(c)
+                    rpr.append(phan_tu("w:sz", **{"w:val": 24}))
+                    rpr.append(phan_tu("w:szCs", **{"w:val": 24}))
             if "⟪ID" in chu:
                 la_bang = kieu_p in (self.sid("Table Caption"), "TableCaption") or (p.getnext() is not None and p.getnext().tag == qn("w:tbl"))
                 self.chu_thich(p, "Bảng" if la_bang else "Hình", "⟪IDPL" in chu)
@@ -845,6 +871,7 @@ def thiet_lap_trang(d, cac_phan):
             p.insert(0, ppr)
         ppr.append(sp)
     loai_phan = [l for _, l in cac_phan] + ["phu_luc"]
+    so_pl = 0
     for s, loai in zip(d.sections, loai_phan):
         s.page_width, s.page_height = Cm(21), Cm(29.7)
         s.left_margin, s.right_margin, s.top_margin, s.bottom_margin = Cm(3), Cm(2), Cm(2.5), Cm(2.5)
@@ -868,10 +895,14 @@ def thiet_lap_trang(d, cac_phan):
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             so_trang(p, 13)
         elif loai in ("than", "phu_luc"):
-            sp.append(phan_tu("w:pgNumType", **{"w:fmt": "decimal", "w:start": 1}))
+            so_pl += loai == "phu_luc"
+            if loai == "than" or so_pl == 1:                     # phu luc: dem trang tu 1 o phu luc 1, cac phu luc sau dem tiep
+                sp.append(phan_tu("w:pgNumType", **{"w:fmt": "decimal", "w:start": 1}))
+            else:
+                sp.append(phan_tu("w:pgNumType", **{"w:fmt": "decimal"}))
             h = s.header.paragraphs[0]
             h.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            chu_nho(h, TT["ten_de_tai_dau_trang"] if loai == "than" else "Phụ lục", 10, nghieng=True)
+            chu_nho(h, TT["ten_de_tai_dau_trang"] if loai == "than" else f"Phụ lục {so_pl}", 10, nghieng=True)
             doan_vien(h, duoi=True)
             f = s.footer.paragraphs[0]
             f.paragraph_format.tab_stops.add_tab_stop(Cm(16), 2)       # 2 = phai

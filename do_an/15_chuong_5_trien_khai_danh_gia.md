@@ -113,11 +113,12 @@ Kết quả hiện ngay bên dưới:
 - **Biểu đồ đủ năm chỉ số:** năm khung WMAPE, MAE, RMSE, MASE và Bias, mỗi khung đặt thuật toán vừa chạy cạnh lặp lại tuần gần nhất trên cùng các ngày được chấm; MASE có vạch 1, Bias có vạch 0. Dòng phát hiện bên dưới đếm thuật toán tốt hơn ở mấy trong năm chỉ số.
 - **Biểu đồ dự báo và số thật:** 8 tuần trước mốc và các ngày được chấm, có cả đường của cách đơn giản nhất để so.
 - **Biểu đồ sai số theo số ngày dự báo trước:** cho thấy dự báo càng xa thì sai càng nhiều đến đâu.
-- **Một biểu đồ riêng của thuật toán:**
-  - LightGBM: mô hình dựa vào nhóm yếu tố nào.
-  - RNN, LSTM: đường học, mất mát qua từng lượt.
-  - ARIMA, ETS: bậc hoặc dạng mô hình máy chọn cho từng mã.
-  - Hồi quy tuyến tính: hệ số của từng yếu tố (thứ, tháng, Tết, lễ, khuyến mãi, số bán các ngày trước), tô màu theo chiều làm tăng hoặc làm giảm.
+- **Cột dữ liệu mô hình dựa vào (LightGBM):** 15 cột có tổng mức giảm sai số (gain) lớn nhất, tô màu theo nhóm yếu tố; với thuật toán khác là sai số theo từng mã hoặc lệch từng ngày.
+- **Quá trình huấn luyện** (mục riêng, @hinh:man-huan-luyen-lgb, @hinh:man-huan-luyen-rnn):
+  - Bảng cấu hình và dữ liệu học: từng tham số (giá trị khác lần chạy chính của đồ án ghi kèm), khoảng lịch sử học, số đặc trưng đầu vào, số dòng học, số mô hình con, số tham số của mạng, thiết bị (CPU hay card đồ họa) và thời gian học mỗi mốc.
+  - Đường học: LightGBM là sai số theo số cây; RNN, LSTM là mất mát và sai số dự báo theo từng lượt học.
+  - Phần riêng của thuật toán không học lặp: Prophet tách một mã thành xu hướng, mùa trong tuần, mùa trong năm, ngày lễ và khuyến mãi; hồi quy tuyến tính là hệ số của từng yếu tố, tô màu theo chiều làm tăng hoặc làm giảm; ARIMA, ETS là bậc hoặc dạng mô hình máy chọn cho từng mã.
+  - Chẩn đoán sai số cho mọi thuật toán: biểu đồ dự báo so với thực tế (đường chéo là dự báo đúng) và phân bố sai số, tách dự báo thiếu và dự báo thừa.
 - **So sánh các lần chạy:** mỗi lần bấm Thực thi được giữ lại; người dùng chọn chỉ số để so (WMAPE, MAE, RMSE, MASE hoặc Bias), vạch đứt là lặp lại tuần gần nhất. Biểu đồ chỉ đặt cạnh nhau các lần chạy cùng dữ liệu (cùng mục tiêu, phạm vi, mốc và tầm), nên đổi thuật toán hay tham số rồi chạy lại là thấy ngay cách nào tốt hơn.
 
 **Giữ đúng phương pháp của đồ án:**
@@ -135,6 +136,16 @@ Kết quả hiện ngay bên dưới:
 ![Kết quả thực thi: sáu ô chỉ số và biểu đồ đủ năm chỉ số, so với lặp lại tuần gần nhất](reports/word/anh/man_thu_nghiem_ket_qua.png){#hinh:man-thu-nghiem-kq width=16cm}
 
 @hinh:man-thu-nghiem-kq là kết quả của lần chạy ở @hinh:man-thu-nghiem: với mục tiêu số lượng hàng tồn kho, LightGBM tốt hơn lặp lại tuần gần nhất ở 4/5 chỉ số (WMAPE 10,4% so với 12,3%); riêng Bias lệch nhiều hơn (+1,5% so với −0,1%). Đây là một mốc của giai đoạn kiểm định, chỉ để minh họa màn hình; kết quả trên toàn tập kiểm tra ở mục @muc:ton-tu-du-bao.
+
+**Quá trình huấn luyện.** Mục này cho thấy mô hình học như thế nào, bằng số đo ngay trong lần chạy, không phải hình minh họa. Với LightGBM, màn hình lấy mô hình đã học xong rồi tính lại sai số khi chỉ dùng k cây đầu (k từ 1 đến số cây), trên một mẫu 5.000 dòng của dữ liệu học và trên 28 ngày sau mốc của mọi mã; cách tính này chỉ đọc mô hình, không học lại. Với RNN, LSTM, sau mỗi lượt học màn hình cho mạng dự báo 28 ngày sau mốc rồi đưa mạng về chế độ học; kiểm thử tự động xác nhận trọng số học ra giống hệt khi không đo. Đường "28 ngày cần đoán" chỉ để quan sát: không dùng để dừng học sớm hay chọn tham số, vì tham số được chọn trên giai đoạn kiểm định (mục @muc:o4-5-3).
+
+![Đường học của LightGBM: sai số theo số cây trên dữ liệu học và trên 28 ngày cần đoán (cùng lần chạy với @hinh:man-thu-nghiem)](reports/word/anh/man_huan_luyen_lgb.png){#hinh:man-huan-luyen-lgb width=14cm}
+
+Lần chạy LightGBM ở @hinh:man-thu-nghiem dùng đúng cấu hình của đồ án: 3 mô hình theo tầm, 600 cây, 67 đặc trưng đầu vào, 118.215 dòng học từ 121 mã trong một năm trước mốc. Trên @hinh:man-huan-luyen-lgb, sai số trên dữ liệu học giảm đều tới 22,4% ở cây thứ 600, còn sai số trên 28 ngày cần đoán dừng ở khoảng 41,7% từ cây thứ 350 trở đi: thêm cây chỉ làm mô hình khớp dữ liệu học hơn, không đoán tốt hơn, nhưng cũng không làm sai số tăng. Con số 41,7% là sai số nhu cầu từng ngày của cả 121 mã, khác với 10,4% ở @hinh:man-thu-nghiem-kq là sai số tồn kho dự kiến của 28 mã nhóm A; tồn kho cộng dồn nhu cầu nhiều ngày nên sai số từng ngày bù trừ nhau.
+
+![Đường học của RNN: mất mát trên dữ liệu học và sai số dự báo 28 ngày theo từng lượt (1 mạng, 10 lượt, cùng mốc)](reports/word/anh/man_huan_luyen_rnn.png){#hinh:man-huan-luyen-rnn width=14cm}
+
+Với RNN ở cấu hình nhanh của màn này (1 mạng, 10 lượt, 37.051 tham số, học trên card đồ họa RTX 3050), mất mát trên dữ liệu học giảm từ 0,5695 xuống 0,3582, nhưng sai số dự báo 28 ngày dao động 42–46%, thấp nhất 42,2% ở lượt 3 (@hinh:man-huan-luyen-rnn). Đây là dấu hiệu học thêm không giúp đoán tốt hơn ở mốc này; đồ án vẫn giữ cấu hình của lần chạy chính (3 mạng, 30 lượt), không chỉnh theo kết quả của một mốc.
 
 **Rút ngắn thời gian chạy.** Thời gian đo trên máy của đề tài (19/11/2026, một mốc dự báo, đo sau một lần chạy khởi động) cho thấy phần chậm nằm ở ba chỗ, và màn này xử lý từng chỗ như @bang:toc-do-thu-nghiem.
 

@@ -57,6 +57,14 @@ Cơ sở dữ liệu dùng SQLite (một tệp `data/kho_hang.db`, không cần 
 
 ![Sơ đồ thực thể – liên kết của cơ sở dữ liệu](reports/so_do/do_an/4_erd.png){#hinh:erd width=16cm}
 
+**Cách đọc sơ đồ.** Có thể hình dung cơ sở dữ liệu như một bộ sổ sách của kho. Bảng `dm_sku` là cuốn danh bạ mã hàng: mỗi mã ghi một lần các thông tin cố định như tên, giá vốn, thời gian chờ hàng. Các bảng khác là những cuốn sổ ghi theo ngày hoặc theo lần tính; mỗi dòng chỉ ghi mã hàng, muốn biết tên hay giá thì tra danh bạ. Trên sơ đồ (@hinh:erd), mỗi khung là một bảng: dòng đầu là tên bảng, chữ nghiêng bên phải là tên tiếng Việt, bên dưới là các cột. Cột đánh dấu PK (khóa chính, gạch chân) là cột hoặc nhóm cột xác định duy nhất một dòng; ví dụ khóa của `giao_dich_sach` là cặp (ngày, mã hàng) nên mỗi mã mỗi ngày chỉ có một dòng. Cột đánh dấu FK (khóa ngoại) là cột trỏ sang bảng khác; cơ sở dữ liệu từ chối mọi dòng trỏ tới mã không có trong danh bạ. Đường nối có hai vạch ở một đầu và hình chân gà ở đầu kia đọc là "một – nhiều": một mã hàng có nhiều dòng giao dịch, mỗi ngày một dòng; đầu có vòng tròn đọc là "không hoặc một". Do sơ đồ chỉ hiện các cột chính, @bang:chu-giai-csdl giải thích từng bảng lưu gì và các cột trên sơ đồ nghĩa là gì; Phụ lục 1 liệt kê đủ mọi cột.
+
+{{BANG_CHU_GIAI_CSDL}}
+
+**Ví dụ: theo dấu một mã hàng qua cơ sở dữ liệu.** Để thấy các bảng nối với nhau thế nào, @bang:vi-du-csdl lấy một mã hàng cụ thể và đọc dòng của mã đó ở từng bảng, theo đúng thứ tự dữ liệu đi qua hệ thống: thông tin cố định, nhóm hàng, một dòng lỗi đã sửa, giao dịch của một ngày, dự báo cho ngày đó, tham số tồn kho, một ngày vận hành mô phỏng và kết quả cả năm. Mã ví dụ là mã đầu danh mục, cũng là mã dùng trong tệp truy vấn trình bày `database/truy_van_trinh_bay.sql`, không chọn theo kết quả.
+
+{{BANG_VI_DU_CSDL}}
+
 Table: Các nhóm bảng trong cơ sở dữ liệu (số dòng của bộ mô phỏng) {#bang:nhom-bang}
 
 | Nhóm | Bảng | Nội dung | Số dòng |
