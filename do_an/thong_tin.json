@@ -1,5 +1,5 @@
 {
-  "_ghi_chu": "Sửa thông tin ở đây rồi chạy: python src/bao_cao_word/tao_do_an.py. huong_dan: thêm học hàm, học vị phía trước nếu có (ví dụ ThS. / TS.).",
+  "_ghi_chu": "Sửa thông tin ở đây rồi chạy: python src/bao_cao_word/tao_do_an.py. huong_dan: thêm học hàm, học vị phía trước nếu có (ví dụ ThS. / TS.). ten_de_tai_bia: tên đề tài trên bìa, dấu | là chỗ xuống dòng (để các dòng dài gần bằng nhau).",
   "truong": "TRƯỜNG ĐẠI HỌC KIẾN TRÚC ĐÀ NẴNG",
   "khoa": "KHOA CÔNG NGHỆ THÔNG TIN",
   "nganh": "CÔNG NGHỆ THÔNG TIN",
@@ -10,5 +10,6 @@
   "mssv": "2251220102",
   "lop": "22CT3",
   "huong_dan": "TS. Đỗ Phúc Hảo",
-  "noi_thang_nam": "Đà Nẵng, 12/2026"
+  "noi_thang_nam": "Đà Nẵng, 12/2026",
+  "ten_de_tai_bia": "ỨNG DỤNG TRÍ TUỆ NHÂN TẠO|TRONG DỰ BÁO NHU CẦU VÀ|TỐI ƯU HÓA QUẢN LÝ TỒN KHO"
 }

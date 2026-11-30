@@ -137,6 +137,11 @@ def doc(f):
     return open(f, encoding="utf-8").read()
 
 
+def dong_ten_bia():
+    """Ten de tai tren bia: 'ten_de_tai_bia' trong thong_tin.json, dau | la cho xuong dong (ngat dong cung cua pandoc: gach cheo nguoc cuoi dong)."""
+    return "\\\n".join(x.strip() for x in TT.get("ten_de_tai_bia", TT["ten_de_tai"]).split("|"))
+
+
 def bia():
     return f"""::: {{custom-style="BiaTruong"}}
 {TT['truong']}\\
@@ -160,7 +165,7 @@ NGÀNH: {TT['nganh']}
 :::
 
 ::: {{custom-style="BiaDeTai"}}
-{TT['ten_de_tai']}
+{dong_ten_bia()}
 :::
 
 ::: {{custom-style="BiaThongTin"}}
@@ -442,14 +447,15 @@ def tao_mau(ref):
     kieu("GhiChuMau", co=13, can=L)
     kieu("TomTatThongTin", co=13, can=L, sau=12)
     kieu("KyTen", co=13, can=C, sau=0)
-    kieu("BiaTruong", co=14, dam=True, can=C, gian=1.15, sau=18)
-    kieu("BiaGiua", can=C, sau=18)
-    kieu("BiaDoAn", co=30, dam=True, can=C, gian=1.0, truoc=24, sau=6)
-    kieu("BiaNganh", co=16, dam=True, can=C, sau=48)
-    kieu("BiaDeTaiNhan", co=14, dam=True, can=C, sau=12)
-    kieu("BiaDeTai", co=20, dam=True, can=C, gian=1.15, sau=72)
-    kieu("BiaThongTin", co=14, can=C, gian=1.3, sau=60)
-    kieu("BiaNgay", co=14, dam=True, can=C)
+    # bia theo mau PL02_A (trang bia lot): co chu va vi tri tung dong do tu tep mau, xem CLAUDE.md
+    kieu("BiaTruong", co=14, dam=True, can=C, gian=1.0, sau=22)
+    kieu("BiaGiua", can=C, gian=1.0, sau=24)
+    kieu("BiaDoAn", co=25, dam=True, can=C, gian=1.0, truoc=0, sau=6)
+    kieu("BiaNganh", co=16, dam=True, can=C, gian=1.0, sau=64)
+    kieu("BiaDeTaiNhan", co=14, dam=True, can=C, gian=1.0, sau=14)
+    kieu("BiaDeTai", co=20, dam=True, can=C, gian=1.15, sau=116)
+    kieu("BiaThongTin", co=14, can=C, gian=1.0, sau=70)
+    kieu("BiaNgay", co=13, dam=True, can=C, gian=1.0)
     for i, (dam, thut) in enumerate([(True, 0), (True, 0.4), (False, 0.8)], 1):
         s = kieu(f"toc {i}", co=13, dam=dam, can=L, sau=2, gian=1.3)
         s.paragraph_format.left_indent = Cm(thut)
@@ -834,6 +840,24 @@ class HauXuLy:
         return cac_phan
 
 
+def dau_dong(d):
+    """Danh sach gach dau dong theo mau truong: y lon '-', y nho '+' (pandoc mac dinh dung cham tron). Chi doi ky tu va phong chu."""
+    num = d.part.numbering_part.element
+    for lv in num.iter(qn("w:lvl")):
+        fmt = lv.find(qn("w:numFmt"))
+        if fmt is None or fmt.get(qn("w:val")) != "bullet":
+            continue
+        lt = lv.find(qn("w:lvlText"))
+        lt.set(qn("w:val"), "-" if lv.get(qn("w:ilvl")) == "0" else "+")
+        rpr = lv.find(qn("w:rPr"))
+        if rpr is None:
+            rpr = phan_tu("w:rPr")
+            lv.append(rpr)
+        for c in rpr.findall(qn("w:rFonts")):
+            rpr.remove(c)
+        rpr.insert(0, phan_tu("w:rFonts", **{"w:ascii": FONT, "w:hAnsi": FONT, "w:cs": FONT, "w:hint": "default"}))
+
+
 # ------------------------------------------------------------------ trang: le, dau trang, chan trang, so trang
 def doan_vien(p, tren=False, duoi=False):
     ppr = p._p.get_or_add_pPr()
@@ -884,10 +908,11 @@ def thiet_lap_trang(d, cac_phan):
         sp = s._sectPr
         for c in sp.findall(qn("w:pgNumType")):
             sp.remove(c)
-        if loai == "bia":
-            bd = phan_tu("w:pgBorders", **{"w:offsetFrom": "page"})
+        if loai == "bia":                                       # mau PL02_A: khung bao sat vung chu (trai 3,1 cm, tren 3,4 cm)
+            s.top_margin, s.bottom_margin, s.left_margin, s.right_margin = Cm(3.6), Cm(2.9), Cm(3.4), Cm(2.4)
+            bd = phan_tu("w:pgBorders", **{"w:offsetFrom": "text"})
             for k in ("top", "left", "bottom", "right"):
-                bd.append(phan_tu(f"w:{k}", **{"w:val": "thinThickSmallGap", "w:sz": 24, "w:space": 24, "w:color": "000000"}))
+                bd.append(phan_tu(f"w:{k}", **{"w:val": "thinThickSmallGap", "w:sz": 24, "w:space": 4, "w:color": "000000"}))
             sp.append(bd)
         elif loai == "dau":
             sp.append(phan_tu("w:pgNumType", **{"w:fmt": "lowerRoman", "w:start": 1}))
@@ -926,8 +951,17 @@ def main():
                           extra_args=[f"--reference-doc={ref}", f"--resource-path={GOC}"])
     d = Document(f_tho)
     cac_phan = HauXuLy(d).chay()
+    dau_dong(d)
     thiet_lap_trang(d, cac_phan)
     st = d.settings.element
+    sau_vien = {qn(f"w:{t}") for t in ("gutterAtTop", "hideSpellingErrors", "hideGrammaticalErrors", "activeWritingStyle", "proofState",
+                                         "formsDesign", "attachedTemplate", "linkStyles", "stylePaneFormatFilter", "stylePaneSortMethod",
+                                         "documentType", "mailMerge", "revisionView", "trackRevisions", "doNotTrackMoves", "doNotTrackFormatting",
+                                         "documentProtection", "autoFormatOverride", "styleLockTheme", "styleLockQFSet", "defaultTabStop")}
+    moc = next((c for c in st if c.tag in sau_vien), None)      # khung bia bao vung chu, khong bao dau / chan trang (dung thu tu schema)
+    for t in ("bordersDoNotSurroundHeader", "bordersDoNotSurroundFooter"):
+        e = phan_tu(f"w:{t}")
+        moc.addprevious(e) if moc is not None else st.append(e)
     st.append(phan_tu("w:updateFields", **{"w:val": "true"}))
     d.core_properties.title = TT["ten_de_tai"]
     d.core_properties.author = TT["sinh_vien"]

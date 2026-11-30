@@ -65,3 +65,14 @@ def test_bang_dac_trung_xep_du_moi_cot_ca_hai_bo(tmp_path):
     f.write_text("date,ma_sku,thu,sk_tet,sk_nang_nong,lag_7\n2026-01-01,A,1,0,0,3\n", encoding="utf-8")
     b = T.bang_dac_trung(str(f))
     assert "| **Lịch** | `thu` | 1 |" in b and "Có: `sk_tet`; không: `sk_nang_nong`" in b and "Chỉ phần trước ngày mốc" in b
+
+
+def test_bia_ngoai_chu_gay_va_ten_bia():
+    """Gay sach: ten sinh vien, ten de tai in hoa, nam cua noi_thang_nam; ten de tai tren bia xuong dong dung dau |."""
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src", "bao_cao_word"))
+    import tao_bia_ngoai as B
+    g = B.chu_gay()
+    assert g.startswith(T.TT["sinh_vien"]) and T.TT["ten_de_tai"].upper() in g
+    assert g.endswith(T.TT["noi_thang_nam"].strip().split("/")[-1])
+    dong = T.dong_ten_bia().split("\\\n")
+    assert " ".join(dong).replace("  ", " ") == " ".join(x.strip() for x in T.TT.get("ten_de_tai_bia", T.TT["ten_de_tai"]).split("|"))
