@@ -14,9 +14,9 @@ Table: Lệnh chạy từng khâu của hệ thống {#bang:pl-lenh}
 | Làm sạch | `python src/lam_sach.py` |
 | Đặc trưng | `python src/dac_trung.py` |
 | Mô hình (ví dụ LightGBM) | `python src/mo_hinh_lightgbm.py` |
-| Hồi quy tuyến tính: chọn cấu hình trên validation2, rồi chạy tập kiểm tra đúng một lần | `python src/mo_hinh_hoi_quy.py --buoc chon`, sau đó `--buoc test` (bộ M5: chạy trong thư mục `du_lieu_nguon/m5` với `python ../../src/mo_hinh_hoi_quy.py`) |
-| Đối chiếu bộ M5 với mô tả chính thức của cuộc thi | `python src/kiem_m5_chinh_thuc.py` (kết quả: `reports/kiem_m5_chinh_thuc.md`) |
-| Biểu đồ kết quả Chương 4 (gồm đủ năm chỉ số sai số) | `python src/bieu_do_ket_qua.py` |
+| Hồi quy tuyến tính (chọn trên validation2, rồi test một lần) | `python src/mo_hinh_hoi_quy.py --buoc chon`, sau đó `--buoc test` |
+| Đối chiếu bộ M5 với mô tả chính thức | `python src/kiem_m5_chinh_thuc.py` |
+| Biểu đồ kết quả Chương 4 | `python src/bieu_do_ket_qua.py` |
 | Nạp cơ sở dữ liệu | `python src/nap_database.py` |
 | Dự báo 28 ngày tới | `python src/du_bao_tuong_lai.py` |
 | Tồn kho, mô phỏng | `python src/ton_kho.py` |
@@ -35,5 +35,4 @@ Lệnh thứ nhất tạo bản sạch (mã nguồn đã lưu và dữ liệu đ
 
 ## Dựng lại đồ án và sơ đồ
 
-- Sơ đồ: `python src/ve_so_do.py` (tạo `.png`, `.svg`, `.drawio` trong `reports/so_do/do_an/`).
-- Đồ án Word: sửa nội dung trong các tệp `do_an/*.md`, thông tin sinh viên trong `do_an/thong_tin.json`, rồi chạy `python src/bao_cao_word/tao_do_an.py`. Mục lục, số chương, số bảng và số hình tự cập nhật.
+Sơ đồ: `python src/ve_so_do.py`. Đồ án Word: sửa `do_an/*.md` và `do_an/thong_tin.json`, rồi chạy `python src/bao_cao_word/tao_do_an.py` (mục lục, số chương, bảng, hình tự cập nhật).

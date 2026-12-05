@@ -37,14 +37,14 @@ Table: Các ca sử dụng chính {#bang:ca-su-dung}
 
 | Ca sử dụng | Tác nhân | Mô tả ngắn | Luồng xử lý |
 |----------|-----|------|----|
-| Lọc theo ngày, chính sách, nhóm ABC / XYZ | Người lập kế hoạch | Bộ lọc chung ở đầu phiếu, áp cho mọi màn | @hinh:loc-chung |
+| Lọc theo ngày, chính sách, nhóm ABC / XYZ | Người lập kế hoạch | Bộ lọc chung ở đầu phiếu, áp cho mọi màn | @hinh:nguoi-dung |
 | Xem tình trạng tồn kho cuối ngày; duyệt / sửa / bỏ qua đơn; tải phiếu | Người lập kế hoạch | Màn Hôm nay | @hinh:duyet-don |
 | Xem dự báo 28 ngày tới; chạy mô hình và xem giải thích | Người lập kế hoạch | Màn Dự báo | @hinh:chay-mo-hinh |
-| Thử nếu: bật khuyến mãi | Người lập kế hoạch | Mở rộng của ca chạy mô hình | @hinh:thu-khuyen-mai |
-| Xem chi tiết mặt hàng; thử nếu mức phục vụ, hàng về chậm | Người lập kế hoạch | Màn Mặt hàng | @hinh:xem-mat-hang |
+| Thử nếu: bật khuyến mãi | Người lập kế hoạch | Mở rộng của ca chạy mô hình | @hinh:db-thu-neu |
+| Xem chi tiết mặt hàng; thử nếu mức phục vụ, hàng về chậm | Người lập kế hoạch | Màn Mặt hàng | @hinh:man-mat-hang |
 | Lập kế hoạch trữ hàng livestream | Người lập kế hoạch | Màn Mặt hàng | @hinh:tru-hang-live |
-| So sánh chính sách; chỉ số kho, chấm điểm nhà cung cấp | Quản lý | Màn Kịch bản & kết quả | @hinh:ket-qua |
-| Xem báo cáo Power BI | Quản lý | Tệp Power BI dựng từ dữ liệu xuất | @hinh:power-bi |
+| So sánh chính sách; chỉ số kho, chấm điểm nhà cung cấp | Quản lý | Màn Kịch bản & kết quả | @hinh:man-ket-qua |
+| Xem báo cáo Power BI | Quản lý | Tệp Power BI dựng từ dữ liệu xuất | Mục @muc:power-bi |
 | Xem dữ liệu và phương pháp; xếp hạng mô hình theo chỉ số tự chọn | Quản lý | Màn Dữ liệu & phương pháp | @hinh:man-du-lieu |
 | Thử nghiệm mô hình: chọn chỉ số cần dự báo (mặc định số lượng hàng tồn kho), thuật toán, tham số rồi thực thi | Quản lý | Màn Thử nghiệm mô hình (mục @muc:thu-nghiem) | @hinh:man-thu-nghiem |
 | Chạy luồng dữ liệu, nạp cơ sở dữ liệu | Chuyên viên dữ liệu | Các chương trình trong `src/` | @hinh:lam-sach, @hinh:nap-csdl |
@@ -53,28 +53,17 @@ Table: Các ca sử dụng chính {#bang:ca-su-dung}
 
 ## Thiết kế cơ sở dữ liệu {#muc:csdl}
 
-Cơ sở dữ liệu dùng SQLite (một tệp `data/kho_hang.db`, không cần máy chủ), được tạo lại hoàn toàn mỗi lần nạp theo tệp định nghĩa `database/schema.sql`. Thiết kế gồm 21 bảng và 18 khóa ngoại (@hinh:erd), chia thành sáu nhóm (@bang:nhom-bang). Bảng trung tâm là danh mục mã hàng `dm_sku`: hầu hết các bảng khác tham chiếu tới nó qua khóa ngoại `ma_sku`.
-
-![Sơ đồ thực thể – liên kết của cơ sở dữ liệu](reports/so_do/do_an/4_erd.png){#hinh:erd width=16cm}
+Cơ sở dữ liệu dùng SQLite (một tệp `data/kho_hang.db`, không cần máy chủ), được tạo lại hoàn toàn mỗi lần nạp theo tệp định nghĩa `database/schema.sql`. Thiết kế gồm 21 bảng và 18 khóa ngoại (@hinh:erd), chia thành sáu nhóm (@bang:thanh-phan-du-lieu, Chương 2). Bảng trung tâm là danh mục mã hàng `dm_sku`: hầu hết các bảng khác tham chiếu tới nó qua khóa ngoại `ma_sku`.
 
 **Cách đọc sơ đồ.** Có thể hình dung cơ sở dữ liệu như một bộ sổ sách của kho. Bảng `dm_sku` là cuốn danh bạ mã hàng: mỗi mã ghi một lần các thông tin cố định như tên, giá vốn, thời gian chờ hàng. Các bảng khác là những cuốn sổ ghi theo ngày hoặc theo lần tính; mỗi dòng chỉ ghi mã hàng, muốn biết tên hay giá thì tra danh bạ. Trên sơ đồ (@hinh:erd), mỗi khung là một bảng: dòng đầu là tên bảng, chữ nghiêng bên phải là tên tiếng Việt, bên dưới là các cột. Cột đánh dấu PK (khóa chính, gạch chân) là cột hoặc nhóm cột xác định duy nhất một dòng; ví dụ khóa của `giao_dich_sach` là cặp (ngày, mã hàng) nên mỗi mã mỗi ngày chỉ có một dòng. Cột đánh dấu FK (khóa ngoại) là cột trỏ sang bảng khác; cơ sở dữ liệu từ chối mọi dòng trỏ tới mã không có trong danh bạ. Đường nối có hai vạch ở một đầu và hình chân gà ở đầu kia đọc là "một – nhiều": một mã hàng có nhiều dòng giao dịch, mỗi ngày một dòng; đầu có vòng tròn đọc là "không hoặc một". Do sơ đồ chỉ hiện các cột chính, @bang:chu-giai-csdl giải thích từng bảng lưu gì và các cột trên sơ đồ nghĩa là gì; Phụ lục 1 liệt kê đủ mọi cột.
+
+![Sơ đồ thực thể – liên kết của cơ sở dữ liệu](reports/so_do/do_an/4_erd.png){#hinh:erd width=16cm}
 
 {{BANG_CHU_GIAI_CSDL}}
 
 **Ví dụ: theo dấu một mã hàng qua cơ sở dữ liệu.** Để thấy các bảng nối với nhau thế nào, @bang:vi-du-csdl lấy một mã hàng cụ thể và đọc dòng của mã đó ở từng bảng, theo đúng thứ tự dữ liệu đi qua hệ thống: thông tin cố định, nhóm hàng, một dòng lỗi đã sửa, giao dịch của một ngày, dự báo cho ngày đó, tham số tồn kho, một ngày vận hành mô phỏng và kết quả cả năm. Mã ví dụ là mã đầu danh mục, cũng là mã dùng trong tệp truy vấn trình bày `database/truy_van_trinh_bay.sql`, không chọn theo kết quả.
 
 {{BANG_VI_DU_CSDL}}
-
-Table: Các nhóm bảng trong cơ sở dữ liệu (số dòng của bộ mô phỏng) {#bang:nhom-bang}
-
-| Nhóm | Bảng | Nội dung | Số dòng |
-|---|---|---|---:|
-| Danh mục | `dm_nha_cung_cap`, `dm_sku`, `phan_loai_sku` | Nhà cung cấp; mã hàng với giá, lead time, chi phí đặt, MOQ; nhóm ABC/XYZ tính trên tập huấn luyện | 14; 121; 121 |
-| Lịch | `lich_su_kien`, `lich_ngay_nghi`, `lich_khuyen_mai`, `su_kien_dot_bien` | Ngày lễ và cửa sổ tác động; ngày kho nghỉ; đợt khuyến mãi theo mã; sự kiện đột biến (bão, đơn B2B) | 65; 38; 1.338; 92 |
-| Giao dịch | `giao_dich_tho`, `giao_dich_sach`, `nhat_ky_sua_loi`, `nhu_cau_that` | Bản thô có lỗi; bản sạch; các dòng đã sửa; nhu cầu thật (chỉ để chấm tồn kho) | 132.814; 132.616; 687; 132.616 |
-| Mô hình và dự báo | `mo_hinh`, `ket_qua_mo_hinh`, `du_bao` | Danh sách mô hình và mô hình được chọn; chỉ số theo tập; dự báo của mọi mô hình, mọi mốc, kèm khoảng 80% / 95% | 40; 67; 3.060.708 |
-| Tồn kho | `chinh_sach`, `tham_so_ton_kho`, `ket_qua_ton_kho`, `mo_phong_ngay` | Bốn chính sách; SS, ROP, EOQ theo mã; kết quả 12 tháng theo mã; mô phỏng từng ngày | 4; 1.089; 1.452; 176.176 |
-| Độ nhạy và nhật ký | `kich_ban_do_nhay`, `ket_qua_do_nhay`, `nhat_ky_chay` | Kịch bản hàng về trễ, chi phí tăng; kết quả từng kịch bản; nhật ký nạp từng bảng | 44; 16.335; 14 |
 
 Năm khung nhìn (view) phục vụ truy vấn thường dùng: `v_giao_dich` (giao dịch kèm tên hàng và cờ khuyến mãi), `v_du_bao_chon` (dự báo mới nhất của mô hình được chọn cho mỗi ngày), `v_xep_hang_mo_hinh`, `v_so_sanh_chinh_sach` và `v_do_nhay`.
 
@@ -160,15 +149,9 @@ Phiên bán hàng trực tuyến có nhu cầu bùng nổ trong vài giờ. Lu�
 
 ### Tổng quan các màn hình
 
-Dashboard tổ chức như một bộ phiếu kế hoạch đặt hàng (@hinh:nguoi-dung): đầu phiếu chứa bộ lọc chung áp cho mọi màn, sáu thẻ chuyển màn nằm ngay dưới. Mọi biểu đồ có chú giải cho từng màu, đường và vùng tô, ghi đơn vị trên trục và ghi rõ số liệu là mô phỏng hay số bán thật. Mọi màn chỉ đọc cơ sở dữ liệu; quyết định duyệt đơn chỉ giữ trong phiên làm việc, đầu ra là tệp phiếu đặt hàng.
+Dashboard tổ chức như một bộ phiếu kế hoạch đặt hàng (@hinh:nguoi-dung): đầu phiếu chứa bộ lọc chung áp cho mọi màn, sáu thẻ chuyển màn nằm ngay dưới. Khi mở, dashboard kiểm tra cơ sở dữ liệu đã có chưa; chưa có thì hướng dẫn lệnh cần chạy. Mọi màn chỉ đọc cơ sở dữ liệu; quyết định duyệt đơn chỉ giữ trong phiên làm việc, đầu ra là tệp phiếu đặt hàng. Mọi biểu đồ có chú giải, đơn vị trên trục và ghi rõ số liệu là mô phỏng hay số bán thật.
 
 ![Luồng người dùng trên dashboard](reports/so_do/do_an/2_nguoi_dung.png){#hinh:nguoi-dung width=16cm}
-
-### Mở dashboard, lọc chung và chuyển màn
-
-Khi mở, dashboard kiểm tra cơ sở dữ liệu đã có chưa; chưa có thì hướng dẫn lệnh cần chạy và dừng (@hinh:loc-chung). Nút "Tải lại dữ liệu" xóa bộ nhớ đệm để đọc kết quả mới sau khi chạy lại các chương trình tính toán.
-
-![Luồng mở dashboard, lọc chung và chuyển màn](reports/so_do/do_an/20_loc_chung.png){#hinh:loc-chung width=16cm}
 
 ### Duyệt đơn và tải phiếu đặt hàng
 
@@ -182,31 +165,17 @@ Màn Dự báo trả lời câu hỏi "hệ thống có thật sự dự đoán 
 
 ![Luồng chạy mô hình và giải thích một mã](reports/so_do/do_an/22_chay_mo_hinh.png){#hinh:chay-mo-hinh width=16cm}
 
-### Thử nếu bật khuyến mãi
+### Các luồng xem và thử nếu khác
 
-Người dùng chọn khoảng ngày khuyến mãi; mô hình vừa học tính lại ngay, không học lại, và so với mức tăng lịch sử cùng mùa của chính mã đó để người dùng biết mô hình có hợp lý không (@hinh:thu-khuyen-mai).
+Ba luồng còn lại đơn giản hơn, trình bày cùng ảnh màn hình ở Chương 5:
 
-![Luồng thử nếu bật khuyến mãi](reports/so_do/do_an/23_thu_khuyen_mai.png){#hinh:thu-khuyen-mai width=16cm}
-
-### Xem mặt hàng và thử nếu
-
-Màn Mặt hàng cho xem tồn kho 12 tháng, dự báo so với thực tế, và tính lại SS, ROP, lượng đặt khi đổi mức phục vụ hoặc số ngày hàng về chậm (@hinh:xem-mat-hang). Ở mức 95% và không chậm, kết quả trùng đúng mô phỏng.
-
-![Luồng xem mặt hàng và thử nếu](reports/so_do/do_an/24_xem_mat_hang.png){#hinh:xem-mat-hang width=16cm}
-
-### Xem kịch bản và kết quả
-
-Màn dành cho quản lý: so sánh trước – sau, theo nhóm XYZ, chỉ số kho, gom đơn, chấm điểm nhà cung cấp, thử độ nhạy (@hinh:ket-qua).
-
-![Luồng xem kịch bản và kết quả](reports/so_do/do_an/25_ket_qua.png){#hinh:ket-qua width=16cm}
+- **Thử nếu bật khuyến mãi** (@hinh:db-thu-neu): chọn khoảng ngày khuyến mãi; mô hình vừa học tính lại ngay, không học lại, và so với mức tăng lịch sử cùng mùa của chính mã đó.
+- **Xem mặt hàng và thử nếu** (@hinh:man-mat-hang): tồn kho 12 tháng, dự báo so với thực tế; đổi mức phục vụ hoặc số ngày hàng về chậm thì SS, ROP, lượng đặt tính lại ngay; ở mức 95% và không chậm, kết quả trùng đúng mô phỏng.
+- **Xem kịch bản và kết quả** (@hinh:man-ket-qua): so sánh trước – sau, theo nhóm XYZ, chỉ số kho, gom đơn, chấm điểm nhà cung cấp, thử độ nhạy.
 
 ## Luồng vận hành
 
-### Xuất dữ liệu cho Power BI
-
-Dữ liệu xuất theo mô hình hình sao: ba bảng danh mục và ba bảng sự kiện (@hinh:power-bi). Hàng đang về và trạng thái cảnh báo được tính bằng cùng hàm với dashboard; tệp số đối chiếu đi kèm để kiểm tra con số trên Power BI.
-
-![Luồng xuất dữ liệu và dựng báo cáo Power BI](reports/so_do/do_an/18_power_bi.png){#hinh:power-bi width=16cm}
+Dữ liệu cho Power BI được xuất theo mô hình hình sao (mục @muc:power-bi).
 
 ### Chạy lại toàn bộ và đối chiếu kết quả {#muc:chay-lai}
 
@@ -216,4 +185,4 @@ Dữ liệu xuất theo mô hình hình sao: ba bảng danh mục và ba bảng 
 
 ## Tiểu kết chương
 
-Hệ thống được thiết kế thành các khâu độc lập quanh một cơ sở dữ liệu chung 21 bảng, phục vụ ba tác nhân với 18 ca sử dụng. Mỗi chức năng có luồng xử lý riêng, đi đúng các bước của mã nguồn. Chương 4 trình bày các mô hình và kết quả tính toán bên trong các luồng này; Chương 5 trình bày phần triển khai và kiểm chứng.
+Hệ thống được thiết kế thành các khâu độc lập quanh một cơ sở dữ liệu chung 21 bảng, phục vụ ba tác nhân với 19 ca sử dụng. Mỗi chức năng có luồng xử lý riêng, đi đúng các bước của mã nguồn. Chương 4 trình bày các mô hình và kết quả tính toán bên trong các luồng này; Chương 5 trình bày phần triển khai và kiểm chứng.

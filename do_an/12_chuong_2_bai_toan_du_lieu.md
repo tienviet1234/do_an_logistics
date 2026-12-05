@@ -3,16 +3,16 @@
 Chương này trình bày bài toán mà đề tài giải quyết và dữ liệu dùng để giải quyết nó. Vì đề tài không sử dụng số liệu của một đơn vị cụ thể, bài toán được phát biểu cho một **kho tổng của chuỗi siêu thị nói chung**. Bài toán được kiểm tra trên hai bộ dữ liệu bổ sung cho nhau: bộ **M5** chứa số bán thật của chuỗi bán lẻ Walmart (Mỹ), và bộ **mô phỏng** được xây dựng để thể hiện các nghiệp vụ đặc thù của kho hàng tiêu dùng tại Việt Nam.
 
 ## 3.1. Bối cảnh: kho tổng của chuỗi siêu thị {#muc:o3-1}
-Kho tổng (trung tâm phân phối) là điểm tập trung hàng hóa giữa các nhà cung cấp và hệ thống cửa hàng của một chuỗi bán lẻ. Hàng từ nhà cung cấp về kho theo đơn đặt hàng của kho, được lưu trữ, rồi xuất đi các cửa hàng theo nhu cầu bán ra của từng cửa hàng, và với một số chuỗi còn phục vụ thêm đơn hàng trực tuyến. (Chopra, 2019, chương 4). Với các chuỗi bán lẻ Việt Nam, nhu cầu hàng hóa của các siêu thị, cửa hàng được tập hợp về các trung tâm phân phối, nơi kết nối nhu cầu của doanh nghiệp bán lẻ với nhà cung cấp và vận chuyển hàng tới cửa hàng; chuỗi Vinmart là một ví dụ có liên kết hệ thống cửa hàng, nhà cung cấp và các trung tâm phân phối (Đặng Thị Hương và Vũ Thị Minh Hiền, 2019).
+Kho tổng (trung tâm phân phối) là điểm tập trung hàng hóa giữa các nhà cung cấp và hệ thống cửa hàng của một chuỗi bán lẻ. Hàng từ nhà cung cấp về kho theo đơn đặt hàng của kho, được lưu trữ, rồi xuất đi các cửa hàng theo nhu cầu bán ra của từng cửa hàng, và với một số chuỗi còn phục vụ thêm đơn hàng trực tuyến (Chopra, 2019, chương 4). Với các chuỗi bán lẻ Việt Nam, nhu cầu hàng hóa của các siêu thị, cửa hàng được tập hợp về các trung tâm phân phối, nơi kết nối nhu cầu của doanh nghiệp bán lẻ với nhà cung cấp và vận chuyển hàng tới cửa hàng; chuỗi Vinmart là một ví dụ có liên kết hệ thống cửa hàng, nhà cung cấp và các trung tâm phân phối (Đặng Thị Hương và Vũ Thị Minh Hiền, 2019).
 
-Luồng hàng và luồng thông tin của kho tổng được mô tả như sau:
+Luồng hàng và luồng thông tin của kho tổng:
 
-1. **Nhà cung cấp → kho tổng:** kho đặt hàng theo từng mã hàng (SKU); hàng về sau một khoảng thời gian chờ (lead time) khác nhau giữa các nhà cung cấp và dao động giữa các lần giao.
-2. **Kho tổng → cửa hàng:** lượng xuất kho mỗi ngày phản ánh nhu cầu bán ra của hệ thống cửa hàng. Nhu cầu này chịu tác động của chu kỳ tuần, mùa vụ, ngày lễ, khuyến mãi và các sự kiện bất thường.
-3. **Thông tin biết trước:** lịch ngày lễ, lịch khuyến mãi do bộ phận bán hàng lên trước, các đợt sale của sàn thương mại điện tử. Đây là những thông tin mà người lập kế hoạch có trong tay tại thời điểm đặt hàng.
-4. **Thông tin không biết trước:** bão lũ, dịch bệnh, đơn hàng lớn đột xuất, nhà cung cấp giao chậm. Những yếu tố này có thể giải thích được sau khi đã xảy ra, nhưng không dùng được để dự báo.
+1. **Nhà cung cấp → kho tổng:** kho đặt theo từng mã hàng (SKU); hàng về sau một thời gian chờ (lead time) khác nhau giữa các nhà cung cấp và dao động giữa các lần giao.
+2. **Kho tổng → cửa hàng:** lượng xuất mỗi ngày phản ánh nhu cầu bán ra, chịu tác động của chu kỳ tuần, mùa vụ, lễ, khuyến mãi và sự kiện bất thường.
+3. **Thông tin biết trước** tại thời điểm đặt hàng: lịch lễ, lịch khuyến mãi, sale sàn thương mại điện tử.
+4. **Thông tin không biết trước:** bão lũ, dịch bệnh, đơn lớn đột xuất, nhà cung cấp giao chậm; giải thích được sau khi xảy ra nhưng không dùng được để dự báo.
 
-Người lập kế hoạch tại kho đối mặt với một mâu thuẫn: giữ nhiều hàng thì tốn chi phí lưu kho và có nguy cơ tồn đọng, nhất là với hàng có hạn sử dụng hoặc hàng chỉ bán trong một mùa; giữ ít hàng thì cửa hàng thiếu hàng và mất doanh thu. Mọi quyết định đặt hàng đều dựa trên một ước lượng về nhu cầu sắp tới. Vì vậy chất lượng dự báo nhu cầu, và cách chuyển dự báo thành lượng đặt hàng, quyết định trực tiếp chi phí và mức phục vụ của kho.
+Giữ nhiều hàng thì tốn chi phí lưu kho và có nguy cơ tồn đọng; giữ ít thì cửa hàng thiếu hàng, mất doanh thu. Vì vậy chất lượng dự báo và cách chuyển dự báo thành lượng đặt quyết định trực tiếp chi phí và mức phục vụ của kho.
 
 ## 3.2. Phát biểu bài toán {#muc:o3-2}
 ### 3.2.1. Quyết định cần đưa ra {#muc:o3-2-1}
@@ -40,18 +40,7 @@ Table: Phát biểu bài toán {#bang:phat-bieu-bai-toan}
 Lợi nhuận mất được đưa vào hàm mục tiêu thay cho một "chi phí thiếu hàng" ước đoán: khi cửa hàng hết hàng, khoản mất đi là phần lợi nhuận của số hàng không bán được (giá bán trừ giá vốn). Cách tính này dùng được ngay từ dữ liệu giá, không cần giả định thêm một hệ số phạt.
 
 ### 3.2.3. Chỉ số đánh giá {#muc:o3-2-3}
-Bài toán được đánh giá ở cả hai bước. Định nghĩa đầy đủ của từng chỉ số được trình bày ở Chương 1; @bang:chi-so-danh-gia tóm tắt chỉ số và lý do chọn.
-
-Table: Chỉ số đánh giá {#bang:chi-so-danh-gia}
-| Bước | Chỉ số | Vì sao dùng |
-|---|---|---|
-| Dự báo | **WMAPE** (sai số tuyệt đối có trọng số theo lượng bán) | Chỉ số chính. Không bị vô hạn khi nhu cầu bằng 0 như MAPE; mã bán nhiều có trọng số lớn hơn, đúng với tác động lên tồn kho |
-| Dự báo | **Bias** (độ lệch có dấu) | Cho biết dự báo thừa hay thiếu có hệ thống; dự báo thiếu kéo theo hết hàng |
-| Dự báo | MAE, RMSE, MASE | Bổ sung; MASE so với Seasonal Naive để biết mô hình có hơn cách đơn giản nhất không |
-| Tồn kho | **Fill Rate** | Tỉ lệ nhu cầu được đáp ứng ngay từ kho |
-| Tồn kho | Số ngày-mã thiếu hàng | Số lần cửa hàng gặp tình trạng hết hàng |
-| Tồn kho | Tồn kho bình quân (giá trị), số ngày tồn (DOH), vòng quay | Vốn bị giữ trong kho |
-| Tồn kho | **Chi phí liên quan** | Hàm mục tiêu ở @bang:phat-bieu-bai-toan; dùng để chọn chính sách |
+Bài toán được đánh giá ở cả hai bước, theo các chỉ số đã định nghĩa ở Chương 1 (@bang:cac-chi-so-sai-so, @bang:chi-so-danh-gia-hieu). Với dự báo, chỉ số chính là **WMAPE** (không vô hạn khi nhu cầu bằng 0 như MAPE, mã bán nhiều có trọng số lớn hơn), luôn kèm **Bias** để biết dự báo thiếu hay thừa có hệ thống; MAE, RMSE, MASE là bổ sung. Với tồn kho, chỉ số chính là **Fill Rate** và **chi phí liên quan** (hàm mục tiêu ở @bang:phat-bieu-bai-toan, dùng để chọn chính sách), kèm số ngày-mã thiếu hàng, tồn kho bình quân, số ngày tồn và vòng quay.
 
 Tiêu chí đạt được đặt ra từ đầu đề tài: mô hình dự báo được chọn giảm WMAPE ít nhất 20% so với Seasonal Naive; chính sách tồn kho dựa trên dự báo đạt Fill Rate từ 95% trở lên mà tồn kho bình quân không cao hơn cách đặt hàng hiện có.
 
@@ -68,20 +57,7 @@ Vì vậy hai bộ được dùng với vai trò khác nhau:
 ### 3.3.2. Bộ M5: số bán thật của Walmart {#muc:o3-3-2}
 M5 là bộ dữ liệu của cuộc thi dự báo M5 (2020), gồm số bán theo ngày của khoảng 3.000 mã hàng tại 10 cửa hàng Walmart ở ba bang của Mỹ, kèm giá bán theo tuần và lịch sự kiện (Makridakis, Spiliotis và Assimakopoulos, 2022).
 
-**Nguồn lưu trữ chính thức.** Bộ dữ liệu M5 được công bố chính thức trên Kaggle, tại trang cuộc thi *M5 Forecasting – Accuracy* do Đại học Nicosia (Trung tâm Dự báo Mở Makridakis, MOFC) tổ chức (University of Nicosia, 2020). Tải từ trang này cần tài khoản Kaggle và chấp nhận điều lệ cuộc thi, nên các tệp đề tài dùng (`data/m5/`) được lấy từ một bản sao công khai trên Zenodo (bản ghi 12636070).
-
-Bản sao được đối chiếu với mô tả chính thức của cuộc thi và khớp ở mọi hạng mục (@bang:m5-chinh-thuc). Mã băm SHA-256 của từng tệp được ghi trong `reports/kiem_m5_chinh_thuc.md`. Khi tải được bản trực tiếp từ Kaggle, chỉ cần giải nén vào `data/m5_kaggle/` và chạy `python src/kiem_m5_chinh_thuc.py` để so từng byte.
-
-Table: Bộ M5 dùng trong đề tài so với mô tả chính thức của cuộc thi {#bang:m5-chinh-thuc}
-
-| Hạng mục | Chính thức | Bản đề tài dùng |
-|---|---:|---:|
-| Số mặt hàng / cửa hàng / bang | 3.049 / 10 / 3 | 3.049 / 10 / 3 |
-| Số dòng (mặt hàng × cửa hàng) | 30.490 | 30.490 |
-| Số ngày bán | 1.941 (29/01/2011 – 22/05/2016) | 1.941 (29/01/2011 – 22/05/2016) |
-| Số ngày của lịch sự kiện | 1.969 | 1.969 |
-
-*Nguồn: `reports/kiem_m5_chinh_thuc.md`; số chính thức theo Makridakis, Spiliotis và Assimakopoulos (2022) và trang dữ liệu của cuộc thi.*
+Bộ dữ liệu được công bố chính thức trên Kaggle, tại trang cuộc thi *M5 Forecasting – Accuracy* do Đại học Nicosia tổ chức (University of Nicosia, 2020); đề tài dùng bản sao công khai trên Zenodo (bản ghi 12636070), đã đối chiếu khớp mô tả chính thức ở mọi hạng mục (3.049 mặt hàng, 10 cửa hàng, 3 bang, 30.490 dòng mặt hàng × cửa hàng, 1.941 ngày bán từ 29/01/2011 đến 22/05/2016, lịch sự kiện 1.969 ngày) và ghi mã băm SHA-256 từng tệp để so lại khi cần.
 
 Để dùng cho bài toán kho tổng, bộ M5 được chuyển đổi như sau (`src/nguon/m5.py` và `src/nguon/m5_kho.py`, có kiểm thử tự động):
 
@@ -98,7 +74,7 @@ Table: Quy mô bộ M5 sau chuyển đổi {#bang:quy-mo-bo-m5-sau}
 | Thời gian | 29/01/2011 – 22/05/2016 (1.941 ngày) |
 | Số dòng (mã × ngày) | 234.861 |
 
-*Nguồn: `reports/so_lieu_do_an.md`, mục 10.0. Mỗi phòng ban của M5 được coi là một nhà cung cấp (giả định).*
+*Mỗi phòng ban của M5 được coi là một nhà cung cấp (giả định).*
 
 ### 3.3.3. Bộ mô phỏng: nghiệp vụ kho hàng tiêu dùng tại Việt Nam {#muc:o3-3-3}
 Bộ mô phỏng được sinh bằng chương trình Python với hạt giống cố định (`src/sinh_du_lieu.py`), chạy lại ra đúng bộ dữ liệu. Bộ dữ liệu đại diện cho kho tổng của một chuỗi siêu thị, bách hóa ở miền Bắc: 17 nhóm hàng lẫn lộn, đơn vị tính theo thùng, giao hàng cho các cửa hàng của chuỗi. Quy mô của bộ dữ liệu ở @bang:quy-mo-bo-mo-phong.
@@ -110,8 +86,6 @@ Table: Quy mô bộ mô phỏng {#bang:quy-mo-bo-mo-phong}
 | Thời gian | 01/10/2023 – 30/09/2026 (1.096 ngày), gồm 3 mùa Tết và 3 mùa Trung thu |
 | Số dòng thô / sạch / đã sửa | 132.814 / 132.616 / 687 |
 | Lead time của nhà cung cấp | 1 – 15 ngày |
-
-*Nguồn: `reports/so_lieu_do_an.md`, mục 1; `docs/10`, mục 2.*
 
 Các hiện tượng được đưa vào dữ liệu gồm:
 
@@ -137,7 +111,7 @@ Table: Nguồn gốc các thành phần dữ liệu {#bang:nguon-goc-cac-thanh-p
 | Tồn kho, hàng nhập, hết hàng | Không có trong M5. Tồn kho được tạo bằng một quy tắc đặt hàng kinh nghiệm (giả định) để làm phương án "hiện trạng" | Mô phỏng theo chính sách đặt hàng (s, Q) dựa trên dự báo có sai lệch của người lập kế hoạch |
 | Lead time, chi phí đặt, chi phí lưu kho | **Giả định**: lead time 7 ± 1,5 ngày, chi phí đặt 165.000 đ/lần, lưu kho 20%/năm, MOQ 1 | Giả định theo nhà cung cấp và theo mã |
 
-*Nguồn: `docs/10`, mục 2 và 10.13; biên lãi Dominick's: `reports/dominicks.md`. Dữ liệu Dominick's do James M. Kilts Center for Marketing, Trường Kinh doanh Booth, Đại học Chicago cung cấp, chỉ dùng cho nghiên cứu học thuật; theo yêu cầu của đơn vị cung cấp, đề tài ghi công Kilts Center khi sử dụng (Kilts Center for Marketing, không ghi năm).*
+*Dữ liệu Dominick's do James M. Kilts Center for Marketing, Trường Kinh doanh Booth, Đại học Chicago cung cấp, chỉ dùng cho nghiên cứu học thuật; theo yêu cầu của đơn vị cung cấp, đề tài ghi công Kilts Center khi sử dụng (Kilts Center for Marketing, không ghi năm).*
 
 Vì nhu cầu của bộ mô phỏng được sinh ra từ chính các yếu tố mà mô hình được biết trước (lịch lễ, khuyến mãi, mùa vụ), mô hình trí tuệ nhân tạo trên bộ này có lợi thế mà trên số bán thật không có. Chương 4 cho thấy mức chênh này lớn đến đâu, và đó là lý do kết quả dự báo chính được báo trên bộ M5.
 
@@ -177,8 +151,6 @@ Table: Ma trận ABC × XYZ (số mã) {#bang:ma-tran-abc-xyz-so}
 | C | 32 | 1 | 20 | 31 | 14 | 1 |
 | **Cộng** | **71** | **10** | **40** | **84** | **36** | **1** |
 
-*Nguồn: `reports/so_lieu_do_an.md`, mục 1 và 10.0.*
-
 Khác biệt lớn nhất giữa hai bộ nằm ở **nhóm Z**: bộ mô phỏng có 40 mã nhu cầu biến động mạnh theo mùa, bộ M5 chỉ có 1 mã. Điều này phản ánh đúng bản chất hai nguồn: danh mục kho Việt Nam được mô phỏng có nhiều hàng theo mùa và theo dịp lễ (bánh trung thu, mứt Tết, đồ trang trí Noel, đồ chơi Trung thu), còn mẫu 121 mã M5 chủ yếu là hàng bán quanh năm. Chương 4 cho thấy đặc điểm này quyết định phần lớn khác biệt về lợi ích của dự báo bằng trí tuệ nhân tạo giữa hai bộ.
 
 ### 3.4.2. Kiểu nhu cầu, chu kỳ tuần và khuyến mãi {#muc:o3-4-2}
@@ -194,7 +166,7 @@ Table: Đặc điểm nhu cầu của hai bộ {#bang:dac-diem-nhu-cau-cua}
 | Khuyến mãi: số đợt / số mã có | 1.338 / 121 | 157 / 67 (suy từ giá) |
 | Kiểu nhu cầu (Syntetos–Boylan) | đều 58, thất thường 54, rời rạc và thất thường 9 | đều 92, rời rạc 17, thất thường 7, rời rạc và thất thường 5 |
 
-*Nguồn: `reports/so_lieu_do_an.md`, mục 1 ("Đặc điểm thêm") và 10.0. Với M5, các ngày trước khi một mã lên kệ được tính là ngày bán 0 nhưng không dùng để chấm điểm dự báo.*
+*Với M5, các ngày trước khi một mã lên kệ được tính là ngày bán 0 nhưng không dùng để chấm điểm dự báo.*
 
 Chu kỳ tuần của hai bộ ngược nhau (@bang:chu-ky-tuan-xuat-trung): kho mô phỏng xuất thấp nhất vào Chủ nhật, còn số bán ở cửa hàng của M5 cao nhất vào cuối tuần.
 
@@ -204,13 +176,7 @@ Table: Chu kỳ tuần (xuất trung bình theo thứ chia cho trung bình mọi
 | Mô phỏng | 1,02 | 1,05 | 1,04 | 1,07 | 1,15 | 1,16 | 0,53 |
 | M5 | 0,96 | 0,89 | 0,87 | 0,87 | 0,98 | 1,23 | 1,20 |
 
-*Nguồn: `reports/so_lieu_do_an.md`, mục 1 và 10.0.*
-
-Ba nhận xét rút ra từ hai bảng trên:
-
-1. **Quy mô mỗi mã khác nhau nhiều.** Một mã M5 trung vị chỉ bán 3 đơn vị mỗi ngày cho cả 10 cửa hàng, gần một phần ba số ngày-mã không bán được đơn vị nào. Nhu cầu nhỏ và rời rạc làm sai số tương đối lớn hơn, và lượng đặt hàng tối ưu tính bằng số ngày bán dài hơn.
-2. **Chu kỳ tuần ngược nhau.** Bộ mô phỏng thấp nhất vào Chủ nhật (0,53), được thiết kế theo kho tổng giao hàng cho cửa hàng ít vào ngày này; M5 cao nhất vào cuối tuần (Thứ Bảy 1,23, Chủ nhật 1,20) vì đó là số bán lẻ của cửa hàng. Đây là giới hạn của cách dựng kho tổng từ M5: lượng xuất kho được thay bằng tổng số bán của cửa hàng, nên không có độ trễ và cách gom chuyến giữa kho và cửa hàng. Mô hình dự báo học được chu kỳ tuần từ dữ liệu nên vẫn áp dụng được cho cả hai trường hợp.
-3. **Khuyến mãi của M5 là ước lượng.** M5 không ghi lịch khuyến mãi; 157 đợt được suy ra từ những tuần giá giảm rõ so với mức thường, cùng quy tắc đã dùng với dữ liệu Dominick's. Ở Dominick's, nơi có cả giá và cờ khuyến mãi, 82,8% số mã-tuần khuyến mãi có cờ, phần còn lại chỉ nhận ra nhờ giá (`reports/dominicks.md`): giá là dấu hiệu khuyến mãi dùng được, nhưng quy tắc suy chưa được đối chiếu với lịch khuyến mãi thật của Walmart.
+Ba nhận xét: (1) một mã M5 trung vị chỉ bán 3 đơn vị mỗi ngày cho cả 10 cửa hàng, gần một phần ba số ngày-mã không bán, nên sai số tương đối lớn hơn; (2) chu kỳ tuần ngược nhau vì kho tổng mô phỏng ít giao hàng Chủ nhật, còn M5 là số bán lẻ cao nhất cuối tuần, một giới hạn của cách dựng kho tổng từ M5 (lượng xuất kho thay bằng tổng số bán cửa hàng); (3) khuyến mãi của M5 là ước lượng: 157 đợt suy từ những tuần giá giảm rõ, cùng quy tắc kiểm được trên Dominick's (82,8% số mã-tuần khuyến mãi có cờ), nhưng chưa đối chiếu được với lịch khuyến mãi thật của Walmart.
 
 @hinh:chu-ky-tuan và @hinh:ma-tran-abc-xyz minh họa chu kỳ tuần và ma trận ABC × XYZ của bộ mô phỏng. Phân tích khám phá đầy đủ được trình bày ở Chương 4.
 
@@ -228,8 +194,6 @@ Table: Lỗi trong bản thô và cách xử lý {#bang:loi-trong-ban-tho-va}
 | Dòng trùng hoàn toàn | 198 | Loại bỏ |
 | Số xuất bị thiếu | 530 | Suy ra từ đẳng thức tồn kho |
 | Số xuất bị nhập sai gấp 10 hoặc 100 lần | 157 | Suy ra từ đẳng thức tồn kho |
-
-*Nguồn: `docs/10`, mục 3; `reports/bao_cao_lam_sach.md`.*
 
 **Nguyên lý sửa lỗi:** với mỗi mã, mỗi ngày phải thỏa đẳng thức
 
@@ -263,10 +227,6 @@ Với M5, nguyên tắc là **không chỉnh số bán**. Các bước xử lý 
 Cách chia được tính tự động từ ngày cuối của dữ liệu, nên áp dụng được cho bất kỳ bộ dữ liệu nào có cùng cấu trúc. Cách dự báo lặp lại tại nhiều mốc trong mỗi tập (backtest cuốn chiếu) được trình bày ở Chương 4.
 
 ## 3.6. Giới hạn của dữ liệu {#muc:o3-6}
-1. **Không có số liệu của một kho Việt Nam cụ thể.** Bộ M5 là số bán thật nhưng của Mỹ, giai đoạn 2011–2016, quy mô 10 cửa hàng; bộ mô phỏng có bối cảnh Việt Nam nhưng không phải số thật. Kết quả của đề tài là kết quả của **quy trình** trên hai bộ dữ liệu này, không phải hiệu quả dự kiến của một kho cụ thể.
-2. **Kho tổng dựng từ M5 là xấp xỉ.** Lượng xuất kho được thay bằng tổng số bán của cửa hàng; tồn kho, lead time, chi phí và nhà cung cấp đều là giả định.
-3. **Nhu cầu bị che ở M5 không tách được** do không có cờ hết hàng.
-4. **Bộ mô phỏng có lợi thế cho mô hình.** Nhu cầu được sinh từ chính các yếu tố mô hình biết trước, nên kết quả dự báo trên bộ này lạc quan hơn trên số thật.
-5. **Các giả định chi phí ảnh hưởng tới kết quả tồn kho.** Chương 4 có phần thử độ nhạy theo chi phí đặt hàng, thời gian giao hàng và chi phí lưu kho để kiểm tra mức ảnh hưởng.
+Không có số liệu của một kho Việt Nam cụ thể: M5 là số bán thật của Mỹ (2011–2016, 10 cửa hàng), kho tổng dựng từ M5 là xấp xỉ (tồn kho, lead time, chi phí, nhà cung cấp là giả định) và không tách được nhu cầu bị che vì không có cờ hết hàng; bộ mô phỏng có bối cảnh Việt Nam nhưng có lợi thế cho mô hình. Kết quả của đề tài vì vậy là kết quả của **quy trình** trên hai bộ dữ liệu, không phải hiệu quả dự kiến của một kho cụ thể; các giả định chi phí được thử độ nhạy ở Chương 4.
 
 Quy trình được thiết kế để thay bằng dữ liệu thật của một kho khi có: chỉ cần giữ nguyên cấu trúc cột (ngày, mã hàng, số nhập, số xuất, tồn cuối ngày) và bổ sung danh mục mã hàng, nhà cung cấp; mọi bước từ làm sạch đến mô phỏng tồn kho chạy lại không phải sửa chương trình.

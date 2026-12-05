@@ -245,12 +245,14 @@ def bang_csdl():
     from ve_so_do import doc_schema, VI
     CG = _chu_giai()
     sch = doc_schema()
-    L = [f"Table: Các cột của {len(sch)} bảng trong cơ sở dữ liệu và ý nghĩa {{#bang:pl-csdl}}", "",
-         "| Bảng | Cột | Kiểu | Khóa | Ý nghĩa |", "|----------|------------|--------|-------|-----------------|"]
-    for b, t in sch.items():
-        for i, (c, k) in enumerate(t["cot"]):
-            khoa = ", ".join(x for x in ["PK" if c in t["pk"] else "", f"FK → {t['fk'][c]}" if c in t["fk"] else ""] if x)
-            L.append(f"| {'`' + b + '` (' + VI.get(b, '') + ')' if i == 0 else ''} | `{c}` | {k} | {khoa} | {CG.y_nghia(b, c) or ''} |")
+    L = [f"Table: Các cột của {len(sch)} bảng trong cơ sở dữ liệu và ý nghĩa (PK: khóa chính, FK: khóa ngoại) {{#bang:pl-csdl}}", "",
+         "| Bảng | Các cột và ý nghĩa |", "|----------|-----------------------------------|"]
+    for b, t in sch.items():                                   # moi bang mot dong (gon, du moi cot): `cot` [PK, FK→bang]: y nghia
+        phan = []
+        for c, _ in t["cot"]:
+            khoa = ", ".join(x for x in ["PK" if c in t["pk"] else "", f"FK→{t['fk'][c]}" if c in t["fk"] else ""] if x)
+            phan.append(f"`{c}`{' [' + khoa + ']' if khoa else ''}: {CG.y_nghia(b, c) or ''}")
+        L.append(f"| `{b}` ({VI.get(b, '')}) | {'; '.join(phan)} |")
     return "\n".join(L)
 
 

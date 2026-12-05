@@ -20,7 +20,7 @@ Table: Công nghệ sử dụng {#bang:cong-nghe}
 | Kiểm thử | pytest; trình duyệt Edge điều khiển tự động | Kiểm thử hàm tính toán và thao tác giao diện |
 | Quản lý mã nguồn | Git, GitHub | Lưu lịch sử thay đổi |
 
-Mã nguồn tổ chức theo thư mục: `src/` chứa các chương trình xử lý (mỗi khâu một tệp, ví dụ `lam_sach.py`, `dac_trung.py`, `ton_kho.py`), `app/` chứa dashboard (mỗi màn một tệp trong `app/trang/`), `database/` chứa lược đồ cơ sở dữ liệu, `tests/` chứa các bài kiểm thử, `reports/` chứa kết quả sinh tự động, `docs/` chứa nhật ký thực hiện và các luật chọn ghi trước. Mỗi chương trình có phần mô tả ở đầu tệp ghi rõ đầu vào, đầu ra và lệnh chạy.
+Mã nguồn tổ chức theo thư mục: `src/` (mỗi khâu một chương trình), `app/` (dashboard, mỗi màn một tệp), `database/` (lược đồ), `tests/` (kiểm thử), `reports/` (kết quả sinh tự động), `docs/` (nhật ký và luật ghi trước).
 
 ## Dashboard hỗ trợ quyết định {#muc:dashboard}
 
@@ -37,7 +37,7 @@ Table: Sáu màn của dashboard {#bang:nam-man-cua-dashboard}
 | Thử nghiệm mô hình | Chọn dự báo cái gì, thuật toán, chỉnh tham số rồi bấm Thực thi; xem chỉ số, biểu đồ và so sánh các lần chạy (mục @muc:thu-nghiem) |
 | Dữ liệu & phương pháp | Dữ liệu là gì, phần nào thật, phần nào giả định; các bước của hệ thống; xếp hạng mô hình theo chỉ số tự chọn (WMAPE, MAE, RMSE, MASE, Bias); công thức |
 
-Dashboard có bộ lọc chung (ngày, chính sách, nhóm ABC, nhóm XYZ), lọc chéo (bấm một ô trạng thái hoặc một ngày trên lịch thì mọi biểu đồ đổi theo) và đi sâu (bấm một dòng để mở màn Mặt hàng). Mỗi biểu đồ kèm "Cách đọc" và "Phát hiện"; phần phát hiện được tính từ dữ liệu, không ghi tay. Cùng một dashboard chạy được trên cả hai bộ dữ liệu bằng cách đổi thư mục nguồn.
+Dashboard có bộ lọc chung (ngày, chính sách, ABC, XYZ), lọc chéo và đi sâu (bấm một dòng để mở màn Mặt hàng); mỗi biểu đồ kèm "Cách đọc" và "Phát hiện" tính từ dữ liệu. Cùng dashboard chạy trên cả hai bộ dữ liệu.
 
 **Kiểm chứng:** hàm "Thử nếu" dùng đúng công thức của mô phỏng, tái lập đủ 127.776/127.776 dòng ROP và lượng đặt của mô phỏng; mọi màn được thử bằng thao tác chuột thật trong trình duyệt, trên cả màn hình máy tính và điện thoại.
 
@@ -45,11 +45,11 @@ Dashboard có bộ lọc chung (ngày, chính sách, nhóm ABC, nhóm XYZ), lọ
 
 ![Màn Hôm nay: tình trạng cuối ngày và đơn cần duyệt](reports/word/anh/hom_nay_mp.png){#hinh:man-hom-nay width=16cm}
 
-![Màn Mặt hàng: tồn kho 12 tháng và thử nếu](reports/word/anh/man_mat_hang.png){#hinh:man-mat-hang width=15cm}
+![Màn Mặt hàng: tồn kho 12 tháng và thử nếu](reports/word/anh/man_mat_hang.png){#hinh:man-mat-hang width=12cm}
 
-![Màn Kịch bản & kết quả: so sánh trước – sau](reports/word/anh/man_ket_qua.png){#hinh:man-ket-qua width=15cm}
+![Màn Kịch bản & kết quả: so sánh trước – sau](reports/word/anh/man_ket_qua.png){#hinh:man-ket-qua width=12cm}
 
-![Màn Dữ liệu & phương pháp](reports/word/anh/man_du_lieu.png){#hinh:man-du-lieu width=15cm}
+![Màn Dữ liệu & phương pháp](reports/word/anh/man_du_lieu.png){#hinh:man-du-lieu width=12cm}
 
 ## Màn Dự báo: mô hình dự đoán và giải thích {#muc:o4-9-2}
 Màn này trả lời trực tiếp câu hỏi "hệ thống có thực sự dự đoán hay chỉ đọc lại dữ liệu đã có", theo góp ý của giảng viên hướng dẫn.
@@ -65,35 +65,25 @@ Table: Dự báo 28 ngày tới so với các mốc lịch sử {#bang:du-bao-28
 | Cùng kỳ 2 năm trước | 5.567 (không tính ngày khuyến mãi) | 1.395 |
 | 28 ngày gần nhất | 9.472 | 1.456 |
 
-*Nguồn: `reports/so_lieu_do_an.md`, mục 8.12.*
-
-@hinh:db-tong là màn dự báo toàn kho; @hinh:db-ma là dự báo từng ngày của một mã kèm khoảng 80% và 95%.
+@hinh:db-tong là màn dự báo toàn kho; khi chọn một mã, màn hình hiện dự báo từng ngày kèm khoảng 80% và 95%.
 
 ![Màn Dự báo: dự báo 28 ngày tới, toàn kho](reports/word/anh/db_tong_mp.png){#hinh:db-tong width=15cm}
 
-![Dự báo từng ngày của một mã với khoảng 80% và 95%](reports/word/anh/db_ma_mp.png){#hinh:db-ma width=15cm}
-
 Dự báo bộ mô phỏng thấp hơn 28 ngày gần nhất vì giai đoạn đó là mùa Trung thu; 28 ngày tới chưa có lịch khuyến mãi gửi trước nên mô hình coi như không khuyến mãi, và mức dự báo gần với cùng kỳ hai năm trước không khuyến mãi.
 
-**Mô hình chạy khi bấm.** Người dùng chọn một mã và bấm "Chạy mô hình": hệ thống đọc dữ liệu, dựng 28 ngày tương lai, học lại LightGBM trên toàn bộ lịch sử và Prophet cho mã đó, rồi ghép theo trọng số đã chọn; từng bước hiện trên màn hình kèm thời gian (khoảng 30–50 giây trên máy của đề tài). Kết quả được đối chiếu với bản đã lưu trong cơ sở dữ liệu và trùng tới sai số làm tròn của máy (@hinh:db-chay).
-
-![Mô hình chạy khi bấm, từng bước kèm thời gian](reports/word/anh/db_chay_mp.png){#hinh:db-chay width=15cm}
+**Mô hình chạy khi bấm.** Người dùng chọn một mã và bấm "Chạy mô hình": hệ thống đọc dữ liệu, dựng 28 ngày tương lai, học lại LightGBM trên toàn bộ lịch sử và Prophet cho mã đó, rồi ghép theo trọng số đã chọn; từng bước hiện trên màn hình kèm thời gian (khoảng 30–50 giây trên máy của đề tài). Kết quả được đối chiếu với bản đã lưu trong cơ sở dữ liệu và trùng tới sai số làm tròn của máy.
 
 **Giải thích theo yếu tố.** Với một ngày bất kỳ trong 28 ngày tới, màn hình hiện công thức ghép (ví dụ: 90% × LightGBM + 10% × Prophet), rồi tách từng phần:
 
 - LightGBM: mức nền nhân với hệ số của 9 nhóm yếu tố (đặc điểm mã hàng, mức bán gần đây, cùng kỳ năm trước, lễ và sự kiện, thứ trong tuần, khuyến mãi, thời điểm trong tháng và năm, Tết, sale sàn thương mại điện tử). Các hệ số lấy từ đóng góp SHAP của mô hình cây; vì mô hình dùng liên kết logarit, tích các hệ số bằng đúng dự báo.
 - Prophet: xu hướng cộng mùa tuần, mùa năm, ngày lễ, khuyến mãi.
-- Trên M5, phần RNN chỉ có con số tổng: mạng nơ-ron không tách được đóng góp theo yếu tố. Màn hình nói rõ điều này (@hinh:db-giai-thich-m5); @hinh:db-giai-thich là ví dụ trên bộ mô phỏng.
+- Trên M5, phần RNN chỉ có con số tổng: mạng nơ-ron không tách được đóng góp theo yếu tố. Màn hình nói rõ điều này. @hinh:db-giai-thich là ví dụ trên bộ mô phỏng.
 
 ![Giải thích dự báo một ngày theo từng yếu tố, bộ mô phỏng](reports/word/anh/db_giai_thich_mp.png){#hinh:db-giai-thich width=15cm}
 
-![Giải thích dự báo trên bộ M5: phần RNN chỉ có con số tổng](reports/word/anh/db_giai_thich_m5.png){#hinh:db-giai-thich-m5 width=15cm}
-
-**Thử nếu bật khuyến mãi.** Người dùng chọn một khoảng ngày, hệ thống bật khuyến mãi trong khoảng đó và dự báo lại **không học lại mô hình**, so với dự báo gốc và với mức tăng **lịch sử cùng mùa** của chính mã đó (tỉ số giữa ngày khuyến mãi và trung bình 28 ngày không khuyến mãi trước đó). Trên toàn kho (121 mã, khuyến mãi 7 ngày), mô hình tăng trung vị × 1,61, lịch sử cùng mùa × 1,65; tương quan thứ hạng giữa hai cách đo là 0,39. Nghĩa là mô hình học được mức tác động chung khá đúng, nhưng chưa phân biệt tốt mã nào tăng mạnh, mã nào tăng ít khi khuyến mãi. Bộ M5 không có lịch khuyến mãi gốc nên phần này được ẩn. @hinh:db-thu-neu là ví dụ cho một mã, @hinh:db-toan-kho là so sánh trên toàn kho.
+**Thử nếu bật khuyến mãi.** Người dùng chọn một khoảng ngày, hệ thống bật khuyến mãi trong khoảng đó và dự báo lại **không học lại mô hình**, so với dự báo gốc và với mức tăng **lịch sử cùng mùa** của chính mã đó (tỉ số giữa ngày khuyến mãi và trung bình 28 ngày không khuyến mãi trước đó). Trên toàn kho (121 mã, khuyến mãi 7 ngày), mô hình tăng trung vị × 1,61, lịch sử cùng mùa × 1,65; tương quan thứ hạng giữa hai cách đo là 0,39. Nghĩa là mô hình học được mức tác động chung khá đúng, nhưng chưa phân biệt tốt mã nào tăng mạnh, mã nào tăng ít khi khuyến mãi. Bộ M5 không có lịch khuyến mãi gốc nên phần này được ẩn. @hinh:db-thu-neu là ví dụ cho một mã.
 
 ![Thử nếu bật khuyến mãi cho một mã](reports/word/anh/db_thu_neu_mp.png){#hinh:db-thu-neu width=15cm}
-
-![So sánh toàn kho: mức tăng khi khuyến mãi theo mô hình và theo lịch sử cùng mùa](reports/word/anh/db_toan_kho_mp.png){#hinh:db-toan-kho width=15cm}
 
 ## Màn Thử nghiệm mô hình: chọn dữ liệu, thuật toán, tham số rồi thực thi {#muc:thu-nghiem}
 Màn này làm theo góp ý của giảng viên hướng dẫn: người dùng tự chọn dự báo cái gì, bằng thuật toán nào, tự chỉnh các con số của thuật toán, rồi bấm **Thực thi** và thấy ngay chỉ số sai số cùng biểu đồ. Màn chia thành ba bước đặt cạnh nhau, theo đúng thứ tự thao tác (@hinh:man-thu-nghiem, @bang:buoc-thu-nghiem).
@@ -109,27 +99,18 @@ Table: Các bước trên màn Thử nghiệm mô hình {#bang:buoc-thu-nghiem}
 
 Kết quả hiện ngay bên dưới:
 
-- **Sáu ô chỉ số:** WMAPE, mức giảm so với cách đơn giản nhất (lặp lại tuần gần nhất, tiêu chí của đồ án là giảm ít nhất 20%), Bias, MAE, RMSE và MASE (sai số chia cho sai số của lặp lại tuần trên 365 ngày trước mốc); thời gian chạy ghi ngay dưới.
-- **Biểu đồ đủ năm chỉ số:** năm khung WMAPE, MAE, RMSE, MASE và Bias, mỗi khung đặt thuật toán vừa chạy cạnh lặp lại tuần gần nhất trên cùng các ngày được chấm; MASE có vạch 1, Bias có vạch 0. Dòng phát hiện bên dưới đếm thuật toán tốt hơn ở mấy trong năm chỉ số.
-- **Biểu đồ dự báo và số thật:** 8 tuần trước mốc và các ngày được chấm, có cả đường của cách đơn giản nhất để so.
-- **Biểu đồ sai số theo số ngày dự báo trước:** cho thấy dự báo càng xa thì sai càng nhiều đến đâu.
-- **Cột dữ liệu mô hình dựa vào (LightGBM):** 15 cột có tổng mức giảm sai số (gain) lớn nhất, tô màu theo nhóm yếu tố; với thuật toán khác là sai số theo từng mã hoặc lệch từng ngày.
-- **Quá trình huấn luyện** (mục riêng, @hinh:man-huan-luyen-lgb, @hinh:man-huan-luyen-rnn):
-  - Bảng cấu hình và dữ liệu học: từng tham số (giá trị khác lần chạy chính của đồ án ghi kèm), khoảng lịch sử học, số đặc trưng đầu vào, số dòng học, số mô hình con, số tham số của mạng, thiết bị (CPU hay card đồ họa) và thời gian học mỗi mốc.
-  - Đường học: LightGBM là sai số theo số cây; RNN, LSTM là mất mát và sai số dự báo theo từng lượt học.
-  - Phần riêng của thuật toán không học lặp: Prophet tách một mã thành xu hướng, mùa trong tuần, mùa trong năm, ngày lễ và khuyến mãi; hồi quy tuyến tính là hệ số của từng yếu tố, tô màu theo chiều làm tăng hoặc làm giảm; ARIMA, ETS là bậc hoặc dạng mô hình máy chọn cho từng mã.
-  - Chẩn đoán sai số cho mọi thuật toán: biểu đồ dự báo so với thực tế (đường chéo là dự báo đúng) và phân bố sai số, tách dự báo thiếu và dự báo thừa.
-- **So sánh các lần chạy:** mỗi lần bấm Thực thi được giữ lại; người dùng chọn chỉ số để so (WMAPE, MAE, RMSE, MASE hoặc Bias), vạch đứt là lặp lại tuần gần nhất. Biểu đồ chỉ đặt cạnh nhau các lần chạy cùng dữ liệu (cùng mục tiêu, phạm vi, mốc và tầm), nên đổi thuật toán hay tham số rồi chạy lại là thấy ngay cách nào tốt hơn.
+- **Chỉ số:** sáu ô WMAPE, mức giảm so với lặp lại tuần gần nhất (tiêu chí của đồ án là giảm ít nhất 20%), Bias, MAE, RMSE, MASE, kèm biểu đồ năm chỉ số đặt thuật toán cạnh lặp lại tuần gần nhất trên cùng các ngày được chấm.
+- **Biểu đồ:** dự báo so với số thật; sai số theo số ngày dự báo trước; 15 cột dữ liệu LightGBM dựa vào nhiều nhất (với thuật toán khác là sai số theo từng mã).
+- **Quá trình huấn luyện** (@hinh:man-huan-luyen-lgb, @hinh:man-huan-luyen-rnn): bảng cấu hình và dữ liệu học (tham số, số đặc trưng, số dòng học, số tham số của mạng, thiết bị, thời gian); đường học (LightGBM theo số cây, RNN/LSTM theo lượt học); thành phần của Prophet, hệ số của hồi quy, bậc ARIMA/ETS; biểu đồ dự báo so với thực tế và phân bố sai số.
+- **So sánh các lần chạy:** mỗi lần Thực thi được giữ lại và đặt cạnh nhau nếu cùng dữ liệu (cùng mục tiêu, phạm vi, mốc, tầm), nên đổi thuật toán hay tham số là thấy ngay cách nào tốt hơn.
 
 **Giữ đúng phương pháp của đồ án:**
 
 - **Cùng chương trình với đồ án.** Màn này gọi đúng các hàm học của đồ án (statsforecast, Prophet, LightGBM, mạng RNN/LSTM của đồ án); chỉ cho đổi tham số và không ghi gì vào cơ sở dữ liệu.
 - **Không nhìn trước.** Mô hình chỉ thấy dữ liệu đến hết ngày mốc. Kiểm thử tự động đổi toàn bộ số liệu sau mốc thành số rác thì dự báo phải giữ nguyên.
 - **Tách giai đoạn thử và giai đoạn kiểm tra.** Mặc định thử trên giai đoạn kiểm định. Giai đoạn kiểm tra được đồ án dùng đúng một lần với cấu hình đã chốt, nên ở đây chỉ để xem; màn hình ghi rõ không dùng kết quả này để chọn tham số.
-- **Số lượng hàng tồn kho được tính từ dự báo nhu cầu, không dự báo thẳng.** Thuật toán đã chọn dự báo nhu cầu từng ngày. Tồn kho dự kiến của từng ngày bằng tồn kho ngày mốc cộng hàng nhập theo lịch, trừ dự báo nhu cầu cộng dồn, và không cho âm. Kết quả được so với tồn kho thật, nên sai số dự báo nhu cầu truyền thẳng vào con số tồn kho: càng xa mốc càng lệch. Màn hình ghi kèm sai số của phần dự báo nhu cầu bên trong.
-  - Giả định: lịch nhập hàng 28 ngày tới đã biết (đơn đã đặt, hàng đang về). Kiểm thử tự động xác nhận rằng nếu dự báo nhu cầu đúng bằng lượng xuất thật thì tồn kho dự kiến trùng tồn kho thật từng ngày, theo đẳng thức tồn kho.
-  - Dự báo thẳng chuỗi tồn kho và lượng nhập kho vẫn chọn được, nhưng chỉ để so sánh: hai đại lượng này phụ thuộc vào chính quyết định đặt hàng của kho.
-- **Hiệu chỉnh lệch tự động không nhìn trước.** Màn chạy thêm mốc 28 ngày trước mốc được chọn. Hệ số hiệu chỉnh bằng tổng thực tế chia tổng dự báo của mốc đó, chặn trong khoảng 0,5–2. Khoảng 28 ngày này kết thúc đúng ngày mốc, nên hệ số chỉ dùng số liệu đã có. Màn hiện sai số trước và sau hiệu chỉnh. Trên các mốc quanh Tết, hiệu chỉnh có thể làm sai số tăng, vì lệch của tháng trước không giống tháng Tết.
+- **Số lượng hàng tồn kho được tính từ dự báo nhu cầu, không dự báo thẳng:** tồn kho dự kiến = tồn kho ngày mốc + hàng nhập theo lịch (giả định đã biết) − dự báo nhu cầu cộng dồn, không cho âm; so với tồn kho thật nên sai số nhu cầu truyền thẳng vào tồn kho. Kiểm thử xác nhận nếu dự báo đúng bằng lượng xuất thật thì tồn kho dự kiến trùng tồn kho thật từng ngày. Dự báo thẳng chuỗi tồn kho, lượng nhập chỉ để so sánh, vì chúng phụ thuộc chính quyết định đặt hàng.
+- **Hiệu chỉnh lệch tự động không nhìn trước:** hệ số bằng tổng thực tế chia tổng dự báo của mốc 28 ngày trước, kết thúc đúng ngày mốc, chặn trong 0,5–2. Quanh Tết hiệu chỉnh có thể làm sai số tăng vì lệch của tháng trước không giống tháng Tết.
 
 ![Màn Thử nghiệm mô hình: ba bước và nút Thực thi (LightGBM, cấu hình chính của đồ án, nhóm A, mốc 30/09/2024)](reports/word/anh/man_thu_nghiem.png){#hinh:man-thu-nghiem width=15cm}
 
@@ -147,31 +128,21 @@ Lần chạy LightGBM ở @hinh:man-thu-nghiem dùng đúng cấu hình của đ
 
 Với RNN ở cấu hình nhanh của màn này (1 mạng, 10 lượt, 37.051 tham số, học trên card đồ họa RTX 3050), mất mát trên dữ liệu học giảm từ 0,5695 xuống 0,3582, nhưng sai số dự báo 28 ngày dao động 42–46%, thấp nhất 42,2% ở lượt 3 (@hinh:man-huan-luyen-rnn). Đây là dấu hiệu học thêm không giúp đoán tốt hơn ở mốc này; đồ án vẫn giữ cấu hình của lần chạy chính (3 mạng, 30 lượt), không chỉnh theo kết quả của một mốc.
 
-**Rút ngắn thời gian chạy.** Thời gian đo trên máy của đề tài (19/11/2026, một mốc dự báo, đo sau một lần chạy khởi động) cho thấy phần chậm nằm ở ba chỗ, và màn này xử lý từng chỗ như @bang:toc-do-thu-nghiem.
-
-Table: Thời gian chạy và cách rút ngắn {#bang:toc-do-thu-nghiem}
-
-| Thuật toán | Cấu hình của đồ án | Cách nhanh hơn trên màn này |
-|---|---|---|
-| LightGBM (121 mã) | 3 mô hình theo tầm, 600 cây: khoảng 16 giây | 1 mô hình hoặc 200 cây: khoảng 8 giây; cả hai: khoảng 3 giây |
-| ARIMA | Tự chọn bậc: khoảng 6–10 giây mỗi mã (28 mã nhóm A: khoảng 4 phút) | Tự đặt bậc: khoảng 0,2 giây mỗi mã; chấm ít mã hơn |
-| RNN, LSTM | 3 mạng × 30 lượt học: khoảng 2 phút trên card đồ họa | Mặc định 1 mạng × 10 lượt: khoảng 12–15 giây; ít mẫu mỗi lượt hơn |
-| Prophet | Khoảng 1–2 giây mỗi mã | Bỏ phần tính khoảng bất định khi dự báo (không đổi con số dự báo); chấm ít mã hơn |
-| Mọi thuật toán | | Chạy lại đúng cài đặt cũ thì dùng lại kết quả, không chạy lại; dữ liệu đọc một lần cho cả phiên |
+**Rút ngắn thời gian chạy** (đo trên máy của đề tài, 19/11/2026, một mốc): LightGBM cấu hình đồ án khoảng 16 giây, 1 mô hình và 200 cây khoảng 3 giây; ARIMA tự chọn bậc 6–10 giây mỗi mã, tự đặt bậc khoảng 0,2 giây; RNN/LSTM 3 mạng × 30 lượt khoảng 2 phút, mặc định của màn (1 mạng × 10 lượt) 12–15 giây; Prophet bỏ phần tính khoảng bất định (không đổi con số dự báo). Chạy lại đúng cài đặt cũ thì dùng lại kết quả.
 
 Các kết quả chính của đồ án vẫn chạy một lần bằng cấu hình đầy đủ và được lưu vào cơ sở dữ liệu; dashboard chỉ đọc lại, nên mở màn nào cũng có số ngay.
 
 ## Dữ liệu cho Power BI {#muc:power-bi}
 
-Ngoài dashboard dành cho người lập kế hoạch, dữ liệu được xuất cho Power BI để quản lý dựng báo cáo theo nhu cầu riêng. Chương trình `src/xuat_power_bi.py` đọc cơ sở dữ liệu (chỉ đọc) và ghi sáu tệp CSV theo mô hình hình sao: ba bảng danh mục (`dim_sku`, `dim_ngay`, `dim_chinh_sach`) và ba bảng sự kiện (`fact_du_bao`, `fact_ket_qua_sku`, `fact_ton_kho_ngay`). Hàng đang về và trạng thái cảnh báo được tính bằng cùng hàm với dashboard để hai nơi không lệch số; tệp `so_doi_chieu.md` ghi sẵn các con số (Fill Rate, chi phí, WMAPE) để tự kiểm tra sau khi dựng báo cáo. Luồng xử lý ở @hinh:power-bi.
+Chương trình `src/xuat_power_bi.py` đọc cơ sở dữ liệu (chỉ đọc) và ghi sáu tệp CSV theo mô hình hình sao (ba bảng danh mục `dim_*`, ba bảng sự kiện `fact_*`) để quản lý dựng báo cáo riêng; trạng thái cảnh báo tính bằng cùng hàm với dashboard, tệp `so_doi_chieu.md` ghi sẵn Fill Rate, chi phí, WMAPE để tự kiểm tra.
 
 ## Kiểm thử và kiểm chứng {#muc:kiem-thu}
 
 Hệ thống được kiểm chứng ở bốn mức:
 
-1. **Kiểm thử tự động các hàm tính toán:** 259 bài kiểm thử (pytest), bao phủ làm sạch, đặc trưng, khung đánh giá, công thức tồn kho, gom đơn, chấm điểm nhà cung cấp, trữ hàng livestream, sổ số liệu, chương trình so sánh kết quả và cách đọc lược đồ cơ sở dữ liệu để vẽ ERD. Toàn bộ đạt.
-2. **Tái lập giữa các thành phần:** hàm "Thử nếu" của dashboard dùng đúng công thức của mô phỏng và tái lập đủ 127.776/127.776 dòng điểm đặt hàng và lượng đặt; gom đơn với k = 0 trùng từng dòng với mô phỏng; nạp lại cơ sở dữ liệu cho bảng tồn kho và dự báo trùng khớp từng dòng; mô hình chạy khi bấm trên màn Dự báo trùng dự báo đã lưu tới sai số làm tròn của máy.
-3. **Thử giao diện bằng thao tác thật:** mọi màn được mở và bấm trong trình duyệt Edge điều khiển tự động (không chỉ kiểm thử mã), kiểm tra không có lỗi hiển thị, không tràn ngang, trên cả kích thước màn hình máy tính và điện thoại. Cách thử này bắt được những lỗi mà kiểm thử mã không thấy (mục @muc:kho-khan).
+1. **Kiểm thử tự động các hàm tính toán:** 259 bài kiểm thử (pytest) cho làm sạch, đặc trưng, khung đánh giá, công thức tồn kho, gom đơn, chấm điểm nhà cung cấp, trữ hàng livestream, sổ số liệu và cách đọc lược đồ để vẽ ERD. Toàn bộ đạt.
+2. **Tái lập giữa các thành phần:** "Thử nếu" tái lập 127.776/127.776 dòng của mô phỏng; gom đơn với k = 0 trùng từng dòng; nạp lại cơ sở dữ liệu trùng khớp từng dòng; mô hình chạy khi bấm trùng dự báo đã lưu.
+3. **Thử giao diện bằng thao tác thật** trong trình duyệt Edge điều khiển tự động, trên màn hình máy tính và điện thoại; cách này bắt được lỗi mà kiểm thử mã không thấy (mục @muc:kho-khan).
 4. **Chạy lại toàn bộ từ đầu** (mục @muc:ket-qua-chay-lai).
 
 Ngoài ra, các sơ đồ trong đồ án được vẽ bằng chương trình (`src/ve_so_do.py`): chương trình kiểm tra mọi đường dẫn tệp ghi trên sơ đồ có tồn tại, các con số ghi trên sơ đồ còn đúng trong mã nguồn, và ERD được đọc trực tiếp từ lược đồ cơ sở dữ liệu; đổi mã nguồn mà quên sửa sơ đồ thì lệnh vẽ báo lỗi.
@@ -180,19 +151,9 @@ Ngoài ra, các sơ đồ trong đồ án được vẽ bằng chương trình (
 
 Tiêu chí "tin cậy" của đề tài là: chạy lại toàn bộ từ đầu bằng các lệnh ghi sẵn phải ra đúng kết quả. Lần chạy lại thực hiện ngày 10–12/11/2026 trên một bản sạch chỉ gồm các tệp mã nguồn đã lưu trong Git và dữ liệu đầu vào, không có bất kỳ kết quả cũ nào (luồng ở @hinh:chay-lai). Toàn bộ 114 bước, chia 7 giai đoạn, chạy tuần tự trong khoảng 11 giờ máy, kể cả các bước học sâu trên card đồ họa.
 
-So từng tệp kết quả với bản đang có: **226 tệp giống hệt**; 8 tệp khác nhưng **không lệch con số nào** (@bang:tep-khac).
+So từng tệp kết quả với bản đang có: **226 tệp giống hệt**; 8 tệp khác nhưng **không lệch con số nào**: bảng so sánh mô hình bản cũ thiếu 4 dòng TiDE, N-HiTS, TFT (22 dòng chung giống hệt); báo cáo dự báo 28 ngày bản cũ có thêm một cột đã bỏ; báo cáo của TiDE, N-HiTS, TFT ghi thêm cỡ lô; nhật ký vòng 4 có thêm một dòng do lần gốc chạy một bước hai lần; sổ số liệu chép lại các tệp trên.
 
-Table: Tám tệp khác giữa lần chạy lại và bản hiện có {#bang:tep-khac}
-
-| Tệp | Vì sao khác | Số liệu |
-|---|---|---|
-| Bảng so sánh mô hình trên tập kiểm tra (2 tệp) | Bản cũ tạo trước khi có TiDE, N-HiTS, TFT nên thiếu 4 dòng; đã tạo lại | 22 dòng chung giống hệt |
-| Báo cáo dự báo 28 ngày tới | Bản cũ tạo bằng phiên bản chương trình trước (có cột "khoảng 80% của tổng" bị cộng sai, phiên bản sau đã bỏ) | Dự báo giống hệt |
-| Báo cáo và tệp trạng thái của TiDE, N-HiTS, TFT (2 tệp) | Phiên bản sau ghi thêm cỡ lô huấn luyện | Giống hệt |
-| Báo cáo và tệp trạng thái vòng 4 (2 tệp) | Lần chạy gốc chạy một bước hai lần nên nhật ký có thêm một dòng | Giống hệt |
-| Sổ số liệu đồ án | Chép lại nội dung của các tệp trên | Giống hệt |
-
-Lần chạy lại còn phát hiện ba lỗi về thứ tự các bước trong chính chương trình chạy lại (không phải lỗi trong kết quả): một bước của vòng 4 cần cơ sở dữ liệu nhưng được xếp trước bước nạp; kho dựng từ M5 được dựng trước khi có kết quả TiDE, N-HiTS, TFT; sơ đồ báo cáo kiểm tra tệp Word chưa được tạo. Cả ba đã sửa và chạy lại các bước liên quan; kết quả sau sửa khớp như trên.
+Lần chạy lại còn phát hiện ba lỗi về thứ tự bước trong chính chương trình chạy lại (không phải lỗi kết quả); cả ba đã sửa và chạy lại các bước liên quan, kết quả khớp như trên.
 
 ## Đánh giá hệ thống theo tiêu chí đặt ra {#muc:danh-gia-tieu-chi}
 
@@ -210,14 +171,11 @@ Table: Đánh giá theo các tiêu chí thành công {#bang:danh-gia-tieu-chi}
 | Chạy lại toàn bộ ra đúng kết quả | Chạy lại trên bản sạch | 226 tệp giống hệt, 8 tệp khác không lệch số | Đạt |
 | Không rò rỉ thông tin tương lai | Kiểm tra trong khung đánh giá | Chia theo thời gian; chỉ dùng thông tin biết trước; kiểm tra riêng cho học sâu | Đạt |
 
-Các tiêu chí về tồn kho đạt trên bộ mô phỏng nhưng **lợi ích gần như biến mất trên kho dựng từ số bán thật M5** (chi phí liên quan chỉ giảm 1,7% so với dự báo mốc, mục @muc:o4-7-4). Đây là kết quả quan trọng nhất cần đọc cùng với bảng trên.
+Các tiêu chí tồn kho đạt trên bộ mô phỏng nhưng **lợi ích gần như biến mất trên kho dựng từ M5** (chi phí liên quan chỉ giảm 1,7%, mục @muc:o4-7-4); cần đọc kết quả này cùng bảng trên.
 
 ## Thảo luận {#muc:o4-10}
 
-1. **Dự báo:** trên số bán thật, mô hình kết hợp (cây tăng cường + Prophet + RNN) giảm sai số 13,8% so với trung bình trượt. Trên dữ liệu mô phỏng mức giảm là 39%, nhưng con số này lạc quan vì dữ liệu sinh từ chính các yếu tố mô hình biết trước.
-2. **Tồn kho:** giá trị của dự báo tốt hơn phụ thuộc mạnh vào cơ cấu mặt hàng. Khi có nhiều hàng mùa vụ, hàng theo dịp (bộ mô phỏng), chi phí liên quan giảm 35%; khi hàng chủ yếu bán đều (M5), chỉ giảm 1,7%. Khoảng 92% lợi ích trên bộ mô phỏng nằm ở nhóm Z.
-3. **Quy trình quan trọng hơn mô hình:** những cải thiện lớn nhất đến từ cách dùng dữ liệu (dự báo theo tầm, so theo âm lịch, cập nhật mỗi tuần, chọn quy tắc đặt hàng riêng cho hàng mùa vụ), không từ mô hình phức tạp hơn hay dò tham số.
-4. **Kỷ luật đánh giá:** tập kiểm định "êm" đã từng chọn nhầm mô hình; luật ghi trước và tập kiểm tra dùng một lần khiến một số quyết định trông "kém" trên test (giữ `ket_hop_v4` thay vì RNN, giữ AI + hiệu chỉnh thay vì AI) nhưng đảm bảo con số báo cáo không bị chọn theo đề thi.
-5. **Kết quả âm tính có giá trị:** học sâu không đạt luật trên bộ mô phỏng, cảnh báo lệch không đạt luật ở cả hai bộ, giả thuyết về chi phí đặt bị bác bỏ. Các kết quả này cho biết hệ thống không nên làm gì.
-
-Phần Kết luận tổng kết các kết quả này thành đề xuất áp dụng cho kho tổng của chuỗi siêu thị.
+1. **Dự báo:** trên số bán thật, mô hình kết hợp giảm sai số 13,8% so với trung bình trượt; mức 39% trên bộ mô phỏng là lạc quan.
+2. **Tồn kho:** giá trị của dự báo phụ thuộc cơ cấu mặt hàng: chi phí liên quan giảm 35% khi nhiều hàng mùa vụ, chỉ 1,7% khi hàng chủ yếu bán đều; khoảng 92% lợi ích trên bộ mô phỏng nằm ở nhóm Z.
+3. **Quy trình quan trọng hơn mô hình:** cải thiện lớn nhất đến từ cách dùng dữ liệu (dự báo theo tầm, so theo âm lịch, cập nhật mỗi tuần, quy tắc riêng cho hàng mùa vụ), không từ mô hình phức tạp hơn.
+4. **Kỷ luật đánh giá và kết quả âm tính:** luật ghi trước, tập kiểm tra dùng một lần bảo đảm con số không bị chọn theo đề thi; học sâu, cảnh báo lệch không đạt luật, giả thuyết chi phí đặt bị bác bỏ.

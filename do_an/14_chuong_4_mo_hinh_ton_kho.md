@@ -22,51 +22,26 @@ Phân tích khám phá được thực hiện trên bộ mô phỏng (8 hình, `
 
 Đỉnh lớn nhất trước Tết; đỉnh phụ tháng 9–10 (Trung thu, khai giảng, bão Yagi) (@hinh:eda-tong-xuat-theo-ngay).
 
-![Tổng xuất kho toàn kho theo ngày](reports/eda/h01_tong_xuat_theo_ngay.png){#hinh:eda-tong-xuat-theo-ngay width=15cm}
+![Tổng xuất kho toàn kho theo ngày](reports/eda/h01_tong_xuat_theo_ngay.png){#hinh:eda-tong-xuat-theo-ngay width=14cm}
 
-Mỗi kiểu hàng có hình dạng nhu cầu riêng: ổn định, mùa vụ (bánh trung thu, mứt Tết), tăng khi bão (mì gói), rời rạc (@hinh:eda-sku-dai-dien).
-
-![Nhu cầu của sáu mã hàng đại diện](reports/eda/h02_sku_dai_dien.png){#hinh:eda-sku-dai-dien width=15cm}
-
-- Chu kỳ tuần: Thứ Bảy 1,16 lần mức trung bình, Chủ nhật 0,53 lần: chu kỳ 7 ngày là bắt buộc (xem @hinh:chu-ky-tuan).
+Mỗi kiểu hàng có hình dạng nhu cầu riêng: ổn định, mùa vụ (bánh trung thu, mứt Tết), tăng khi bão (mì gói), rời rạc. Chu kỳ tuần: Thứ Bảy 1,16 lần mức trung bình, Chủ nhật 0,53 lần, nên chu kỳ 7 ngày là bắt buộc (@hinh:chu-ky-tuan).
 
 Đồ chơi mùa thu gấp 3,75 lần, đồ trang trí mùa đông 2,47 lần, kem mùa hạ 1,96 lần (@hinh:eda-chi-so-mua).
 
-![Chỉ số mùa theo nhóm hàng](reports/eda/h04_chi_so_mua.png){#hinh:eda-chi-so-mua width=15cm}
+![Chỉ số mùa theo nhóm hàng](reports/eda/h04_chi_so_mua.png){#hinh:eda-chi-so-mua width=9.5cm}
 
-Xu hướng gần như đi ngang; mùa vụ năm mạnh; phần dư lớn ở tuần Tết vì Tết âm lịch đổi ngày mỗi năm, cần biến ngày lễ riêng (@hinh:eda-phan-ra-mua-vu).
-
-![Phân rã chuỗi tổng xuất kho](reports/eda/h05_phan_ra_mua_vu.png){#hinh:eda-phan-ra-mua-vu width=15cm}
-
-- Ma trận ABC × XYZ: xem @bang:ma-tran-abc-xyz-so và @hinh:ma-tran-abc-xyz.
-
-58 đều, 54 thất thường, 9 rời rạc và thất thường (@hinh:eda-adi-cv2).
-
-![Phân loại kiểu nhu cầu theo Syntetos – Boylan](reports/eda/h07_adi_cv2.png){#hinh:eda-adi-cv2 width=15cm}
+Phân rã chuỗi tổng xuất kho: xu hướng gần như đi ngang, mùa vụ năm mạnh, phần dư lớn ở tuần Tết vì Tết âm lịch đổi ngày mỗi năm, cần biến ngày lễ riêng. Ma trận ABC × XYZ ở @bang:ma-tran-abc-xyz-so và @hinh:ma-tran-abc-xyz; theo Syntetos – Boylan có 58 mã đều, 54 thất thường, 9 rời rạc và thất thường.
 
 So trong cùng tháng: trung vị tăng 60%; 4 mã có hệ số dưới 1 (@hinh:eda-tac-dong-khuyen-mai).
 
-![Tác động của khuyến mãi lên số bán](reports/eda/h08_tac_dong_khuyen_mai.png){#hinh:eda-tac-dong-khuyen-mai width=15cm}
-
-*Nguồn: `reports/bao_cao_eda.md`; `docs/10`, mục 4.*
+![Tác động của khuyến mãi lên số bán](reports/eda/h08_tac_dong_khuyen_mai.png){#hinh:eda-tac-dong-khuyen-mai width=12cm}
 
 **Một bài học về nhiễu chéo.** Cách tính đầu tiên của @hinh:eda-tac-dong-khuyen-mai so ngày khuyến mãi với mọi ngày không khuyến mãi, và cho thấy 11 mã như thể "khuyến mãi làm giảm bán". Nguyên nhân là khuyến mãi của các mã này thường rơi vào lúc trái mùa, khi nhu cầu vốn thấp; so như vậy là so lẫn tác động của khuyến mãi với tác động của mùa. Khi đổi sang so trong cùng tháng, hiện tượng này gần như biến mất. Đây là ví dụ cụ thể của nhiễu chéo (confounding): một yếu tố thứ ba (mùa vụ) ảnh hưởng đồng thời tới cả "có khuyến mãi" và "lượng bán".
 
 **Hàm ý cho mô hình:** cần biến thứ trong tuần, biến ngày lễ có cửa sổ trước–sau, biến theo âm lịch cho Tết và Trung thu, biến khuyến mãi; nhóm Z và hàng mùa vụ là nơi mô hình có thông tin sự kiện được kỳ vọng thắng phương pháp mốc.
 
 ## 4.3. Đặc trưng {#muc:o4-3}
-Bảng đặc trưng của bộ mô phỏng có 132.616 dòng × 64 cột (`src/dac_trung.py`), chia thành các nhóm ở @bang:cac-nhom-dac-trung-cua:
-
-Table: Các nhóm đặc trưng của bộ mô phỏng {#bang:cac-nhom-dac-trung-cua}
-
-| Nhóm | Nội dung | Biết trước? |
-|---|---|---|
-| Lịch | Thứ, cuối tuần, tháng, tuần và ngày trong năm, mùa, đầu/cuối tháng | Có |
-| Ngày lễ, sự kiện | 17 cờ sự kiện có cửa sổ trước–sau; số ngày đến/sau Tết, Trung thu, Noel và các dịp khác | Có |
-| Sale, khuyến mãi | 11.11, 12.12, Black Friday; lịch khuyến mãi theo mã | Có |
-| Giá trị trễ, trượt | Số bán 7, 14, 28 … 364 ngày trước; trung bình và độ lệch chuẩn trượt; **số bán cùng ngày âm lịch năm trước** | Chỉ dùng phần đã có tại mốc |
-| Mã hàng | Nhóm hàng, loại mùa vụ, ABC/XYZ và kiểu nhu cầu (tính trên tập huấn luyện), giá | Có |
-| Bão, thời tiết, dịch bệnh | Cờ sự kiện | **Không**: chỉ dùng để giải thích và loại khỏi chấm điểm, không đưa vào mô hình |
+Bảng đặc trưng của bộ mô phỏng có 132.616 dòng × 64 cột (`src/dac_trung.py`); các nhóm cột và cột nào biết trước khi dự báo ở @bang:dac-trung (Chương 2). Bão, thời tiết, dịch bệnh không biết trước nên chỉ dùng để giải thích và loại khỏi chấm điểm, không đưa vào mô hình.
 
 Hai quyết định để tránh rò rỉ thông tin:
 
@@ -128,8 +103,6 @@ Table: Các bước của vòng 3 trên validation2 {#bang:vong-3}
 | F: dò 8 cấu hình tham số | 0,384 | +9,8% | Bỏ (chỉ giảm 0,0016) |
 | Ghép với Prophet theo nhóm XYZ (`ket_hop_v3`) | **0,379** | +7,1% | Thay mô hình vòng 2 |
 
-*Nguồn: `docs/10`, mục 9.4; `reports/nang_cap_du_bao.md`.*
-
 Trên test, `ket_hop_v3` đạt WMAPE 0,368 và **Bias +3,9%, lần đầu nằm trong ngưỡng ±5%**. Độ chính xác tăng nhờ cách dùng dữ liệu đúng nghiệp vụ (dùng số bán gần nhất cho dự báo ngắn hạn, so theo âm lịch), không nhờ chỉnh tham số.
 
 ### 4.5.5. Vòng 4: cập nhật mỗi tuần và khoảng dự báo {#muc:o4-5-5}
@@ -146,7 +119,7 @@ Table: Các bước của vòng 4 trên validation2 {#bang:vong-4}
 | **B3: cập nhật dự báo mỗi tuần** (`ket_hop_v4`) | **0,358** | +5,5% | Giữ |
 | Sàn sai số (đối chiếu) | ≈ 0,286 | | |
 
-*Nguồn: `docs/10`, mục 9.5. Sàn sai số là sai số còn lại nếu biết đúng nhu cầu kỳ vọng từng ngày; chỉ tính được trên dữ liệu mô phỏng.*
+*Sàn sai số là sai số còn lại nếu biết đúng nhu cầu kỳ vọng từng ngày; chỉ tính được trên dữ liệu mô phỏng.*
 
 Ba điều rút ra:
 
@@ -186,13 +159,9 @@ Table: WMAPE trên tập kiểm tra, bộ mô phỏng (chọn lọc) {#bang:wmap
 | Croston SBA | 0,651 | 0,516 | +0,4% | 0,395 | 0,589 | 1,365 |
 | Seasonal Naive | 0,773 | 0,598 | −11,0% | 0,475 | 0,597 | 1,636 |
 
-*Nguồn: `reports/so_lieu_do_an.md`, mục 2; dòng "Kết hợp v4 + TFT": `reports/bang_so_sanh_test.md` (`ket_hop_nf`) và `reports/mo_hinh_nf.md`. Bias dương là dự báo thấp hơn thực tế. Hồi quy tuyến tính Ridge: mỗi mã một phương trình, thêm theo góp ý, không tham gia chọn mô hình (mục @muc:hoi-quy).*
+*Bias dương là dự báo thấp hơn thực tế. Hồi quy tuyến tính Ridge: mỗi mã một phương trình, thêm theo góp ý, không tham gia chọn mô hình (mục @muc:hoi-quy).*
 
-@hinh:k-xep-hang và @hinh:k-sai-so-nhom tóm tắt sai số trên tập kiểm tra; @hinh:k-tet so dự báo với thực tế ở hai mốc trước Tết và trước Trung thu.
-
-![Sai số dự báo theo ngày của các mô hình, tập kiểm tra](reports/ket_qua/k01_xep_hang_mo_hinh.png){#hinh:k-xep-hang width=15cm}
-
-![Sai số dự báo theo nhóm hàng X, Y, Z, tập kiểm tra](reports/ket_qua/k03_sai_so_theo_nhom.png){#hinh:k-sai-so-nhom width=13cm}
+@hinh:k-tet so dự báo với thực tế ở hai mốc trước Tết và trước Trung thu.
 
 ![Dự báo 28 ngày so với thực tế, tổng toàn kho, hai mốc trước Tết và trước Trung thu](reports/ket_qua/k02_du_bao_vs_thuc_te_tet.png){#hinh:k-tet width=16cm}
 
@@ -224,7 +193,7 @@ Table: Kết quả trên M5, tập kiểm tra {#bang:ket-qua-tren-m5-tap}
 | Prophet | 0,389 | 0,250 | +1,1% | 0,350 | 0,502 | 1,038 |
 | Lặp tuần trước | 0,420 | 0,200 | +0,5% | 0,410 | 0,446 | 1,173 |
 
-*Nguồn: `reports/so_lieu_do_an.md`, mục 10.1. Mô hình được chọn trên validation2 (WMAPE 0,331); nhóm Z của M5 chỉ có 1 mã. Hồi quy tuyến tính Ridge: mỗi mã một phương trình, thêm theo góp ý, không tham gia chọn mô hình (mục @muc:hoi-quy).*
+*Mô hình được chọn trên validation2 (WMAPE 0,331); nhóm Z của M5 chỉ có 1 mã. Hồi quy tuyến tính Ridge: mỗi mã một phương trình, thêm theo góp ý, không tham gia chọn mô hình (mục @muc:hoi-quy).*
 
 **Trả lời ba câu hỏi ghi trước:**
 
@@ -239,30 +208,11 @@ Ba mô hình TiDE, N-HiTS, TFT trên M5 đều kém mô hình đang dùng (WMAPE
 ![Đủ năm chỉ số sai số của các mô hình, tập kiểm tra, số bán thật M5](reports/ket_qua/k08_chi_so_day_du_m5.png){#hinh:k-du-chi-so-m5 width=16cm}
 
 ### Hồi quy tuyến tính: bổ sung theo góp ý của giảng viên {#muc:hoi-quy}
-Theo góp ý của giảng viên, hồi quy tuyến tính Ridge (mục @muc:o2-2-4) được đưa vào bảng kết quả chính. Việc bổ sung diễn ra sau khi mô hình của đồ án đã được chọn, nên hồi quy đi đúng quy trình như mọi mô hình khác, với luật ghi trước khi chạy (`src/mo_hinh_hoi_quy.py`):
-
-- **Chọn cấu hình chỉ trên validation2.** Thử 12 cấu hình: phạm vi phương trình (một phương trình chung, mỗi nhóm hàng một phương trình, mỗi mã một phương trình) × có hoặc không dùng lịch lễ × mức phạt alpha 1 hoặc 10. Giữ cấu hình có WMAPE thấp nhất.
-- **Tập kiểm tra chạy đúng một lần.** Cập nhật mỗi 7 ngày, chấm trên bản dự báo mới nhất của mỗi ngày, giống các mô hình cập nhật tuần.
-- **Không thay đổi mô hình được chọn** của đồ án.
-
-Trên cả hai bộ, cấu hình thắng là **mỗi mã một phương trình, alpha 10**. Bộ mô phỏng bỏ lịch lễ, bộ M5 giữ lịch lễ. Một phương trình chung cho mọi mã kém nhất trên validation2 (WMAPE 0,644 trên bộ mô phỏng, 0,401 trên M5), vì tác động của lễ và mùa vụ ở vài mã bị rải sang mọi mã. @bang:hoi-quy so hồi quy với mô hình được chọn và trung bình trượt trên tập kiểm tra.
-
-Table: Hồi quy tuyến tính trên tập kiểm tra so với mô hình được chọn và trung bình trượt {#bang:hoi-quy}
-
-| Bộ | Mô hình | WMAPE | Bias | MASE | X | Y | Z |
-|-----|---------|----:|---:|---:|---:|---:|---:|
-| Mô phỏng | Mô hình được chọn | 0,356 | +3,0% | 0,751 | 0,310 | 0,378 | 0,477 |
-| Mô phỏng | Hồi quy tuyến tính | 0,461 | −0,2% | 0,928 | 0,317 | 0,442 | 0,860 |
-| Mô phỏng | TB trượt 28 ngày, cập nhật tuần | 0,584 | −0,2% | 1,144 | 0,391 | 0,558 | 1,116 |
-| M5 | Mô hình được chọn | 0,307 | +3,1% | 0,756 | 0,299 | 0,328 | 0,930 |
-| M5 | Hồi quy tuyến tính | 0,365 | −2,0% | 0,854 | 0,340 | 0,439 | 1,000 |
-| M5 | TB trượt 28 ngày | 0,356 | +0,4% | 0,833 | 0,343 | 0,390 | 0,989 |
-
-*Nguồn: `reports/ket_qua_mo_hinh.csv`, `du_lieu_nguon/m5/reports/ket_qua_mo_hinh.csv` (dòng `hoi_quy_tuan`); lưới chọn cấu hình: `reports/hoi_quy_trang_thai.json` của từng bộ. Nhóm Z của M5 chỉ có 1 mã.*
+Theo góp ý của giảng viên, hồi quy tuyến tính Ridge (mục @muc:o2-2-4) được bổ sung sau khi mô hình của đồ án đã chọn, theo đúng quy trình chung (`src/mo_hinh_hoi_quy.py`): chọn trong 12 cấu hình (một phương trình chung / mỗi nhóm hàng / mỗi mã × có hoặc không lịch lễ × alpha 1 hoặc 10) chỉ trên validation2, chạy tập kiểm tra đúng một lần, cập nhật mỗi 7 ngày, không thay mô hình được chọn. Trên cả hai bộ, cấu hình thắng là **mỗi mã một phương trình, alpha 10** (bộ mô phỏng bỏ lịch lễ, M5 giữ); một phương trình chung kém nhất (WMAPE validation2 0,644 và 0,401) vì tác động lễ của vài mã bị rải sang mọi mã. Kết quả test nằm trong @bang:wmape-tren-tap-kiem-tra và @bang:ket-qua-tren-m5-tap:
 
 - **Bộ mô phỏng:** hồi quy giảm 21% sai số so với trung bình trượt nhưng vẫn kém mô hình được chọn khoảng 29%. Ở nhóm X (hàng bán đều), hồi quy gần bằng mô hình được chọn (0,317 so với 0,310): với hàng ổn định, một phương trình tuyến tính theo thứ, tháng và số bán các ngày trước đã đủ. Ở nhóm Z (mùa vụ), hồi quy kém xa (0,860 so với 0,477): đỉnh mùa ngắn và đột ngột cần tương tác giữa các yếu tố (cây quyết định) hoặc thành phần ngày lễ riêng (Prophet).
 - **Số bán thật M5:** hồi quy (0,365) còn kém trung bình trượt (0,356) một chút. LightGBM đạt 0,314. Với số bán thật nhiễu và ít mùa vụ rõ, phương trình tuyến tính không thêm được gì so với trung bình đơn giản.
-- **Kết luận của đồ án không đổi.** Hồi quy tuyến tính là mốc trung gian giữa phương pháp đơn giản và mô hình cây. Kết quả của nó cũng củng cố nhận định chính: trí tuệ nhân tạo có giá trị nhất ở hàng mùa vụ.
+- **Kết luận của đồ án không đổi:** hồi quy là mốc trung gian giữa phương pháp đơn giản và mô hình cây, và củng cố nhận định trí tuệ nhân tạo có giá trị nhất ở hàng mùa vụ.
 
 ### Số lượng hàng tồn kho tính từ dự báo nhu cầu {#muc:ton-tu-du-bao}
 Theo yêu cầu của giảng viên, chỉ số cần dự đoán là **số lượng hàng tồn kho**, được tính từ dự báo nhu cầu. Tại mỗi mốc dự báo của tập kiểm tra (mỗi tuần một mốc), tồn kho dự kiến của từng mã cho 28 ngày sau mốc được tính bằng đẳng thức tồn kho:
@@ -278,7 +228,7 @@ $$\text{tồn dự kiến}_t = \max\left(0;\ \text{tồn dự kiến}_{t-1} + \t
 
 ![Số lượng hàng tồn kho tính từ dự báo nhu cầu so với tồn kho thật, tập kiểm tra](reports/ket_qua/k10_ton_kho_tu_du_bao.png){#hinh:k-ton-tu-du-bao width=16cm}
 
-*Nguồn: `reports/bao_cao_bieu_do_ket_qua.md` (dòng `k10`); chương trình `src/bieu_do_ket_qua.py` dùng hàm `ton_du_kien` của `src/thu_nghiem.py`. Tồn kho đi kèm bộ M5 là mô phỏng trên số bán thật.*
+*Tồn kho đi kèm bộ M5 là mô phỏng trên số bán thật.*
 
 ## 4.7. Chính sách tồn kho {#muc:o4-7}
 ### 4.7.1. Thiết kế mô phỏng {#muc:o4-7-1}
@@ -307,7 +257,7 @@ Vòng đầu dùng EOQ cho mọi mã. Kết quả cho thấy ở nhóm Z, chính
 Vì phát hiện này đến từ tập kiểm tra, cách sửa được chọn trên validation2 theo luật mới: ba quy tắc lượng đặt (EOQ; đặt đến mức; lai = EOQ cho nhóm X, Y và đặt đến mức cho nhóm Z) × hai chính sách AI, chọn cặp có chi phí liên quan thấp nhất. Với dự báo cập nhật mỗi tuần, cặp được chọn là **quy tắc lai, AI + hiệu chỉnh** (chi phí liên quan validation2 4,05 tỷ đồng, so với 4,36 tỷ của EOQ). Quy tắc này được áp cho mọi chính sách theo công thức rồi chạy test một lần.
 
 ### 4.7.3. Kết quả trên bộ mô phỏng {#muc:o4-7-3}
-@bang:truoc-sau-tap-kiem-tra so sánh bốn chính sách trên 12 tháng kiểm tra, mức phục vụ 95%. @hinh:k-truoc-sau vẽ lại hai chỉ số chính (Fill Rate và chi phí liên quan); @hinh:k-ton-kho cho thấy giá trị tồn kho cuối ngày theo thời gian.
+@bang:truoc-sau-tap-kiem-tra so sánh bốn chính sách trên 12 tháng kiểm tra, mức phục vụ 95%.
 
 Table: Trước – sau, tập kiểm tra, mức phục vụ 95%, bộ mô phỏng {#bang:truoc-sau-tap-kiem-tra}
 | Chỉ số | Hiện trạng | Công thức + dự báo mốc | Công thức + dự báo AI | **AI + hiệu chỉnh** |
@@ -320,11 +270,7 @@ Table: Trước – sau, tập kiểm tra, mức phục vụ 95%, bộ mô phỏ
 | Lợi nhuận mất (triệu đ) | 3.693,3 | 4.444,0 | 2.902,2 | 2.912,4 |
 | **Chi phí liên quan (triệu đ)** | 6.460,1 | 9.011,0 | 5.329,6 | 5.828,1 |
 
-*Nguồn: `reports/so_lieu_do_an.md`, mục 6. Dữ liệu mô phỏng.*
-
-![So sánh trước – sau các chính sách đặt hàng, 12 tháng kiểm tra, mức phục vụ 95%](reports/ket_qua/k05_truoc_sau.png){#hinh:k-truoc-sau width=16cm}
-
-![Giá trị tồn kho cuối ngày theo chính sách, 12 tháng kiểm tra](reports/ket_qua/k04_ton_kho_theo_thoi_gian.png){#hinh:k-ton-kho width=15cm}
+*Dữ liệu mô phỏng.*
 
 - **So với dự báo mốc dùng cùng công thức:** Fill Rate tăng 4,1 điểm, số ngày-mã thiếu giảm 20%, tồn kho giảm 39,5%, **chi phí liên quan giảm 35,3%**.
 - **So với hiện trạng** (đối thủ biết trước nhu cầu kỳ vọng): Fill Rate tăng 2,3 điểm, số ngày-mã thiếu giảm 53%, tồn kho thấp hơn 0,7%, chi phí liên quan giảm 9,8%; đổi lại số lần nhập hàng tăng 67%.
@@ -343,8 +289,6 @@ Table: Kết quả theo nhóm hàng, mức phục vụ 95%, bộ mô phỏng {#b
 | Z | Dự báo mốc | 79,8% | 14.838,2 | 1.801,4 |
 | Z | Hiện trạng | 91,9% | 6.340,5 | 805,0 |
 
-*Nguồn: `reports/so_lieu_do_an.md`, mục 6.*
-
 Ở hàng ổn định (X), chính sách AI đáp ứng cao hơn hiện trạng mà tồn kho thấp hơn 29%. Ở hàng mùa vụ (Z), khác biệt lớn nhất là so với dự báo mốc: trung bình trượt không biết sắp tới mùa nên vừa thiếu hàng trong mùa (Fill Rate 79,8%) vừa giữ tồn gấp đôi.
 
 **Mức phục vụ:** chi phí liên quan của AI + hiệu chỉnh ở 90%, 95%, 99% lần lượt là 5,99; 5,83; 5,38 tỷ đồng. Lợi nhuận mất lớn so với chi phí lưu kho nên mức phục vụ cao hơn có lợi hơn trong dữ liệu này. Mức 95% đã chốt trước nên không đổi; muốn đổi phải chọn lại trên validation2.
@@ -360,7 +304,7 @@ Table: Tập kiểm tra, mức phục vụ 95%, bộ kho dựng từ M5 {#bang:t
 | Dự báo mốc | 99,67% | 112 | 1.658,6 | 1.483 | 605,1 |
 | Quy tắc kinh nghiệm | 99,38% | 303 | 1.195,0 | 5.830 | 1.245,0 |
 
-*Nguồn: `docs/10`, mục 10.13; `du_lieu_nguon/m5_kho/reports/ton_kho_so_sanh.md`. Lead time, chi phí, tồn kho là giả định.*
+*Lead time, chi phí, tồn kho là giả định.*
 
 **Trên số bán thật, lợi ích của dự báo AI đối với tồn kho gần như biến mất:** so với dự báo mốc, chi phí liên quan chỉ giảm 1,7%, tồn kho giảm 2,1%, Fill Rate tăng 0,04 điểm, và số ngày-mã thiếu còn cao hơn (126 so với 112). Hai bộ không so trực tiếp được với nhau về "hiện trạng" vì đối thủ khác nhau, nhưng so sánh AI với dự báo mốc (cùng công thức) thì so được: **35,3% trên bộ mô phỏng so với 1,7% trên M5**.
 
@@ -376,7 +320,7 @@ Table: Độ nhạy của lợi ích AI theo chi phí đặt hàng {#bang:do-nha
 | × 1 (gốc) | 36,7 | +1,7% | 15,3 | +35,3% |
 | × 2 | 51,9 | +0,1% | 21,6 | +34,9% |
 
-*Nguồn: `docs/10`, mục 10.13; `reports/do_nhay_chi_phi_dat.md`. Lợi ích AI = mức giảm chi phí liên quan của AI + hiệu chỉnh so với dự báo mốc.*
+*Lợi ích AI = mức giảm chi phí liên quan của AI + hiệu chỉnh so với dự báo mốc.*
 
 Theo luật, ở **cả hai bộ** lợi ích "không phụ thuộc rõ" vào chi phí đặt (M5 tăng 4,7 điểm, mô phỏng 1,8 điểm), nên giả thuyết ban đầu **sai** và đã được đính chính.
 
@@ -385,7 +329,7 @@ Theo luật, ở **cả hai bộ** lợi ích "không phụ thuộc rõ" vào ch
 Kết luận này phù hợp với kết quả dự báo: lợi thế của mô hình đến từ thông tin lịch lễ và mùa vụ (mục @muc:o4-5-2), mà hàng bán quanh năm thì không có thông tin đó để khai thác.
 
 ### 4.7.6. Thử độ nhạy (bộ mô phỏng) {#muc:o4-7-6}
-Mỗi kịch bản chỉ đổi một yếu tố, chạy lại nguyên hàm mô phỏng, chính sách AI + hiệu chỉnh, mức phục vụ 95% (@bang:thu-do-nhay-hang-ve; @hinh:k-do-nhay vẽ riêng phần hàng về trễ):
+Mỗi kịch bản chỉ đổi một yếu tố, chạy lại nguyên hàm mô phỏng, chính sách AI + hiệu chỉnh, mức phục vụ 95% (@bang:thu-do-nhay-hang-ve):
 
 Table: Thử độ nhạy: hàng về trễ và chi phí tăng {#bang:thu-do-nhay-hang-ve}
 
@@ -398,9 +342,7 @@ Table: Thử độ nhạy: hàng về trễ và chi phí tăng {#bang:thu-do-nha
 | Lead time +2 ngày, **có** cập nhật | 95,39% | 6.044,2 | +3,7% |
 | Chi phí lưu kho +15% | 95,91% | 6.076,2 | +4,3% |
 
-*Nguồn: `reports/so_lieu_do_an.md`, mục 7; `docs/10`, mục 11.1. Mức tác động của các kịch bản là giả định.*
-
-![Thử độ nhạy: Fill Rate khi hàng về trễ](reports/ket_qua/k07_do_nhay_lead_time.png){#hinh:k-do-nhay width=16cm}
+*Mức tác động của các kịch bản là giả định.*
 
 - **Tắc cảng tạm thời** chỉ làm Fill Rate giảm 0,5–1,5 điểm; chính sách dùng dự báo AI có chi phí thấp nhất ở cả 39 lần thử (13 đợt × 3 mức trễ). Đợt nguy hiểm nhất là ngay trước Tết, đúng lúc tồn kho đang được đẩy lên cho cao điểm.
 - **Lead time dài ra lâu dài mà không cập nhật tham số** nguy hiểm hơn nhiều: Fill Rate giảm 5,1 điểm, chi phí tăng 59%. Cập nhật lead time vào công thức thì gần như hồi phục. **Công thức chỉ tốt khi tham số được cập nhật**; kho cần theo dõi lead time thực tế của từng nhà cung cấp.
@@ -426,50 +368,35 @@ Kết quả: **không ngưỡng nào đạt luật ở cả hai bộ**. Ở ngư
 
 ## Những khó khăn, cách làm chưa thành công và bài học {#muc:kho-khan}
 
-Phần này ghi lại trung thực những chỗ đề tài đã làm sai, đã thử mà không thành công, và các khó khăn gặp phải trong quá trình thực hiện. Mỗi lần thử đều được ghi luật trước khi chạy và lưu kết quả trong nhật ký thực hiện, nên các kết quả không thành công không bị bỏ đi để làm đẹp báo cáo.
+Phần này ghi lại những chỗ đề tài đã làm sai, đã thử mà không thành công và các khó khăn gặp phải; mọi lần thử đều có luật ghi trước và lưu trong nhật ký thực hiện.
 
 ### Khó khăn về dữ liệu
 
-1. **Không có dữ liệu của đơn vị thực tập.** Kế hoạch ban đầu là thay dữ liệu mô phỏng bằng tệp xuất – nhập – tồn thật của một kho (hạn chót nhận dữ liệu 08/11/2026). Không có dữ liệu, ngày 05/11/2026 đề tài quyết định dùng hai bộ với vai trò khác nhau: số bán thật M5 để kiểm chứng dự báo, dữ liệu mô phỏng cho các nghiệp vụ kho mà M5 không có. Hệ quả là phải tự dựng kho từ số bán M5 (lead time, chi phí, tồn ban đầu là giả định) và đối chiếu các giả định với số bán thật của chuỗi siêu thị Dominick's. Quyết định này cần giảng viên hướng dẫn xác nhận.
-2. **Dữ liệu mô phỏng "biết đề".** Mô hình được biết đúng lịch lễ và lịch khuyến mãi mà bộ sinh dữ liệu đã dùng, nên kết quả trên bộ mô phỏng lạc quan: mô hình giảm sai số 39% so với trung bình trượt trên bộ mô phỏng nhưng chỉ 13,8% trên số thật M5. Đề tài vì vậy không dùng riêng bộ mô phỏng để kết luận về độ chính xác dự báo.
-3. **Nhu cầu bị che.** Ngày hết hàng, lượng xuất thấp hơn nhu cầu thật (3,05% số dòng theo đáp án của bộ mô phỏng, trong khi tài liệu mô tả ban đầu ghi khoảng 1,8%). Nếu dùng thẳng lượng xuất làm nhu cầu, mô hình học dự báo thấp và tồn kho tiếp tục thiếu. Đề tài loại các ngày này khỏi huấn luyện và chấm điểm (nhu cầu tin được).
-4. **Số liệu M5 không có tồn kho, giá vốn, nhà cung cấp.** Mỗi phòng ban được coi là một nhà cung cấp; biên lãi lấy từ dữ liệu Dominick's. Kết quả tồn kho trên M5 vì thế chỉ có giá trị so sánh tương đối giữa các chính sách.
+1. **Không có dữ liệu của đơn vị thực tập.** Kế hoạch ban đầu là dùng tệp xuất – nhập – tồn thật của một kho (hạn chót nhận dữ liệu 08/11/2026). Không có dữ liệu, ngày 05/11/2026 đề tài quyết định dùng hai bộ với vai trò khác nhau: số bán thật M5 để kiểm chứng dự báo, dữ liệu mô phỏng cho các nghiệp vụ kho mà M5 không có; kho dựng từ M5 phải giả định lead time, chi phí, tồn ban đầu và được đối chiếu với số bán thật của Dominick's. Quyết định này cần giảng viên hướng dẫn xác nhận.
+2. **Dữ liệu mô phỏng "biết đề"** và **nhu cầu bị che** ở ngày hết hàng (3,05% số dòng theo đáp án của bộ mô phỏng, tài liệu mô tả ban đầu ghi khoảng 1,8%): đã nêu ở mục @muc:o4-6 và Chương 2.
+3. **Số liệu M5 không có tồn kho, giá vốn, nhà cung cấp.** Mỗi phòng ban được coi là một nhà cung cấp, biên lãi lấy từ Dominick's; kết quả tồn kho trên M5 chỉ có giá trị so sánh tương đối giữa các chính sách.
 
 ### Các cách làm sai hoặc không thành công
 
-@bang:cach-lam-sai ghi lại các cách làm đã thử nhưng không thành công, nguyên nhân và bài học rút ra.
+Những cách làm chưa thành công trong quá trình chọn mô hình và chính sách đã trình bày cùng kết quả ở các mục trước: tập kiểm định "êm" ở vòng 1 (mục @muc:o4-5-3), tác động khuyến mãi bị nhiễu chéo (mục @muc:o4-2), EOQ cho hàng chỉ bán dịp lễ (mục @muc:o4-7-2), dò tham số, tự hiệu chỉnh lệch và cảnh báo bão (mục @muc:o4-5-4, @muc:o4-5-5), học sâu (mục @muc:o4-5-6), giả thuyết chi phí đặt (mục @muc:o4-7-5) và cảnh báo dự báo lệch (mục @muc:o4-8-1). @bang:cach-lam-sai ghi thêm các trường hợp chưa nêu ở đâu khác.
 
-Table: Các cách làm chưa thành công và cách xử lý {#bang:cach-lam-sai}
+Table: Các cách làm chưa thành công khác và cách xử lý {#bang:cach-lam-sai}
 
 | Cách làm | Điều xảy ra | Nguyên nhân | Cách xử lý / bài học |
 |---|---|---|---|
-| Vòng 1: chọn mô hình trên tập kiểm định 6 mốc tháng 4–9/2025 | Chọn LightGBM; trên tập kiểm tra, phương án trung bình hai mô hình lại tốt hơn | Giai đoạn kiểm định không có Tết, cao điểm, nên không lộ điểm yếu dự báo thiếu trước cao điểm của LightGBM | Không đổi theo kết quả kiểm tra; đổi tập kiểm định thành validation2 có đủ mùa cao điểm (vòng 2) |
-| Cách tính đầu tiên tác động khuyến mãi | 11 mã như thể "khuyến mãi làm giảm bán" | So ngày khuyến mãi với mọi ngày khác, lẫn tác động mùa vụ (nhiễu chéo) | So trong cùng tháng: trung vị tăng 60%, còn 4 mã dưới 1 |
-| Dùng EOQ cho mọi mã | Nhóm Z giữ tồn gần gấp đôi hiện trạng, vừa thiếu trong mùa vừa tồn tới cuối năm | EOQ giả định nhu cầu đều; gần lễ dự báo tăng vọt nên đặt nhiều lần EOQ, hàng về khi mùa đã qua | Quy tắc lai (đặt đến mức cho nhóm Z), chọn trên validation2 |
-| Vòng 3, bước F: dò 8 cấu hình tham số LightGBM | WMAPE chỉ giảm 0,0016, dưới ngưỡng 0,005 | Mô hình đã khai thác gần hết thông tin; tham số không phải nút thắt | Bỏ. Cải thiện lớn đến từ cách dùng dữ liệu, không từ dò tham số |
-| Vòng 4, B1: tự hiệu chỉnh lệch trong dự báo | Bias giảm một nửa nhưng WMAPE tăng (0,379 lên 0,383) | Với nhu cầu lệch phải, con số làm WMAPE nhỏ nhất là trung vị, thấp hơn trung bình | Bỏ ở khâu dự báo; xử lý lệch ở khâu tồn kho bằng hệ số hiệu chỉnh |
-| Vòng 4, B2: cảnh báo bão 4 ngày trước | Sai số trong cửa sổ bão tăng | Chỉ có vài trận bão để học, một hệ số cố định không khớp | Bỏ; xử lý rủi ro hiếm bằng khoảng dự báo và tồn kho an toàn |
-| Vòng 5: học sâu LSTM, RNN, TiDE, N-HiTS, TFT | Không ứng viên nào đạt luật trên bộ mô phỏng; trên tập kiểm tra RNN, LSTM và hai phương án ghép lại thấp hơn | Validation2 bắt đầu khi mới có một năm dữ liệu (giả thuyết, chưa kiểm chứng) | Giữ mô hình đang dùng; ghi trung thực các mô hình tốt hơn trên tập kiểm tra (mục @muc:o4-5-6) |
 | Dự báo chính xác hơn để giảm chi phí (v3 so với v2) | Fill Rate tăng nhưng tồn kho +6,8%, chi phí liên quan +2,0% | Bớt dự báo thiếu ở nhóm Z, nhưng EOQ đặt quá tay với hàng chỉ bán dịp lễ | Đánh giá dự báo qua quyết định tồn kho, không chỉ qua sai số |
-| Giải thích lợi ích thấp trên M5 bằng chi phí đặt hàng | Đổi chi phí đặt không làm lợi ích thay đổi rõ | Giả thuyết sai; lợi ích của dự báo AI nằm ở hàng mùa vụ, M5 có rất ít | Bác bỏ giả thuyết (mục @muc:o4-7-5) |
-| Cảnh báo dự báo bắt đầu lệch (hai vòng) | Không ngưỡng nào đạt luật ở cả hai bộ | Tín hiệu yếu: mã bị cảnh báo chỉ lệch hơn không đáng kể so với mã không bị cảnh báo | Ghi kết quả âm tính, không đưa vào dashboard (mục @muc:o4-8-1) |
 | Đo hệ số khuyến mãi một lần rồi dùng mãi | Trên số thật Dominick's, phép kiểm chỉ đạt ở 4/27 ngành | Nhu cầu giai đoạn sau khác giai đoạn trước; trên mô phỏng đạt vì cùng một quy luật sinh dữ liệu | Hệ số phải đo lại định kỳ |
 | Bảng lãi phiên livestream theo mức giảm giá | Lãi tụt mạnh khi giảm sâu | Giữ nguyên nhu cầu khi đổi mức giảm, bỏ quên độ co giãn theo giá | Đính chính: tính cả độ co giãn thì lãi phẳng hơn nhiều |
 | Cộng khoảng dự báo của từng mã thành khoảng của tổng | Khoảng của tổng rộng quá mức | Các khoảng không cộng được như vậy | Bỏ cột này; khoảng chỉ báo cho từng mã |
 
 ### Khó khăn về kỹ thuật
 
-1. **Máy tính cá nhân cấu hình hạn chế** (7,6 GB bộ nhớ): chỉ chạy song song tối đa 4 tiến trình; ARIMA quá chậm nên chỉ chạy cho 28 mã nhóm A; Prophet cho 121 mã mất nhiều giờ. Lần chạy Prophet ngày 23/10/2026 bị treo khoảng 9 giờ vì máy tự ngủ giữa chừng; từ đó các chương trình chạy lâu đều tự giữ máy thức.
-2. **Tràn bộ nhớ card đồ họa** khi chạy TiDE, N-HiTS, TFT trên M5: phải đặt trần 75% bộ nhớ và cho chương trình tự chọn số mã mỗi lô theo kích thước dữ liệu.
-3. **Lỗi giao diện chỉ thấy khi bấm thật.** Thư viện Streamlit phiên bản dùng trong đề tài báo lỗi "Unrecognized data set" khi chuyển màn có biểu đồ; bấm vào biểu đồ đường không phát sinh sự kiện; trên Windows phải khởi động lại máy chủ mới nạp mã mới. Các lỗi này không lộ qua kiểm thử mã, chỉ lộ khi điều khiển trình duyệt bấm chuột thật; đề tài vì vậy thử mọi màn bằng thao tác thật.
-4. **Ghi cứng theo một bộ dữ liệu.** Khi chạy hệ thống trên M5, một số chỗ ghi cứng ngày, số mã, tên nhóm của bộ mô phỏng làm kết quả sai; đã gỡ và thêm bước kiểm tra đầu vào để hệ thống chạy được với dữ liệu khác.
-5. **Chạy lại toàn bộ từ đầu.** Lần chạy lại 114 bước (khoảng 11 giờ máy) phát hiện ba lỗi về thứ tự bước trong chính chương trình chạy lại, và máy laptop vẫn ngủ trong chế độ chờ hiện đại dù đã chặn ngủ thông thường (phải giữ cả màn hình bật). Chi tiết ở Chương 5.
+1. **Máy tính cấu hình hạn chế** (7,6 GB bộ nhớ): tối đa 4 tiến trình song song; ARIMA chỉ chạy cho 28 mã nhóm A; Prophet cho 121 mã mất nhiều giờ; TiDE, N-HiTS, TFT trên M5 tràn bộ nhớ card đồ họa, phải đặt trần 75% và chia lô.
+2. **Lỗi giao diện chỉ thấy khi bấm thật** (Streamlit báo "Unrecognized data set" khi chuyển màn): nên mọi màn được thử bằng thao tác chuột thật trên trình duyệt.
+3. **Ghi cứng theo một bộ dữ liệu:** khi chạy trên M5, một số chỗ ghi cứng ngày, số mã của bộ mô phỏng làm kết quả sai; đã gỡ và thêm bước kiểm tra đầu vào.
 
 ### Bài học rút ra
 
-- Tập kiểm định phải có cùng đặc điểm với giai đoạn sẽ áp dụng mô hình; tập "êm" dễ chọn nhầm.
-- Ghi luật chọn trước khi chạy và chỉ dùng tập kiểm tra một lần, kể cả khi điều đó làm một số quyết định trông "kém" trên tập kiểm tra.
-- Cải thiện lớn nhất đến từ cách dùng dữ liệu đúng nghiệp vụ (dự báo theo tầm, so theo âm lịch, cập nhật mỗi tuần, quy tắc riêng cho hàng mùa vụ), không từ mô hình phức tạp hơn hay dò tham số.
-- Đánh giá dự báo qua quyết định tồn kho cuối cùng, không chỉ qua sai số.
-- Kết quả trên dữ liệu mô phỏng phải được kiểm chứng trên số thật; mức lợi ích có thể giảm mạnh.
-- Kết quả âm tính cũng là kết quả: chúng cho biết hệ thống không nên làm gì.
+- Tập kiểm định phải có cùng đặc điểm với giai đoạn sẽ áp dụng; ghi luật chọn trước và chỉ dùng tập kiểm tra một lần.
+- Cải thiện lớn nhất đến từ cách dùng dữ liệu đúng nghiệp vụ (dự báo theo tầm, so theo âm lịch, cập nhật mỗi tuần, quy tắc riêng cho hàng mùa vụ), không từ mô hình phức tạp hơn.
+- Đánh giá dự báo qua quyết định tồn kho, và kiểm chứng kết quả mô phỏng trên số thật; kết quả âm tính cũng là kết quả.
