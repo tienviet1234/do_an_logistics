@@ -2,10 +2,12 @@
 
 ## Cài đặt
 
-1. Cài Python 3.12 và các thư viện trong `requirements.txt` (`pip install -r requirements.txt`). Các mô hình TiDE, N-HiTS, TFT dùng một môi trường riêng `.venv_nf` có thư viện NeuralForecast và PyTorch hỗ trợ card đồ họa.
-2. Dữ liệu đầu vào đặt trong `data/` (bộ mô phỏng) và `data/m5` (bộ M5 tải từ nguồn công khai của cuộc thi M5).
+- Cài Python 3.12 và các thư viện trong `requirements.txt` (`pip install -r requirements.txt`). TiDE, N-HiTS, TFT dùng môi trường riêng `.venv_nf` (NeuralForecast, PyTorch có card đồ họa).
+- Dữ liệu đầu vào đặt trong `data/` (bộ mô phỏng) và `data/m5` (bộ M5 tải từ nguồn công khai của cuộc thi M5).
 
 ## Chạy từng khâu
+
+Lệnh xếp theo thứ tự dữ liệu đi qua hệ thống (@bang:pl-lenh); sửa khâu nào thì chạy lại từ khâu đó.
 
 Table: Lệnh chạy từng khâu của hệ thống {#bang:pl-lenh}
 
@@ -31,7 +33,7 @@ python src/chay_lai_toan_bo.py --chay <thư mục mới>
 python src/so_sanh_chay_lai.py <thư mục mới>
 ```
 
-Lệnh thứ nhất tạo bản sạch (mã nguồn đã lưu và dữ liệu đầu vào, không có kết quả cũ); lệnh thứ hai chạy tuần tự 114 bước, dừng ở bước lỗi và chạy tiếp từ đó nếu gọi lại; lệnh thứ ba so từng tệp kết quả với bản hiện có.
+Lệnh đầu tạo bản sạch, lệnh hai chạy tuần tự 114 bước (dừng ở bước lỗi, gọi lại thì chạy tiếp), lệnh ba so từng tệp kết quả với bản hiện có.
 
 ## Dựng lại đồ án và sơ đồ
 

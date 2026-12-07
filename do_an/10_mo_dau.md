@@ -23,21 +23,21 @@ Xây dựng và đánh giá một hệ thống ứng dụng trí tuệ nhân t�
 
 ### Mục tiêu cụ thể
 
-1. Xây dựng dữ liệu đầu vào và tiền xử lý: làm sạch, nhận diện ngày hết hàng, lịch các yếu tố tác động (lễ, khuyến mãi, sale, bão lũ).
-2. Phân tích đặc điểm nhu cầu, phân loại mã hàng theo ABC, XYZ và mức độ bán rời rạc.
-3. Xây dựng và so sánh mô hình mốc (Naive, trung bình trượt, ETS, ARIMA, Croston/TSB), mô hình trí tuệ nhân tạo (Prophet, LightGBM, LSTM, RNN, TiDE, N-HiTS, TFT) và kết hợp, trên cùng khung đánh giá theo thời gian với luật chọn ghi trước.
-4. Xác định lượng đặt hàng (EOQ hoặc đặt đến mức), tồn kho an toàn và điểm đặt hàng lại cho từng mã.
-5. Mô phỏng, so sánh chính sách tồn kho dựa trên dự báo với chính sách hiện có qua Fill Rate, số ngày hết hàng, tồn kho bình quân, số ngày tồn, chi phí đặt, lưu kho và lợi nhuận mất.
-6. Thiết kế cơ sở dữ liệu và xây dựng công cụ hỗ trợ quyết định (dashboard) cho người lập kế hoạch kho; xuất dữ liệu cho Power BI.
-7. Bảo đảm hệ thống chạy lại được từ đầu và ra đúng kết quả; đề xuất cách áp dụng cho doanh nghiệp.
+- Xây dựng dữ liệu đầu vào và tiền xử lý: làm sạch, nhận diện ngày hết hàng, lịch các yếu tố tác động (lễ, khuyến mãi, sale, bão lũ).
+- Phân tích đặc điểm nhu cầu, phân loại mã hàng theo ABC, XYZ và mức độ bán rời rạc.
+- Xây dựng và so sánh mô hình mốc (Naive, trung bình trượt, ETS, ARIMA, Croston/TSB), mô hình trí tuệ nhân tạo (Prophet, LightGBM, LSTM, RNN, TiDE, N-HiTS, TFT) và kết hợp, trên cùng khung đánh giá theo thời gian với luật chọn ghi trước.
+- Xác định lượng đặt hàng (EOQ hoặc đặt đến mức), tồn kho an toàn và điểm đặt hàng lại cho từng mã.
+- Mô phỏng, so sánh chính sách tồn kho dựa trên dự báo với chính sách hiện có qua Fill Rate, số ngày hết hàng, tồn kho bình quân, số ngày tồn, chi phí đặt, lưu kho và lợi nhuận mất.
+- Thiết kế cơ sở dữ liệu và xây dựng công cụ hỗ trợ quyết định (dashboard) cho người lập kế hoạch kho; xuất dữ liệu cho Power BI.
+- Bảo đảm hệ thống chạy lại được từ đầu và ra đúng kết quả; đề xuất cách áp dụng cho doanh nghiệp.
 
-**Chỉ tiêu đánh giá** (cần giảng viên duyệt): mô hình được chọn giảm sai số dự báo (WMAPE) ít nhất 20% so với Seasonal Naive và thắng mô hình mốc tốt nhất; chính sách tồn kho đề xuất đạt Fill Rate từ 95% trở lên mà không làm tăng tồn kho bình quân so với hiện trạng.
+**Chỉ tiêu đánh giá** (cần giảng viên duyệt): mô hình được chọn giảm sai số dự báo (WMAPE) ít nhất 20% so với Seasonal Naive và thắng mô hình mốc tốt nhất; chính sách tồn kho đề xuất đạt Fill Rate từ 95% trở lên mà không làm tăng tồn kho bình quân so với hiện trạng. Hai điều kiện đi cùng nhau để loại trường hợp đạt Fill Rate cao chỉ nhờ giữ thêm hàng, hoặc giảm tồn kho bằng cách chấp nhận hết hàng nhiều hơn. Các chỉ tiêu được đối chiếu lại ở phần đánh giá của Chương 5.
 
 ### Câu hỏi nghiên cứu
 
-1. Mô hình trí tuệ nhân tạo cải thiện độ chính xác dự báo bao nhiêu so với các phương pháp đơn giản, và cải thiện ở nhóm mã hàng nào?
-2. Các yếu tố nào (ngày lễ, khuyến mãi, mùa vụ, thứ trong tuần...) ảnh hưởng nhiều nhất đến nhu cầu?
-3. Khi chuyển dự báo thành chính sách tồn kho, mức cải thiện về tỷ lệ đáp ứng, lượng tồn kho và chi phí là bao nhiêu, và kết quả có giữ được trên số bán thật không?
+- Mô hình trí tuệ nhân tạo cải thiện độ chính xác dự báo bao nhiêu so với các phương pháp đơn giản, và cải thiện ở nhóm mã hàng nào?
+- Các yếu tố nào (ngày lễ, khuyến mãi, mùa vụ, thứ trong tuần...) ảnh hưởng nhiều nhất đến nhu cầu?
+- Khi chuyển dự báo thành chính sách tồn kho, mức cải thiện về tỷ lệ đáp ứng, lượng tồn kho và chi phí là bao nhiêu, và kết quả có giữ được trên số bán thật không?
 
 ## 3. Đối tượng và phạm vi nghiên cứu
 
@@ -51,16 +51,16 @@ Dự báo nhu cầu và quản lý tồn kho theo mã hàng tại kho phân ph�
 - **Thời gian dữ liệu:** theo ngày. Bộ M5 từ 29/01/2011 đến 22/05/2016; bộ mô phỏng 36 tháng, từ 01/10/2023 đến 30/09/2026.
 - **Mặt hàng:** mỗi bộ 121 mã. Bộ mô phỏng 17 nhóm, 14 nhà cung cấp, giao hàng 1–15 ngày; bộ M5 gồm thực phẩm, gia dụng, hàng sở thích (tên hàng bị ẩn).
 - **Dữ liệu:** không dùng số liệu của một đơn vị cụ thể. **Bộ M5** (số bán thật của Walmart, cộng 10 cửa hàng thành một kho tổng) là cơ sở chính để đánh giá dự báo; tồn kho, chi phí, thời gian giao hàng là giả định. **Bộ mô phỏng** minh họa các nghiệp vụ M5 không có (mùa vụ Việt Nam, lễ, khuyến mãi, bão lũ theo ngày thật, hết hàng, lỗi nhập liệu); mức tác động là giả định. Hệ thống thay được bằng dữ liệu thật nếu giữ nguyên cấu trúc cột.
-- **Nội dung:** dự báo nhu cầu với tầm 28 ngày; tham số tồn kho theo mô hình điểm đặt hàng (EOQ, SS, ROP); hệ thống chạy trên một máy tính, một kho; không nghiên cứu bài toán định tuyến vận tải, bố trí mặt bằng kho và tích hợp với hệ thống ERP của doanh nghiệp.
+- **Nội dung:** dự báo nhu cầu với tầm 28 ngày; tham số tồn kho theo mô hình điểm đặt hàng (EOQ, SS, ROP); hệ thống chạy trên một máy tính, một kho; không nghiên cứu bài toán định tuyến vận tải, bố trí mặt bằng kho và tích hợp với hệ thống ERP của doanh nghiệp. Hệ thống là công cụ hỗ trợ: người lập kế hoạch vẫn là người quyết định cuối cùng.
 
 ## 4. Phương pháp nghiên cứu
 
-1. **Nghiên cứu tài liệu** về quản lý tồn kho, dự báo chuỗi thời gian và học máy (Chương 1).
-2. **Xây dựng và xử lý dữ liệu:** dựng kho từ số bán M5 và mô phỏng bằng Python; làm sạch theo đẳng thức tồn kho, nhận diện ngày hết hàng (Chương 2).
-3. **Phân tích và thiết kế hệ thống:** use case, luồng dữ liệu, sơ đồ thực thể – liên kết, luồng xử lý từng chức năng (Chương 3).
-4. **Mô hình hóa dự báo và đánh giá theo thời gian:** kiểm định cuốn chiếu, chỉ dùng thông tin biết trước, chọn mô hình theo luật ghi trước, tập kiểm tra dùng một lần (Chương 4).
-5. **Mô hình tồn kho và mô phỏng** 12 tháng để so sánh chính sách, thử độ nhạy (Chương 4).
-6. **Kiểm thử và kiểm chứng:** kiểm thử tự động, thử giao diện bằng thao tác thật, chạy lại toàn bộ trên bản sạch (Chương 5).
+- **Nghiên cứu tài liệu** về quản lý tồn kho, dự báo chuỗi thời gian và học máy (Chương 1).
+- **Xây dựng và xử lý dữ liệu:** dựng kho từ số bán M5 và mô phỏng bằng Python; làm sạch theo đẳng thức tồn kho, nhận diện ngày hết hàng (Chương 2).
+- **Phân tích và thiết kế hệ thống:** use case, luồng dữ liệu, sơ đồ thực thể – liên kết, luồng xử lý từng chức năng (Chương 3).
+- **Mô hình hóa dự báo và đánh giá theo thời gian:** kiểm định cuốn chiếu, chỉ dùng thông tin biết trước, chọn mô hình theo luật ghi trước, tập kiểm tra dùng một lần (Chương 4).
+- **Mô hình tồn kho và mô phỏng** 12 tháng để so sánh chính sách, thử độ nhạy (Chương 4).
+- **Kiểm thử và kiểm chứng:** kiểm thử tự động, thử giao diện bằng thao tác thật, chạy lại toàn bộ trên bản sạch (Chương 5).
 
 ## 5. Ý nghĩa của đề tài
 
@@ -75,4 +75,4 @@ Ngoài phần Mở đầu, Kết luận, Tài liệu tham khảo và Phụ lục
 - **Chương 2. Mô tả bài toán và dữ liệu:** bài toán, hai bộ dữ liệu, tiền xử lý.
 - **Chương 3. Phân tích và thiết kế hệ thống:** kiến trúc, use case, cơ sở dữ liệu, luồng xử lý.
 - **Chương 4. Xây dựng mô hình dự báo và chính sách tồn kho:** mô hình, tồn kho, bài học.
-- **Chương 5. Triển khai và đánh giá hệ thống:** dashboard, kiểm thử, đánh giá.
+- **Chương 5. Triển khai và đánh giá hệ thống:** dashboard hỗ trợ quyết định, dữ liệu cho Power BI, kiểm thử, chạy lại toàn bộ và đánh giá theo chỉ tiêu đã đặt.

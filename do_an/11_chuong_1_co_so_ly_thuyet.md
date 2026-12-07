@@ -44,8 +44,8 @@ $$SS = z \cdot \sigma_d \cdot \sqrt{L}$$ {#ct:ss-giao-trinh}
 
 trong đó σd là độ lệch chuẩn của nhu cầu ngày và z là hệ số của phân phối chuẩn ứng với mức phục vụ mong muốn (z = 1,28 với 90%; 1,645 với 95%; 2,33 với 99%). Công thức này có hai hạn chế khi áp dụng cùng một mô hình dự báo:
 
-1. Khi đã có dự báo, phần không chắc chắn là **sai số dự báo**, không phải toàn bộ biến động của nhu cầu. Một mã có nhu cầu dao động mạnh nhưng theo quy luật (ví dụ tăng đều trước Tết) có thể dự báo khá đúng, nên không cần giữ dự phòng theo toàn bộ độ dao động đó. Vì vậy σ nên được đo từ sai số dự báo trong quá khứ (Silver, Pyke và Thomas, 2017; Báo cáo Giai đoạn 1 cũng khuyến nghị điều này).
-2. √L chỉ đúng khi sai số các ngày độc lập với nhau. Sai số dự báo thực tế thường cùng chiều qua nhiều ngày liền (đã dự báo thấp thì thấp cả tuần), nên tổng sai số trong L ngày lớn hơn σd × √L.
+- Khi đã có dự báo, phần không chắc chắn là **sai số dự báo**, không phải toàn bộ biến động của nhu cầu. Một mã có nhu cầu dao động mạnh nhưng theo quy luật (ví dụ tăng đều trước Tết) có thể dự báo khá đúng, nên không cần giữ dự phòng theo toàn bộ độ dao động đó. Vì vậy σ nên được đo từ sai số dự báo trong quá khứ (Silver, Pyke và Thomas, 2017; Báo cáo Giai đoạn 1 cũng khuyến nghị điều này).
+- √L chỉ đúng khi sai số các ngày độc lập với nhau. Sai số dự báo thực tế thường cùng chiều qua nhiều ngày liền (đã dự báo thấp thì thấp cả tuần), nên tổng sai số trong L ngày lớn hơn σd × √L.
 
 Đề tài vì thế đo trực tiếp **độ lệch chuẩn của tổng sai số dự báo trong L ngày** (σ_LTD) trên tập kiểm định, cho từng mã, và cộng thêm phần biến động của chính lead time (độ lệch chuẩn σ_L):
 
@@ -92,6 +92,8 @@ Table: Chỉ số đánh giá hiệu quả tồn kho {#bang:chi-so-danh-gia-hieu
 | Số ngày tồn (DOH) | 365 / ITR | Tồn hiện có đủ bán bao nhiêu ngày |
 | Chi phí liên quan | Đặt hàng + lưu kho + lợi nhuận mất | Hàm mục tiêu của đề tài (mục @muc:o2-1-1) |
 
+Sáu chỉ số chia ba nhóm: phục vụ (Fill Rate, ngày-mã thiếu) nhìn từ cửa hàng, vốn (tồn bình quân, vòng quay, số ngày tồn) nhìn từ kho, và chi phí liên quan gộp cả hai thành tiền. Hai nhóm đầu kéo ngược chiều nhau, nên Chương 4 luôn đặt Fill Rate cạnh tồn kho và chi phí, không dựa vào một chỉ số riêng lẻ.
+
 ## 2.2. Dự báo nhu cầu {#muc:o2-2}
 ### 2.2.1. Chuỗi thời gian nhu cầu và các yếu tố tác động {#muc:o2-2-1}
 Nhu cầu theo ngày của một mã hàng là một chuỗi thời gian, thường gồm các thành phần: **xu hướng** (tăng giảm dài hạn), **mùa vụ** (lặp lại theo chu kỳ cố định: tuần, năm), **ảnh hưởng của sự kiện** (ngày lễ, khuyến mãi) và **phần ngẫu nhiên** (Hyndman và Athanasopoulos, 2021). Với dữ liệu theo ngày, hai chu kỳ có ý nghĩa là 7 ngày (thói quen mua sắm trong tuần) và 365 ngày (mùa trong năm); không có chu kỳ 30 ngày rõ ràng.
@@ -114,6 +116,8 @@ Các phương pháp đơn giản được dùng làm **mốc so sánh**: một m
 - **ARIMA(p, d, q):** mô hình tự hồi quy (p bậc), lấy sai phân d lần để chuỗi dừng, trung bình trượt của sai số (q bậc); SARIMA thêm thành phần mùa vụ (Box và Jenkins, 1970).
 - **Croston và SBA:** dành cho nhu cầu rời rạc. Croston (1972) tách chuỗi thành hai phần, lượng nhu cầu khi có phát sinh và khoảng cách giữa hai lần phát sinh, san bằng mũ từng phần rồi lấy tỉ số. Syntetos và Boylan (2005) chỉ ra phương pháp này bị lệch và đề xuất hệ số hiệu chỉnh (SBA).
 - **TSB** (Teunter, Syntetos và Babai, 2011): san bằng mũ **xác suất có nhu cầu** thay vì khoảng cách, nên cập nhật được cả khi mã ngừng bán, phù hợp với hàng sắp lỗi thời hoặc hết mùa.
+
+Các phương pháp này chạy nhanh, ít tham số và dễ giải thích, nên ở Chương 4 chúng là thước đo đầu tiên: một mô hình trí tuệ nhân tạo chỉ được chọn khi thắng mô hình mốc tốt nhất trên cùng khung kiểm định.
 
 ### 2.2.3. Prophet {#muc:o2-2-3}
 Prophet (Taylor và Letham, 2018) mô hình hóa chuỗi thời gian dưới dạng tổng các thành phần:
@@ -174,7 +178,7 @@ Table: Các chỉ số sai số dự báo {#bang:cac-chi-so-sai-so}
 | MASE | MAE của mô hình / MAE của Seasonal Naive trên tập huấn luyện | Dưới 1 nghĩa là tốt hơn mốc (Hyndman và Koehler, 2006) |
 | Bias | (1/n) Σ (A − F) | Dương: dự báo thấp hơn thực tế, dễ hết hàng; âm: dự báo thừa, tồn kho cao |
 
-Một chỉ số sai số trung bình không cho biết dự báo lệch về phía nào, nên luôn báo kèm Bias. WMAPE được tính cả theo **ngày** và theo **tuần** (cộng nhu cầu và dự báo theo tuần trước khi tính): quyết định đặt hàng phụ thuộc tổng nhu cầu trong thời gian chờ hàng, nên sai số theo tuần gần với tác động thực tế hơn.
+Theo cột Nhận xét, MAE và RMSE tính theo đơn vị hàng nên chỉ so được trên cùng một mã hoặc cùng bộ dữ liệu; MAPE bị loại vì nhiều ngày nhu cầu bằng 0; WMAPE và MASE dùng được trên toàn kho. Một chỉ số sai số trung bình không cho biết dự báo lệch về phía nào, nên luôn báo kèm Bias. WMAPE được tính cả theo **ngày** và theo **tuần** (cộng nhu cầu và dự báo theo tuần trước khi tính): quyết định đặt hàng phụ thuộc tổng nhu cầu trong thời gian chờ hàng, nên sai số theo tuần gần với tác động thực tế hơn.
 
 Mức cải thiện so với một phương pháp mốc được gọi là **giá trị gia tăng của dự báo** (Forecast Value Added, FVA): một bước trong quy trình dự báo chỉ đáng giữ nếu làm sai số giảm so với bước đơn giản hơn (Gilliland, 2010).
 
@@ -220,3 +224,5 @@ Table: Khung lý thuyết của đề tài {#bang:khung-ly-thuyet-cua-de}
 | Chuyển dự báo thành lượng đặt | EOQ, SS theo sai số dự báo, ROP, (s, Q) và (R, S) (@muc:o2-1-2–@muc:o2-1-4) | Mô phỏng 12 tháng, so sánh chính sách |
 | Hàng chỉ bán một mùa | Newsvendor (@muc:o2-1-6) | Phân tích riêng cho hàng dịp lễ |
 | Người dùng cần tin dự báo | Phân rã thành phần, SHAP (@muc:o2-2-7); khoảng dự báo (@muc:o2-3-3) | Màn "Dự báo" trên dashboard |
+
+Đọc theo hàng, mỗi vấn đề đều có cơ sở lý thuyết và chỗ áp dụng cụ thể trong đề tài. Đọc theo cột cuối, các vấn đề dồn về ba khâu: chuẩn bị dữ liệu, dự báo, và chuyển dự báo thành quyết định; đây cũng là thứ tự trình bày từ Chương 2 đến Chương 5.

@@ -765,7 +765,9 @@ class HauXuLy:
                 if trpr is None:
                     trpr = phan_tu("w:trPr")
                     tr.insert(0, trpr)
-                if trpr.find(qn("w:cantSplit")) is None:      # dong khong bi cat doi qua trang
+                chu_hang = sum(len(t.text or "") for t in tr.iter(qn("w:t")))
+                # bang ngan / dong ngan: khong cat doi qua trang; dong dai cua bang dai duoc tach de khong de trong nua trang
+                if (ngan or chu_hang < 200) and trpr.find(qn("w:cantSplit")) is None:
                     truoc = [c for c in trpr if c.tag in {qn(t) for t in ("w:cnfStyle", "w:divId", "w:gridBefore", "w:gridAfter", "w:wBefore", "w:wAfter")}]
                     trpr.insert(list(trpr).index(truoc[-1]) + 1 if truoc else 0, phan_tu("w:cantSplit"))
                 for p in tr.iter(qn("w:p")):

@@ -40,3 +40,8 @@ du_lieu_nguon/
 
 # Moi truong rieng cho NeuralForecast (TiDE, N-HiTS, TFT)
 .venv_nf/
+
+# Power BI Desktop: ban nhap / bo nho tam tren may (khong luu git)
+reports/power_bi/**/.pbi/localSettings.json
+reports/power_bi/**/.pbi/cache.abf
+reports/power_bi/so_tren_bao_cao.md

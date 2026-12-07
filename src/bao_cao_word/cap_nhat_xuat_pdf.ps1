@@ -4,6 +4,12 @@ param([string]$RA)
 $truoc = @(Get-Process WINWORD -ErrorAction SilentlyContinue | ForEach-Object { $_.Id })
 $w = New-Object -ComObject Word.Application
 $moi = @(Get-Process WINWORD -ErrorAction SilentlyContinue | Where-Object { $truoc -notcontains $_.Id } | ForEach-Object { $_.Id })
+if ($moi.Count -eq 0) {
+    # COM gan vao Word dang mo cua nguoi dung: khong an, khong dong cua so cua ho; dung lai.
+    [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($w)
+    "LOI: khong mo duoc Word rieng (Word cua nguoi dung dang mo). Dong Word roi chay lai."
+    exit 2
+}
 function Thu($viec) {
     for ($lan = 1; $lan -le 12; $lan++) {
         try { return (& $viec) } catch { if ($lan -eq 12) { throw }; "Word ban, thu lai lan $lan" | Write-Host; Start-Sleep 10 }
