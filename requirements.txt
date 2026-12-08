@@ -9,3 +9,4 @@ pypandoc_binary>=1.13
 prophet>=1.1
 lightgbm>=4.0
 streamlit>=1.40
+pytest>=8.0
